@@ -35,6 +35,9 @@ supabase/content.sql   Archive, category and ranking reads
 supabase/admin.sql     Admin stats, moderation, question import
 supabase/country.sql   The country column, and the functions that carry it
 supabase/modes.sql     Random and Sprint: endless rounds, the sprint clock, records
+supabase/profile.sql   Profile fields, player and site statistics, the four boards
+supabase/match-rules.sql  The match clock decides; host picks categories
+supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/revoke-internals.sql  Closes the internal functions to clients
 supabase/cron.sql      Scheduled jobs (pg_cron)
@@ -51,7 +54,8 @@ tools/version_assets.py    Stamps one cache-busting version on every page
 
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
-`revoke-internals.sql`, `cron.sql`. Each leans on the ones before it, so the
+`profile.sql`, `match-rules.sql`, `contribute.sql`, `revoke-internals.sql`,
+`cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
 

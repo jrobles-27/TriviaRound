@@ -1,6 +1,7 @@
 ﻿import {
   IS_DEMO, listRooms, sweepRooms, joinRoom, leaveRoom, configureRoom, startRoom,
   roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
+  getCategories,
 } from './api.js';
 import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG } from './ui.js';
 
@@ -74,14 +75,55 @@ async function renderLobby() {
     return;
   }
 
-  const open = rooms.filter((r) => r.status === 'open' && r.players < r.capacity).length;
-  $('subtitle').textContent = `${open} Rooms Open`;
-  $('submeta').textContent = `${rooms.length} total · 10 players each`;
+  // Twelve rooms listed at once is a wall of mostly-empty cards. What a
+  // player wants is either a game to join or a game to start, so show the
+  // rooms somebody is actually in, and one button for the rest.
+  const joinable = rooms.filter((r) => r.status === 'open' && r.players > 0
+                                       && r.players < r.capacity);
+  const running = rooms.filter((r) => r.status === 'playing');
+  const free = rooms.filter((r) => r.status === 'open' && r.players === 0);
+
+  $('subtitle').textContent = joinable.length
+    ? `${joinable.length} Room${joinable.length === 1 ? '' : 's'} Waiting`
+    : 'No Rooms Waiting';
+  $('submeta').textContent = `${free.length} free · ${running.length} in progress`;
 
   const box = clear($('lobby'));
-  const grid = el('div', { class: 'grid' });
-  rooms.forEach((r) => grid.append(roomCard(r)));
-  box.append(grid);
+
+  // Create: take the first empty room. The twelve are fixed and recycled, so
+  // "creating" one is really claiming an empty one.
+  box.append(el('div', { class: 'card card--pad', style: 'margin-bottom:18px' }, [
+    el('div', { class: 'card__head', style: 'margin-bottom:10px' }, [
+      el('span', { class: 'card__title', text: 'Start a match' }),
+      el('span', { class: 'card__meta', text: free.length ? `${free.length} rooms free` : 'All rooms busy' }),
+    ]),
+    el('p', { class: 'qa__why', style: 'margin-bottom:14px' },
+      ['You pick the length, the clock and the categories, then share the room '
+       + 'code. Up to ten players.']),
+    free.length
+      ? el('a', { class: 'btn btn--primary', href: `match.html?room=${free[0].id}`,
+                  text: 'Create Room' })
+      : el('span', { class: 'card__meta', text: 'Every room is in use — try again shortly.' }),
+  ]));
+
+  if (joinable.length) {
+    box.append(el('div', { class: 'card__head' }, [
+      el('span', { class: 'card__title', text: 'Waiting for players' }),
+    ]));
+    const grid = el('div', { class: 'grid' });
+    joinable.forEach((r) => grid.append(roomCard(r)));
+    box.append(grid);
+  }
+
+  if (running.length) {
+    box.append(el('p', { class: 'qa__why', style: 'margin-top:18px' },
+      [`${running.length} match${running.length === 1 ? '' : 'es'} in progress. `
+       + 'Rooms free themselves when they finish.']));
+  }
+
+  if (!joinable.length && !free.length && !running.length) {
+    showState($('lobby'), 'No rooms right now', 'Try again in a moment.', null);
+  }
 }
 
 async function startLobby() {
@@ -333,11 +375,26 @@ function render(s) {
 }
 
 async function refresh() {
+  // One at a time. A 2.5s poll, a 1s tick and a realtime event can all land
+  // together, and overlapping requests are what produced "TypeError: Failed
+  // to fetch" mid-match — the browser cancels what piles up.
+  if (live.refreshing) return;
+  live.refreshing = true;
+
   try {
-    const s = await roomState(roomId);
-    render(s);
+    render(await roomState(roomId));
+    live.misses = 0;
   } catch (err) {
-    showError(err);
+    // A dropped request mid-match does not deserve a red bar; the next poll
+    // picks it up. Only say something if they keep failing.
+    const transient = /failed to fetch|networkerror|load failed|aborted/i
+      .test(err?.message ?? '');
+    live.misses = (live.misses ?? 0) + 1;
+
+    if (!transient || live.misses >= 4) showError(err);
+    else console.warn(`Room refresh dropped (${live.misses}), retrying:`, err.message);
+  } finally {
+    live.refreshing = false;
   }
 }
 
@@ -361,10 +418,56 @@ async function startRoomView() {
     el('a', { class: 'btn', href: 'match.html', text: 'All Rooms' })
   );
 
+  // The host picks the subjects. Nothing ticked means the whole bank, which
+  // is why an empty selection is the default rather than an error.
+  const chosenCats = new Set();
+  const cats = await getCategories().catch(() => []);
+  const catBox = clear($('match-cats'));
+
+  const refreshCats = () => {
+    $('cat-note').textContent = chosenCats.size === 0
+      ? 'everything'
+      : `${chosenCats.size} of ${cats.length}`;
+    [...catBox.children].forEach((node) => {
+      const on = chosenCats.has(node.dataset.slug);
+      node.classList.toggle('chip--on', on);
+      node.setAttribute('aria-pressed', String(on));
+    });
+  };
+
+  cats.forEach((c) => {
+    catBox.append(el('button', {
+      type: 'button', class: 'chip', 'data-slug': c.slug, 'aria-pressed': 'false',
+      onclick: () => {
+        if (chosenCats.has(c.slug)) chosenCats.delete(c.slug);
+        else chosenCats.add(c.slug);
+        refreshCats();
+        saveConfig();
+      },
+    }, [el('span', { class: 'chip__dot' }), c.name]));
+  });
+  refreshCats();
+
+  $('cats-all').addEventListener('click', () => {
+    if (chosenCats.size === cats.length) chosenCats.clear();
+    else cats.forEach((c) => chosenCats.add(c.slug));
+    refreshCats();
+    saveConfig();
+  });
+
+  const saveConfig = async () => {
+    try {
+      await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value),
+        [...chosenCats]);
+    } catch (err) {
+      console.error(err);
+    }
+  };
+
   $('start').addEventListener('click', async () => {
     $('start').disabled = true;
     try {
-      await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value));
+      await saveConfig();
       await startRoom(roomId);
       await refresh();
     } catch (err) {
@@ -374,13 +477,6 @@ async function startRoomView() {
     }
   });
 
-  const saveConfig = async () => {
-    try {
-      await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value));
-    } catch (err) {
-      console.error(err);
-    }
-  };
   $('qcount').addEventListener('change', saveConfig);
   $('qsecs').addEventListener('change', saveConfig);
 
