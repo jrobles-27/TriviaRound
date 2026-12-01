@@ -215,7 +215,9 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select coalesce(jsonb_agg(q order by q.ord), '[]'::jsonb)
+  -- The inner column is `obj` and the subquery is `s`, deliberately: name the
+  -- column `q` as well and `order by q.ord` stops meaning the subquery.
+  select coalesce(jsonb_agg(s.obj order by s.ord), '[]'::jsonb)
   from (
     select
       array_position(p_ids, qq.id) as ord,
@@ -230,7 +232,7 @@ as $$
             join public.tags t on t.id = qt.tag_id
            where qt.question_id = qq.id),
           '[]'::jsonb)
-      ) as q
+      ) as obj
     from public.questions qq
     join public.categories c on c.id = qq.category_id
     where qq.id = any (p_ids)

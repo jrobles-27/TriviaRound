@@ -125,7 +125,8 @@ def main() -> int:
         return 2
 
     for name, sql in jobs:
-        print(f"-> {name} … ", end="", flush=True)
+        # ASCII only: the Windows console codepage mangles anything else.
+        print(f"-> {name} ... ", end="", flush=True)
         ok, result = run_sql(ref, token, sql)
         if not ok:
             print("FAILED")

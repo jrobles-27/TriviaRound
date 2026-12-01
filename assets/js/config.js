@@ -5,8 +5,8 @@
    grant access — every table is locked by row-level security, and answers are
    never sent to the browser. Never put the service_role key in this file. */
 
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://xlgzvsjubvktwzqyxjpx.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_qWjHjsP3OYGKttc4QYbqDg_bhgIDjrf';
 
 /* Where Google sends people back to after sign-in.
    Works unchanged on localhost and on GitHub Pages. */

@@ -29,7 +29,7 @@ stable
 security definer
 set search_path = public, pg_temp
 as $$
-  select coalesce(jsonb_agg(q order by q.ord), '[]'::jsonb)
+  select coalesce(jsonb_agg(s.obj order by s.ord), '[]'::jsonb)
   from (
     select
       array_position(p_ids, qq.id) as ord,
@@ -45,11 +45,11 @@ as $$
             join public.tags t on t.id = qt.tag_id
            where qt.question_id = qq.id),
           '[]'::jsonb)
-      ) as q
+      ) as obj
     from public.questions qq
     join public.categories c on c.id = qq.category_id
     where qq.id = any(p_ids)
-  ) q;
+  ) s;
 $$;
 
 -- --------------------------------------------------------- admin_save_question
