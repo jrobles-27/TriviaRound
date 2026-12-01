@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Frog">
+  <title>Frog</title>
+  <defs>
+    <linearGradient id="frog-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DCCBFF"/>
+      <stop offset="1" stop-color="#9F80F2"/>
+    </linearGradient>
+    <clipPath id="frog-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#frog-clip)">
+    <rect width="256" height="256" fill="url(#frog-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M64 256 Q68 196 128 192 Q188 196 192 256Z" fill="#5CC95A"/>
+<path d="M100 256 Q104 216 128 212 Q152 216 156 256Z" fill="#C9F2A8"/>
+<ellipse cx="128" cy="150" rx="88" ry="58" fill="#5CC95A"/>
+<circle cx="86" cy="100" r="31" fill="#5CC95A" opacity="1"/><circle cx="86" cy="100" r="21" fill="#FFFFFF" opacity="1"/><circle cx="88" cy="102" r="12" fill="#1A2B14" opacity="1"/><circle cx="92" cy="97" r="4" fill="#FFFFFF" opacity="1"/><circle cx="170" cy="100" r="31" fill="#5CC95A" opacity="1"/><circle cx="170" cy="100" r="21" fill="#FFFFFF" opacity="1"/><circle cx="172" cy="102" r="12" fill="#1A2B14" opacity="1"/><circle cx="176" cy="97" r="4" fill="#FFFFFF" opacity="1"/>
+<circle cx="120" cy="138" r="2.8" fill="#2E7A2C"/><circle cx="136" cy="138" r="2.8" fill="#2E7A2C"/>
+<path d="M84 160 Q128 198 172 160" stroke="#2E7A2C" stroke-width="5" stroke-linecap="round" fill="none"/>
+<ellipse cx="68" cy="164" rx="12" ry="7" fill="#FF8FAB" opacity="0.75"/><ellipse cx="188" cy="164" rx="12" ry="7" fill="#FF8FAB" opacity="0.75"/>
+<circle cx="200" cy="140" r="5" fill="#4BB04A"/><circle cx="62" cy="134" r="4" fill="#4BB04A"/><circle cx="182" cy="176" r="3.5" fill="#4BB04A"/>
+  </g>
+</svg>

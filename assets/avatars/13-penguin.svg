@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Penguin">
+  <title>Penguin</title>
+  <defs>
+    <linearGradient id="penguin-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C4EBFF"/>
+      <stop offset="1" stop-color="#6EC6F0"/>
+    </linearGradient>
+    <clipPath id="penguin-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#penguin-clip)">
+    <rect width="256" height="256" fill="url(#penguin-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M52 256 Q48 170 128 160 Q208 170 204 256Z" fill="#263042"/>
+<ellipse cx="128" cy="244" rx="50" ry="42" fill="#FFFFFF"/>
+<circle cx="128" cy="120" r="76" fill="#263042"/>
+<path d="M128 94 Q100 64 76 90 Q58 112 70 146 Q88 194 128 194 Q168 194 186 146 Q198 112 180 90 Q156 64 128 94Z" fill="#FFFFFF"/>
+<ellipse cx="102" cy="126" rx="9" ry="12" fill="#1A1F2B"/><circle cx="105.15" cy="121.44" r="3.78" fill="#FFFFFF" opacity="1"/><circle cx="98.85" cy="131.04" r="1.8" fill="#FFFFFF" opacity="1"/><ellipse cx="154" cy="126" rx="9" ry="12" fill="#1A1F2B"/><circle cx="157.15" cy="121.44" r="3.78" fill="#FFFFFF" opacity="1"/><circle cx="150.85" cy="131.04" r="1.8" fill="#FFFFFF" opacity="1"/>
+<path d="M114 148 Q128 138 142 148 Q128 164 114 148Z" fill="#FF9500"/>
+<ellipse cx="84" cy="154" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/><ellipse cx="172" cy="154" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/>
+<path d="M68 186 Q128 210 188 186 L190 204 Q128 228 66 204Z" fill="#FF3B30"/>
+<path d="M150 206 L172 204 L178 248 L156 248Z" fill="#E0302A"/>
+<path d="M158 238 V248 M166 238 V248 M174 238 V248" stroke="#FF6B60" stroke-width="2.5"/>
+<circle cx="40" cy="70" r="3.5" fill="#FFFFFF" opacity="1"/><circle cx="214" cy="52" r="4" fill="#FFFFFF" opacity="1"/><circle cx="226" cy="120" r="3" fill="#FFFFFF" opacity="1"/><circle cx="30" cy="132" r="2.5" fill="#FFFFFF" opacity="1"/><circle cx="60" cy="36" r="2.5" fill="#FFFFFF" opacity="1"/>
+  </g>
+</svg>

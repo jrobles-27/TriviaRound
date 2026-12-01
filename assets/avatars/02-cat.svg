@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Black cat">
+  <title>Black cat</title>
+  <defs>
+    <linearGradient id="cat-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF92AE"/>
+      <stop offset="1" stop-color="#FF2D55"/>
+    </linearGradient>
+    <clipPath id="cat-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#cat-clip)">
+    <rect width="256" height="256" fill="url(#cat-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M64 256 Q68 196 128 192 Q188 196 192 256Z" fill="#2D2A3A"/>
+<path d="M86 198 Q128 220 170 198 L172 212 Q128 236 84 212Z" fill="#5AC8FA"/>
+<circle cx="128" cy="226" r="10" fill="#FFCC00"/>
+<path d="M120 228 h16" stroke="#C99A00" stroke-width="2.5"/>
+<path d="M58 118 L64 42 L118 84Z" fill="#2D2A3A"/>
+<path d="M198 118 L192 42 L138 84Z" fill="#2D2A3A"/>
+<path d="M72 100 L76 62 L102 84Z" fill="#FF8FAB"/>
+<path d="M184 100 L180 62 L154 84Z" fill="#FF8FAB"/>
+<ellipse cx="128" cy="134" rx="80" ry="66" fill="#2D2A3A"/>
+<ellipse cx="98" cy="134" rx="16" ry="19" fill="#9BE15D"/><ellipse cx="98" cy="136" rx="6.5" ry="14" fill="#12101A"/><circle cx="104" cy="126" r="5" fill="#FFFFFF" opacity="1"/><circle cx="92" cy="143" r="2.5" fill="#FFFFFF" opacity="1"/><ellipse cx="158" cy="134" rx="16" ry="19" fill="#9BE15D"/><ellipse cx="158" cy="136" rx="6.5" ry="14" fill="#12101A"/><circle cx="164" cy="126" r="5" fill="#FFFFFF" opacity="1"/><circle cx="152" cy="143" r="2.5" fill="#FFFFFF" opacity="1"/>
+<path d="M121 158 L135 158 L128 166Z" fill="#FF8FAB"/>
+<path d="M116 170 Q122 177 128 168 Q134 177 140 170" stroke="#FF8FAB" stroke-width="3" stroke-linecap="round" fill="none"/>
+<path d="M72 156 L40 150 M72 166 L40 170 M184 156 L216 150 M184 166 L216 170" stroke="#7E7A92" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

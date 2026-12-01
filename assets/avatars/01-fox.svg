@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Fox">
+  <title>Fox</title>
+  <defs>
+    <linearGradient id="fox-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6FD8E6"/>
+      <stop offset="1" stop-color="#30B0C7"/>
+    </linearGradient>
+    <clipPath id="fox-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#fox-clip)">
+    <rect width="256" height="256" fill="url(#fox-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M70 256 Q74 200 128 196 Q182 200 186 256Z" fill="#E06A12"/>
+<path d="M102 256 Q106 216 128 212 Q150 216 154 256Z" fill="#FFF4E8"/>
+<path d="M56 122 L70 38 L120 88Z" fill="#F57C1F"/>
+<path d="M200 122 L186 38 L136 88Z" fill="#F57C1F"/>
+<path d="M74 104 L80 60 L106 88Z" fill="#3B2622"/>
+<path d="M182 104 L176 60 L150 88Z" fill="#3B2622"/>
+<path d="M46 128 Q52 82 128 80 Q204 82 210 128 Q206 162 168 188 L128 212 L88 188 Q50 162 46 128Z" fill="#F57C1F"/>
+<path d="M128 212 L90 188 Q66 170 58 146 Q98 148 128 174 Q158 148 198 146 Q190 170 166 188Z" fill="#FFF4E8"/>
+<ellipse cx="98" cy="132" rx="11" ry="15" fill="#2B1B17"/><circle cx="101.85" cy="126.3" r="4.62" fill="#FFFFFF" opacity="1"/><circle cx="94.15" cy="138.3" r="2.2" fill="#FFFFFF" opacity="1"/><ellipse cx="158" cy="132" rx="11" ry="15" fill="#2B1B17"/><circle cx="161.85" cy="126.3" r="4.62" fill="#FFFFFF" opacity="1"/><circle cx="154.15" cy="138.3" r="2.2" fill="#FFFFFF" opacity="1"/>
+<ellipse cx="128" cy="190" rx="10" ry="7" fill="#2B1B17"/>
+<ellipse cx="80" cy="156" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/><ellipse cx="176" cy="156" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/>
+  </g>
+</svg>

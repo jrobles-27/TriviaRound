@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Panda">
+  <title>Panda</title>
+  <defs>
+    <linearGradient id="panda-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6AE8DF"/>
+      <stop offset="1" stop-color="#00B3AB"/>
+    </linearGradient>
+    <clipPath id="panda-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#panda-clip)">
+    <rect width="256" height="256" fill="url(#panda-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M64 256 Q68 200 128 196 Q188 200 192 256Z" fill="#FFFFFF"/>
+<path d="M64 256 Q66 214 94 202 L108 256Z" fill="#2B2B33"/>
+<path d="M192 256 Q190 214 162 202 L148 256Z" fill="#2B2B33"/>
+<circle cx="64" cy="78" r="27" fill="#2B2B33"/><circle cx="192" cy="78" r="27" fill="#2B2B33"/>
+<ellipse cx="128" cy="134" rx="82" ry="72" fill="#FFFFFF"/>
+<ellipse cx="94" cy="132" rx="21" ry="28" transform="rotate(35 94 132)" fill="#2B2B33"/><ellipse cx="162" cy="132" rx="21" ry="28" transform="rotate(-35 162 132)" fill="#2B2B33"/><circle cx="97" cy="130" r="9.5" fill="#FFFFFF" opacity="1"/><circle cx="97" cy="131" r="6.5" fill="#111114" opacity="1"/><circle cx="99.5" cy="128" r="2.4" fill="#FFFFFF" opacity="1"/><circle cx="159" cy="130" r="9.5" fill="#FFFFFF" opacity="1"/><circle cx="159" cy="131" r="6.5" fill="#111114" opacity="1"/><circle cx="161.5" cy="128" r="2.4" fill="#FFFFFF" opacity="1"/>
+<ellipse cx="128" cy="162" rx="11" ry="7.5" fill="#2B2B33"/>
+<path d="M117 175 Q122 182 128 172 Q134 182 139 175" stroke="#2B2B33" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<ellipse cx="74" cy="170" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/><ellipse cx="182" cy="170" rx="11" ry="6.5" fill="#FF6B8A" opacity="0.5"/>
+<path d="M196 232 L226 170" stroke="#5BBF4A" stroke-width="8" stroke-linecap="round"/>
+<path d="M214 194 Q234 186 240 196 Q226 204 214 194Z" fill="#6BD35A"/>
+  </g>
+</svg>

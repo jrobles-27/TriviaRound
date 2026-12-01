@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Cactus">
+  <title>Cactus</title>
+  <defs>
+    <linearGradient id="cactus-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFCFAA"/>
+      <stop offset="1" stop-color="#FF8A65"/>
+    </linearGradient>
+    <clipPath id="cactus-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#cactus-clip)">
+    <rect width="256" height="256" fill="url(#cactus-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M92 150 L72 150 Q56 150 56 134 L56 112 Q56 100 66 100 Q76 100 76 112 L76 130 L92 130Z" fill="#4CC46A"/>
+<path d="M164 132 L182 132 L182 98 Q182 86 192 86 Q202 86 202 98 L202 136 Q202 152 186 152 L164 152Z" fill="#3FB35D"/>
+<rect x="88" y="64" width="80" height="140" rx="40" fill="#4CC46A"/>
+<path d="M150 70 Q168 84 168 104 L168 204 L148 204 Q160 140 150 70Z" fill="#3FB35D"/>
+<path d="M98 168 l-6 -4 M104 182 l-6 4 M158 172 l6 -4 M150 92 l6 -4 M66 116 l-6 -3 M194 104 l6 -3" stroke="#E8FFE9" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="128.0" cy="49.0" r="9" fill="#FF5C8A" opacity="1"/><circle cx="138.5" cy="56.6" r="9" fill="#FF5C8A" opacity="1"/><circle cx="134.5" cy="68.9" r="9" fill="#FF5C8A" opacity="1"/><circle cx="121.5" cy="68.9" r="9" fill="#FF5C8A" opacity="1"/><circle cx="117.5" cy="56.6" r="9" fill="#FF5C8A" opacity="1"/><circle cx="128" cy="60" r="6.5" fill="#FFCC00" opacity="1"/>
+<path d="M102 124 Q111 113 120 124 M136 124 Q145 113 154 124" stroke="#1D4D2A" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M117 140 Q128 152 139 140Z" fill="#1D4D2A"/>
+<ellipse cx="100" cy="138" rx="9" ry="5.5" fill="#FF6B8A" opacity="0.5"/><ellipse cx="156" cy="138" rx="9" ry="5.5" fill="#FF6B8A" opacity="0.5"/>
+<path d="M80 196 L176 196 L166 256 L90 256Z" fill="#E2703A"/>
+<rect x="72" y="186" width="112" height="24" rx="7" fill="#F08A50"/>
+  </g>
+</svg>

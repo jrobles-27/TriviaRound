@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Bunny">
+  <title>Bunny</title>
+  <defs>
+    <linearGradient id="bunny-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5AD3AC"/>
+      <stop offset="1" stop-color="#16936E"/>
+    </linearGradient>
+    <clipPath id="bunny-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#bunny-clip)">
+    <rect width="256" height="256" fill="url(#bunny-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M68 256 Q72 200 128 196 Q184 200 188 256Z" fill="#FFF4E6"/>
+<ellipse cx="128" cy="238" rx="28" ry="22" fill="#FFFFFF"/>
+<ellipse cx="96" cy="64" rx="19" ry="50" transform="rotate(-12 96 64)" fill="#FFF4E6"/>
+<ellipse cx="96" cy="66" rx="9" ry="36" transform="rotate(-12 96 66)" fill="#FFB3C7"/>
+<path d="M150 104 Q148 40 176 24 Q200 14 200 40 Q198 70 172 112Z" fill="#FFF4E6"/>
+<path d="M160 100 Q160 52 178 36 Q190 30 188 46 Q186 70 168 104Z" fill="#FFB3C7"/>
+<ellipse cx="128" cy="148" rx="74" ry="62" fill="#FFF4E6"/>
+<ellipse cx="102" cy="146" rx="9" ry="12" fill="#2B2228"/><circle cx="105.15" cy="141.44" r="3.78" fill="#FFFFFF" opacity="1"/><circle cx="98.85" cy="151.04" r="1.8" fill="#FFFFFF" opacity="1"/><ellipse cx="154" cy="146" rx="9" ry="12" fill="#2B2228"/><circle cx="157.15" cy="141.44" r="3.78" fill="#FFFFFF" opacity="1"/><circle cx="150.85" cy="151.04" r="1.8" fill="#FFFFFF" opacity="1"/>
+<path d="M121 164 L135 164 L128 172Z" fill="#FF8FAB"/>
+<path d="M128 172 Q123 181 116 177 M128 172 Q133 181 140 177" stroke="#2B2228" stroke-width="3" stroke-linecap="round" fill="none"/>
+<ellipse cx="82" cy="170" rx="13" ry="8" fill="#FF8FAB" opacity="0.7"/><ellipse cx="174" cy="170" rx="13" ry="8" fill="#FF8FAB" opacity="0.7"/>
+<path d="M196 232 L222 182" stroke="#FF9500" stroke-width="12" stroke-linecap="round"/>
+<path d="M222 182 L226 164 M222 182 L238 172 M222 182 L214 166" stroke="#34C759" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

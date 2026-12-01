@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Knight">
+  <title>Knight</title>
+  <defs>
+    <linearGradient id="knight-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4FB57F"/>
+      <stop offset="1" stop-color="#1B6E47"/>
+    </linearGradient>
+    <clipPath id="knight-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#knight-clip)">
+    <rect width="256" height="256" fill="url(#knight-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <path d="M118 62 Q108 24 140 14 Q178 4 206 34 Q214 44 212 58 Q194 36 168 36 Q146 38 140 60Z" fill="#FF3B30"/>
+<path d="M140 30 Q170 20 196 38 Q172 32 150 44Z" fill="#D92A20"/>
+<rect x="118" y="50" width="20" height="10" rx="4" fill="#8A94A6"/>
+<path d="M44 256 Q46 206 96 196 L160 196 Q210 206 212 256Z" fill="#8F9AAE"/>
+<ellipse cx="62" cy="222" rx="32" ry="22" fill="#B8C2D3"/><ellipse cx="194" cy="222" rx="32" ry="22" fill="#A7B1C3"/>
+<path d="M64 190 L64 116 Q64 54 128 54 Q192 54 192 116 L192 190 Q192 200 182 200 L74 200 Q64 200 64 190Z" fill="#CDD5E2"/>
+<path d="M128 54 Q192 54 192 116 L192 190 Q192 200 182 200 L128 200Z" fill="#B5BECD"/>
+<rect x="122" y="128" width="12" height="72" fill="#E2E7EF"/>
+<rect x="76" y="110" width="104" height="22" rx="7" fill="#1A1E2A"/>
+<ellipse cx="104" cy="121" rx="9" ry="5.5" fill="#7CF7FF"/><ellipse cx="152" cy="121" rx="9" ry="5.5" fill="#7CF7FF"/>
+<circle cx="104" cy="156" r="4" fill="#1A1E2A" opacity="1"/><circle cx="104" cy="172" r="4" fill="#1A1E2A" opacity="1"/><circle cx="152" cy="156" r="4" fill="#1A1E2A" opacity="1"/><circle cx="152" cy="172" r="4" fill="#1A1E2A" opacity="1"/>
+<circle cx="76" cy="188" r="4" fill="#8A94A6" opacity="1"/><circle cx="180" cy="188" r="4" fill="#8A94A6" opacity="1"/><circle cx="76" cy="98" r="4" fill="#8A94A6" opacity="1"/><circle cx="180" cy="98" r="4" fill="#8A94A6" opacity="1"/>
+<path d="M84 84 Q100 66 122 62" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+  </g>
+</svg>

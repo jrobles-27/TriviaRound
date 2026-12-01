@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Alien">
+  <title>Alien</title>
+  <defs>
+    <linearGradient id="alien-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#25728A"/>
+      <stop offset="1" stop-color="#0B2C3A"/>
+    </linearGradient>
+    <clipPath id="alien-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#alien-clip)">
+    <rect width="256" height="256" fill="url(#alien-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <circle cx="40" cy="70" r="2.5" fill="#FFFFFF" opacity="1"/><circle cx="220" cy="60" r="2" fill="#FFFFFF" opacity="1"/><circle cx="30" cy="150" r="2" fill="#FFFFFF" opacity="1"/><circle cx="226" cy="170" r="2.5" fill="#FFFFFF" opacity="1"/><path d="M212 103 Q212 110 219 110 Q212 110 212 117 Q212 110 205 110 Q212 110 212 103Z" fill="#FFFFFF" opacity="1"/><path d="M46 106 Q46 112 52 112 Q46 112 46 118 Q46 112 40 112 Q46 112 46 106Z" fill="#FFFFFF" opacity="1"/>
+<path d="M64 256 Q68 204 128 200 Q188 204 192 256Z" fill="#B8C2D6"/>
+<ellipse cx="128" cy="206" rx="42" ry="10" fill="#8E9AAF"/>
+<path d="M128 224 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1Z" fill="#FF2D55"/>
+<path d="M102 72 Q92 42 78 32 M154 72 Q164 42 178 32" stroke="#8BE35F" stroke-width="6" stroke-linecap="round" fill="none"/>
+<circle cx="76" cy="30" r="10" fill="#FFCC00"/><circle cx="180" cy="30" r="10" fill="#FFCC00"/>
+<path d="M128 56 Q206 56 206 126 Q206 186 128 208 Q50 186 50 126 Q50 56 128 56Z" fill="#8BE35F"/>
+<path d="M170 64 Q206 82 206 126 Q206 186 128 208 Q190 170 170 64Z" fill="#76CF4C"/>
+<circle cx="128" cy="84" r="6" fill="#A8F07E" opacity="1"/><circle cx="110" cy="94" r="3.5" fill="#A8F07E" opacity="1"/><circle cx="146" cy="92" r="4" fill="#A8F07E" opacity="1"/>
+<ellipse cx="98" cy="132" rx="25" ry="15" transform="rotate(25 98 132)" fill="#121A12"/><circle cx="106" cy="126" r="5" fill="#FFFFFF" opacity="1"/><circle cx="92" cy="139" r="2.5" fill="#FFFFFF" opacity="1"/><ellipse cx="158" cy="132" rx="25" ry="15" transform="rotate(-25 158 132)" fill="#121A12"/><circle cx="166" cy="126" r="5" fill="#FFFFFF" opacity="1"/><circle cx="152" cy="139" r="2.5" fill="#FFFFFF" opacity="1"/>
+<path d="M118 172 Q128 180 138 172" stroke="#2E6B1C" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+</svg>

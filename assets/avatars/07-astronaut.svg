@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Astronaut">
+  <title>Astronaut</title>
+  <defs>
+    <linearGradient id="astronaut-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#45307E"/>
+      <stop offset="1" stop-color="#120A2E"/>
+    </linearGradient>
+    <clipPath id="astronaut-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#astronaut-clip)">
+    <rect width="256" height="256" fill="url(#astronaut-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <defs><linearGradient id="astronaut-visor" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#4A55C8"/><stop offset="1" stop-color="#0E1030"/></linearGradient></defs>
+<circle cx="40" cy="80" r="2.5" fill="#FFFFFF" opacity="1"/><circle cx="64" cy="40" r="2" fill="#FFFFFF" opacity="1"/><circle cx="216" cy="150" r="2" fill="#FFFFFF" opacity="1"/><circle cx="30" cy="160" r="2" fill="#FFFFFF" opacity="1"/><path d="M220 93 Q220 100 227 100 Q220 100 220 107 Q220 100 213 100 Q220 100 220 93Z" fill="#FFFFFF" opacity="1"/>
+<circle cx="206" cy="54" r="15" fill="#FF9500"/>
+<ellipse cx="206" cy="54" rx="26" ry="7" fill="none" stroke="#FFCC00" stroke-width="3.5" transform="rotate(-20 206 54)"/>
+<path d="M56 256 Q60 196 128 192 Q196 196 200 256Z" fill="#F2F4F8"/>
+<ellipse cx="128" cy="198" rx="62" ry="14" fill="#C9CFDB"/>
+<rect x="104" y="214" width="48" height="30" rx="7" fill="#C9CFDB"/>
+<circle cx="116" cy="229" r="4.5" fill="#FF3B30"/><circle cx="128" cy="229" r="4.5" fill="#34C759"/><circle cx="140" cy="229" r="4.5" fill="#FFCC00"/>
+<rect x="44" y="106" width="16" height="32" rx="7" fill="#C9CFDB"/>
+<rect x="196" y="106" width="16" height="32" rx="7" fill="#C9CFDB"/>
+<circle cx="128" cy="122" r="76" fill="#F2F4F8"/>
+<path d="M128 46 A76 76 0 0 1 204 122 A76 76 0 0 1 128 198" fill="#DEE2EA"/>
+<rect x="72" y="82" width="112" height="82" rx="41" fill="url(#astronaut-visor)"/>
+<path d="M90 108 Q98 94 118 92" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" fill="none" opacity="0.75"/>
+<circle cx="162" cy="142" r="5" fill="#FFFFFF" opacity="0.45"/><circle cx="150" cy="150" r="2.5" fill="#FFFFFF" opacity="0.45"/>
+  </g>
+</svg>

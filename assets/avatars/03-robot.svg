@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-label="Robot">
+  <title>Robot</title>
+  <defs>
+    <linearGradient id="robot-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#62AEFF"/>
+      <stop offset="1" stop-color="#007AFF"/>
+    </linearGradient>
+    <clipPath id="robot-clip"><circle cx="128" cy="128" r="128"/></clipPath>
+  </defs>
+  <g clip-path="url(#robot-clip)">
+    <rect width="256" height="256" fill="url(#robot-bg)"/>
+    <ellipse cx="96" cy="40" rx="120" ry="70" fill="#FFFFFF" opacity="0.10"/>
+    <rect x="110" y="182" width="36" height="16" fill="#8A93A3"/>
+<path d="M70 256 L76 204 Q78 192 92 192 L164 192 Q178 192 180 204 L186 256Z" fill="#C7CCD6"/>
+<rect x="104" y="212" width="48" height="30" rx="8" fill="#AEB5C2"/>
+<circle cx="118" cy="227" r="5" fill="#FF3B30"/><circle cx="138" cy="227" r="5" fill="#34C759"/>
+<path d="M128 40 V66" stroke="#C7CCD6" stroke-width="7" stroke-linecap="round"/>
+<circle cx="128" cy="36" r="11" fill="#FF3B30"/><circle cx="131" cy="32" r="3.5" fill="#FFFFFF" opacity="0.8"/>
+<rect x="40" y="104" width="22" height="48" rx="9" fill="#9AA3B2"/>
+<rect x="194" y="104" width="22" height="48" rx="9" fill="#9AA3B2"/>
+<rect x="56" y="62" width="144" height="124" rx="34" fill="#E9EDF3"/>
+<rect x="74" y="84" width="108" height="78" rx="22" fill="#1C2433"/>
+<rect x="92" y="98" width="22" height="28" rx="11" fill="#5CF2E0"/><rect x="102" y="102" width="7" height="9" rx="3.5" fill="#FFFFFF" opacity="0.9"/><rect x="142" y="98" width="22" height="28" rx="11" fill="#5CF2E0"/><rect x="152" y="102" width="7" height="9" rx="3.5" fill="#FFFFFF" opacity="0.9"/>
+<path d="M110 140 Q128 152 146 140" stroke="#5CF2E0" stroke-width="5" stroke-linecap="round" fill="none"/>
+<circle cx="88" cy="146" r="6" fill="#FF6B9A" opacity="0.8"/><circle cx="168" cy="146" r="6" fill="#FF6B9A" opacity="0.8"/>
+<circle cx="70" cy="76" r="4" fill="#C7CCD6"/><circle cx="186" cy="76" r="4" fill="#C7CCD6"/>
+  </g>
+</svg>
