@@ -1,6 +1,10 @@
 # Claude Code's per-machine settings: local permission grants, not project config.
 .claude/settings.local.json
 
+# Python bytecode from running the tools
+__pycache__/
+*.pyc
+
 # Windows and macOS file-manager droppings
 Thumbs.db
 desktop.ini
