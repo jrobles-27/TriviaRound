@@ -45,6 +45,14 @@ TIMEOUT = 120
 DIFFICULTIES = {"easy", "medium", "hard"}
 STATUSES = {"draft", "live", "retired"}
 
+# An option a spreadsheet has turned into a date: "05-Jun" where 5/6 was
+# meant, "Jan-13" where the denominator was too big to be a month, or
+# "05/07/2005" where the answer was 5-7-5.
+_MON = "Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec"
+DATE_SHAPED = re.compile(
+    rf"^(?:\d{{1,2}}-(?:{_MON})|(?:{_MON})-\d{{1,2}}|\d{{1,2}}/\d{{1,2}}/\d{{2,4}})$"
+)
+
 STOP = set(
     "a an the of in on at to for from which what who whose when where is are was were "
     "does do did by with as and or its it this that these those how many much named "
@@ -267,6 +275,20 @@ def main() -> int:
             print(f"   line {n}: {why}")
         if len(rejected) > 20:
             print(f"   …and {len(rejected) - 20} more")
+
+    # A spreadsheet reads a bare fraction as a date, so "5/6" arrives as
+    # "05-Jun" and a maths question offers four dates as its answers. These
+    # are not rejected — "Jun-12" is a real answer to a question about a
+    # holiday — but nobody spots them in a file of five thousand rows.
+    suspect = [(q["_line"], q["prompt"], o)
+               for q in good for o in q["options"] if DATE_SHAPED.match(o)]
+    if suspect:
+        print(f"\n{len(suspect)} options look like a spreadsheet turned them "
+              "into dates. If one was meant to be a fraction, 05-Jun is 5/6:")
+        for n, prompt, o in suspect[:20]:
+            print(f"   line {n}: {o!r}  in  {prompt[:60]}")
+        if len(suspect) > 20:
+            print(f"   …and {len(suspect) - 20} more")
 
     # Near-identical questions
     skipped_dupes = 0

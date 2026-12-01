@@ -379,7 +379,7 @@ Which German mathematician developed calculus independently of Isaac Newton?,Dav
 Which Russian mathematician proved the Poincare conjecture in the early 2000s?,Andrey Kolmogorov,Grigori Perelman,Sofya Kovalevskaya,Nikolai Lobachevsky,Grigori Perelman,He declined both the Fields Medal and a million-dollar Clay prize.,mathematics,Russia,hard,no
 What is the name of the longest side of a right-angled triangle?,Altitude,Opposite,Hypotenuse,Adjacent,Hypotenuse,It is the side opposite the right angle.,mathematics,,easy,no
 How many degrees are in a full circle?,360,270,180,400,360,The 360-degree division dates back to ancient Babylonian mathematics.,mathematics,,easy,no
-What is 0.75 written as a fraction in lowest terms?,01-Apr,03-May,07-May,03-Apr,03-Apr,Seventy-five hundredths reduces by dividing top and bottom by 25.,mathematics,,easy,no
+What is 0.75 written as a fraction in lowest terms?,1/4,3/5,7/5,3/4,3/4,Seventy-five hundredths reduces by dividing top and bottom by 25.,mathematics,,easy,no
 Which empire was founded by Cyrus the Great in the 6th century BC?,Achaemenid Persian Empire,Assyrian Empire,Parthian Empire,Sasanian Empire,Achaemenid Persian Empire,It grew to stretch from Anatolia to the Indus.,history,Iran,medium,no
 Which 1494 treaty divided newly found lands between Spain and Portugal?,Treaty of Tordesillas,Treaty of Utrecht,Treaty of Madrid,Treaty of Zaragoza,Treaty of Tordesillas,It set a line of demarcation west of the Cape Verde Islands.,history,Spain,hard,no
 Who was the first Roman emperor?,Nero,Augustus,Julius Caesar,Trajan,Augustus,He was born Octavian and took the name Augustus in 27 BC.,history,Italy,medium,no
@@ -1267,7 +1267,7 @@ Which Filipino cookie is a crumbly milk-flavoured treat often wrapped in paper?,
 What is a Filipino folk festival that honors the Black Nazarene?,Ati-Atihan,Dinagyang,Sinulog,Traslacion,Traslacion,It is held every January 9 in Quiapo.,history,Philippines,medium,no
 In which Philippine city is the Black Nazarene housed?,Manila,Quezon City,Cebu City,Davao City,Manila,It is kept in the Quiapo Church.,history,Philippines,medium,no
 "What is the Philippine national hero's day holiday called, held in late August?",Independence Day,National Heroes Day,Rizal Day,Labor Day,National Heroes Day,It is held on the last Monday of August.,history,Philippines,medium,no
-When is Philippine Independence Day celebrated?,Jun-12,Aug-21,Nov-30,Jul-04,Jun-12,It marks the 1898 declaration.,history,Philippines,easy,no
+When is Philippine Independence Day celebrated?,June 12,August 21,November 30,July 4,June 12,It marks the 1898 declaration.,history,Philippines,easy,no
 Which Philippine holiday commemorates Andres Bonifacio's birth?,Independence Day,National Heroes Day,Bonifacio Day,Rizal Day,Bonifacio Day,It is held on November 30.,history,Philippines,medium,no
 What month is the Philippines' rainy season generally beginning?,October,January,March,June,June,The southwest monsoon brings heavy rain.,science,Philippines,medium,no
 Is the Philippine eagle one of the largest eagles in the world?,Yes,No,,,Yes,It has a wingspan up to 2 metres.,science,Philippines,medium,no
@@ -1591,7 +1591,7 @@ What is the area of a circle with radius 1?,2 times pi,Pi,Pi squared,1,Pi,Area e
 Which number is the hundredth positive integer square?,20000,1000,10000,100,10000,It is 100 squared.,mathematics,,medium,no
 What is the greatest common divisor of 12 and 18?,9,2,3,6,6,Six is the largest number dividing both.,mathematics,,medium,no
 What is the name for a shape with eight sides?,Heptagon,Decagon,Octagon,Nonagon,Octagon,A stop sign is an octagon.,mathematics,,easy,no
-What is the sum of 1/2 and 1/3?,05-Jun,02-Mar,02-May,01-Jun,05-Jun,The common denominator is 6.,mathematics,,medium,no
+What is the sum of 1/2 and 1/3?,5/6,2/3,2/5,1/6,5/6,The common denominator is 6.,mathematics,,medium,no
 What is 20 percent of 150?,20,25,15,30,30,Multiply 150 by 0.2.,mathematics,,easy,no
 "What is the mode in the set 2, 3, 3, 4, 5?",4,3,2,5,3,It is the value appearing most often.,mathematics,,easy,no
 What is the value of 5 factorial?,720,24,120,60,120,It is 5 x 4 x 3 x 2 x 1.,mathematics,,medium,no
@@ -2821,9 +2821,9 @@ What is the value of the log base 2 of 8?,2,8,4,3,3,2 cubed is 8.,mathematics,,m
 "What is the mean of 4, 8, 12?",6,8,12,10,8,Sum 24 divided by 3.,mathematics,,easy,no
 "What is the mode of 2, 3, 3, 5, 7?",3,7,5,2,3,It appears most often.,mathematics,,easy,no
 "What is the range of 2, 5, 9, 14?",12,7,14,9,12,Max minus min.,mathematics,,easy,no
-What is the probability of rolling a 6 on a fair die?,01-Mar,01-Dec,01-Jun,01-Feb,01-Jun,One outcome out of six.,mathematics,,easy,no
-What is the probability of getting two heads in two fair coin flips?,01-Apr,03-Apr,01-Mar,01-Feb,01-Apr,It is one half times one half.,mathematics,,medium,no
-What is the probability of drawing a red card from a standard deck?,01-Apr,Jan-13,Jan-52,01-Feb,01-Feb,26 of 52 cards are red.,mathematics,,easy,no
+What is the probability of rolling a 6 on a fair die?,1/3,1/12,1/6,1/2,1/6,One outcome out of six.,mathematics,,easy,no
+What is the probability of getting two heads in two fair coin flips?,1/4,3/4,1/3,1/2,1/4,It is one half times one half.,mathematics,,medium,no
+What is the probability of drawing a red card from a standard deck?,1/4,1/13,1/52,1/2,1/2,26 of 52 cards are red.,mathematics,,easy,no
 How many ways can 3 people be arranged in a line?,3,12,9,6,6,It is 3 factorial.,mathematics,,medium,no
 "How many ways can you choose 2 items from 5, ignoring order?",5,20,25,10,10,It is 5 choose 2.,mathematics,,medium,no
 What is the sum of the numbers 1 to 100?,"5,500","4,950","5,050","5,000","5,050",Gauss famously found it as a child.,mathematics,,medium,no
@@ -2835,8 +2835,8 @@ What is 111 times 111?,"11,321","12,321","12,221","13,321","12,321",It forms a p
 "What is 1,000 divided by 8?",130,150,120,125,125,"It is one eighth of 1,000.",mathematics,,easy,no
 What is one third as a decimal rounded to two places?,0.3,0.36,0.33,0.31,0.33,It repeats forever.,mathematics,,easy,no
 What is 3/8 as a decimal?,0.4,0.35,0.38,0.375,0.375,3 divided by 8.,mathematics,,medium,no
-What is 0.75 as a fraction?,07-Oct,02-Mar,03-Apr,04-May,03-Apr,It equals 75 over 100.,mathematics,,easy,no
-What is the reciprocal of 4/7?,-0.571428571,07-Apr,04-Jul,Jan-28,07-Apr,Flip the fraction.,mathematics,,easy,no
+What is 0.75 as a fraction?,7/10,2/3,3/4,4/5,3/4,It equals 75 over 100.,mathematics,,easy,no
+What is the reciprocal of 4/7?,-4/7,7/4,4/7,1/28,7/4,Flip the fraction.,mathematics,,easy,no
 What is the value of the Roman numeral XLIV?,64,46,44,54,44,XL is 40 and IV is 4.,mathematics,,medium,no
 What is the value of the Roman numeral MCMXC?,"1,890","1,990","1,900","2,090","1,990","It is 1,000 plus 900 plus 90.",mathematics,,hard,no
 Who is the Greek mathematician known for The Elements?,Archimedes,Apollonius,Pythagoras,Euclid,Euclid,It is a geometry textbook.,mathematics,Greece,medium,no
@@ -2875,7 +2875,7 @@ What is the name for a number multiplied by itself?,Root,Factorial,Cube,Square,S
 What is the name for the horizontal axis in a coordinate plane?,Y-axis,Z-axis,Origin,X-axis,X-axis,It runs left to right.,mathematics,,easy,no
 What is the point where the axes meet called?,Intercept,Origin,Vertex,Apex,Origin,"It is at 0, 0.",mathematics,,easy,no
 What is the name for the slope-intercept form of a line?,ax + by = c,y = mx + b,y = a x squared,x = k,y = mx + b,m is the slope.,mathematics,,medium,no
-What is the slope of the line y = 3x + 2?,2,5,3,01-Mar,3,It is the coefficient of x.,mathematics,,easy,no
+What is the slope of the line y = 3x + 2?,2,5,3,1/3,3,It is the coefficient of x.,mathematics,,easy,no
 What is the y-intercept of the line y = 3x + 2?,5,2,3,0,2,It is the constant term.,mathematics,,easy,no
 What are the solutions of x squared = 16?,8 and -8,4 and -4,4 only,2 and -2,4 and -4,Both signs work.,mathematics,,easy,no
 What is the solution of 2x + 5 = 17?,4,8,6,11,6,"Subtract 5, divide by 2.",mathematics,,easy,no
@@ -4266,7 +4266,7 @@ What is the word for giving human traits to non-human things?,Personification,Me
 What is the word for the main character in a story?,Protagonist,Antagonist,Narrator,Author,Protagonist,It is also called the hero.,language,,medium,no
 What is the word for the opponent of the main character?,Sidekick,Antagonist,Narrator,Protagonist,Antagonist,It creates conflict.,language,,medium,no
 What is the term for the turning point of a story?,Prologue,Exposition,Resolution,Climax,Climax,It is the moment of highest tension.,language,,medium,no
-What is a haiku's syllable pattern?,03/05/2003,05/07/2005,07/05/2007,05/05/2005,05/07/2005,It has three lines.,language,Japan,medium,no
+What is a haiku's syllable pattern?,3-5-3,5-7-5,7-5-7,5-5-5,5-7-5,It has three lines.,language,Japan,medium,no
 How many lines are in a sonnet?,10,12,14,16,14,It follows a rhyme scheme.,language,,medium,no
 "How many vowels are in the English alphabet, commonly counted?",6,7,5,4,5,"A, E, I, O and U.",language,,easy,no
 Which letter is the most used in the English language?,A,S,T,E,E,It is the most common in text.,language,,medium,no
@@ -4473,7 +4473,7 @@ Who edited La Solidaridad newspaper in Spain after 1889?,Mariano Ponce,Jose Riza
 Who is called the Great Plebeian?,Mariano Ponce,Emilio Aguinaldo,Juan Luna,Andres Bonifacio,Andres Bonifacio,He came from a poor family.,history,Philippines,medium,no
 When did the Philippines declare independence from Spain?,"July 4, 1946","August 13, 1898","June 12, 1898","December 10, 1898","June 12, 1898","It was declared at Kawit, Cavite.",history,Philippines,easy,no
 When did the United States grant the Philippines independence?,"June 12, 1898","July 4, 1946","February 25, 1986","December 7, 1941","July 4, 1946",It followed World War II.,history,Philippines,medium,no
-When was the EDSA People Power Revolution?,Aug-83,Feb-86,Jun-98,Sep-72,Feb-86,It ended the Marcos rule.,history,Philippines,easy,no
+When was the EDSA People Power Revolution?,August 1983,February 1986,June 1998,September 1972,February 1986,It ended the Marcos rule.,history,Philippines,easy,no
 When was martial law declared by Ferdinand Marcos?,"August 21, 1983","February 25, 1986","June 12, 1978","September 21, 1972","September 21, 1972",It was announced two days later.,history,Philippines,medium,no
 Which Philippine senator was assassinated at Manila airport in 1983?,Lorenzo Tanada,Ramon Mitra,Benigno Aquino Jr.,Jose Diokno,Benigno Aquino Jr.,His death sparked opposition to Marcos.,history,Philippines,medium,no
 What were the Spanish ships that traded between Manila and Acapulco called?,Caravels,Armadas,Manila galleons,Clippers,Manila galleons,They sailed for 250 years.,history,Philippines,medium,no
