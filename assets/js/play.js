@@ -1,11 +1,19 @@
-/* The question screen: one sheet, four answers, a clock and a row of dots. */
+/* The question screen: one sheet, four answers, a row of dots.
+
+   There is no countdown. Nothing ends a question but answering it. Time is
+   still measured and sent, because the speed bonus is worth up to 40 points
+   over the first 30 seconds and nothing after — see submit_answer(). A clock
+   on screen made that a deadline; without one it is just a reward for knowing
+   the answer, and the breakdown after locking in says where the points came
+   from. */
 
 import {
   IS_DEMO, startDaily, startFreePlay, submitAnswer, finishAttempt, reportQuestion,
 } from './api.js';
 import { $, el, clear, mascot, scene } from './ui.js';
 
-const SECONDS = 30;
+/** The window the speed bonus decays over, matching submit_answer(). */
+const BONUS_SECONDS = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
 
 const params = new URLSearchParams(location.search);
@@ -22,36 +30,7 @@ const state = {
   picked: null,
   locked: false,
   startedAt: 0,
-  ticker: null,
 };
-
-/* ---------- clock ---------- */
-
-function stopTimer() {
-  if (state.ticker) clearInterval(state.ticker);
-  state.ticker = null;
-}
-
-function showClock(seconds) {
-  const s = Math.max(0, Math.ceil(seconds));
-  $('clock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
-}
-
-function tick() {
-  const left = Math.max(0, SECONDS - (performance.now() - state.startedAt) / 1000);
-  showClock(left);
-  if (left <= 0 && !state.locked) {
-    stopTimer();
-    lockIn(true);
-  }
-}
-
-function startTimer() {
-  stopTimer();
-  state.startedAt = performance.now();
-  tick();
-  state.ticker = setInterval(tick, 200);
-}
 
 /* ---------- progress dots ---------- */
 
@@ -107,7 +86,7 @@ function renderQuestion() {
   advance.onclick = () => lockIn(false);
 
   paintDots();
-  startTimer();
+  state.startedAt = performance.now();
 }
 
 function pick(i) {
@@ -120,14 +99,13 @@ function pick(i) {
   $('advance').disabled = false;
 }
 
-async function lockIn(timedOut) {
-  if (state.locked) return;
+async function lockIn() {
+  if (state.locked || state.picked === null) return;
   state.locked = true;
-  stopTimer();
 
   const q = state.questions[state.index];
   const ms = Math.round(performance.now() - state.startedAt);
-  const choice = timedOut ? null : state.picked;
+  const choice = state.picked;
 
   let result;
   try {
@@ -158,12 +136,26 @@ async function lockIn(timedOut) {
   }
 
   state.results[state.index] = Boolean(result.is_correct);
+  const points = result.points ?? 0;
   if (result.is_correct) {
     state.correct += 1;
-    state.score += result.points ?? 0;
+    state.score += points;
   } else {
     state.missed += 1;
   }
+
+  // Say where the points came from, since there is no clock to infer it from.
+  // 60 is the flat part; anything above it was the speed bonus.
+  const gained = $('gained');
+  if (points > 0) {
+    const bonus = points - 60;
+    gained.textContent = bonus > 0 ? `+${points}  ·  60 + ${bonus} speed` : `+${points}`;
+    gained.title = `Answered in ${(ms / 1000).toFixed(1)}s. The bonus fades to nothing over `
+                 + `${BONUS_SECONDS} seconds.`;
+  } else {
+    gained.textContent = '';
+  }
+  gained.hidden = points <= 0;
 
   $('score-line').textContent = `${state.score} points · ${state.correct} correct`;
   paintDots();
@@ -177,6 +169,7 @@ async function lockIn(timedOut) {
 
 function next() {
   state.index += 1;
+  $('gained').hidden = true;
   renderQuestion();
 }
 
@@ -184,7 +177,6 @@ function next() {
 
 /** Replaces the question, the answers and the footer with one result sheet. */
 function closeRound(html) {
-  stopTimer();
   const wrap = document.querySelector('.qwrap');
   wrap.innerHTML = `<section class="qsheet">${html}</section>`;
 }
@@ -212,7 +204,6 @@ async function finish() {
     </div>`);
 
   document.title = 'Round complete — Trivia Round';
-  $('clock').hidden = true;
 }
 
 /* ---------- report ---------- */
@@ -258,9 +249,37 @@ function initReport() {
 
 /* ---------- boot ---------- */
 
+/**
+ * The daily is one attempt a day, which the database already enforces —
+ * start_daily() hands back the attempt you already have. This is the screen
+ * for that, instead of silently replaying a round you cannot score again.
+ *
+ * It shows the score and how many you answered, which is all start_daily()
+ * returns. A per-question review needs an RPC that can send correct_index for
+ * your own finished attempt; there isn't one yet.
+ */
+function showSpentDaily(round) {
+  const total = (round.questions ?? []).length || 10;
+
+  closeRound(`
+    <div class="state">
+      <div class="state__art">${mascot('happy', { size: 140 })}</div>
+      <strong>${round.score ?? 0} Points</strong>
+      You answered ${round.answered ?? total} of ${total} today
+      <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">
+        Everyone gets the same ten, once. The next round opens at midnight in Manila.
+      </p>
+      <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn--primary" href="play.html?mode=free">Keep Playing</a>
+        <a class="btn" href="rankings.html">Rankings</a>
+      </div>
+    </div>`);
+
+  document.title = "Today's round is done — Trivia Round";
+}
+
 async function main() {
   initReport();
-  showClock(SECONDS);
 
   let round;
   try {
@@ -269,12 +288,27 @@ async function main() {
       : await startFreePlay(params.get('category'), 10);
   } catch (err) {
     console.error(err);
-    closeRound(
-      `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
-      + `<strong>Could not start the round</strong>${
-        IS_DEMO ? 'Add your Supabase keys in assets/js/config.js.' : 'Try again in a moment.'
-      }</div>`
-    );
+
+    // 28000 is the signed-out case from start_daily / start_free_play. Telling
+    // someone to "try again in a moment" when they need an account is useless.
+    const needsAccount = err?.code === '28000' || /sign in/i.test(err?.message ?? '');
+
+    if (needsAccount) {
+      closeRound(
+        `<div class="state"><div class="state__art">${mascot('idle', { size: 140 })}</div>`
+        + '<strong>Sign in to play</strong>'
+        + 'Rounds are tied to an account so your streak and score are kept.'
+        + '<div style="margin-top:24px"><a class="btn btn--primary" href="index.html">'
+        + 'Back to Home</a></div></div>'
+      );
+    } else {
+      closeRound(
+        `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
+        + `<strong>Could not start the round</strong>${
+          IS_DEMO ? 'Add your Supabase keys in assets/js/config.js.' : 'Try again in a moment.'
+        }</div>`
+      );
+    }
     return;
   }
 
@@ -287,6 +321,22 @@ async function main() {
       + '<strong>No questions yet</strong>Add some in the admin panel.</div>'
     );
     return;
+  }
+
+  if (mode === 'daily' && round.finished) {
+    showSpentDaily(round);
+    return;
+  }
+
+  // Part-way through: pick up at the first unanswered question rather than
+  // starting over. Answers go in order, so the count is the index.
+  const answered = Math.min(round.answered ?? 0, state.questions.length - 1);
+  state.index = answered;
+  state.score = round.score ?? 0;
+  state.correct = 0;
+  state.results = new Array(answered).fill(true);
+  if (answered > 0) {
+    $('score-line').textContent = `${state.score} points · resumed at ${answered + 1}`;
   }
 
   renderQuestion();
