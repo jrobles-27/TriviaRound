@@ -3,7 +3,7 @@
   roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
   getCategories,
 } from './api.js';
-import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG } from './ui.js';
+import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG, mascot } from './ui.js';
 
 const CIRC = 119.38;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -82,11 +82,19 @@ async function renderLobby() {
                                        && r.players < r.capacity);
   const running = rooms.filter((r) => r.status === 'playing');
   const free = rooms.filter((r) => r.status === 'open' && r.players === 0);
+  // A room that has just finished is in none of the buckets above, which is
+  // how the counts came to say "11 free" out of twelve. It frees itself a
+  // couple of minutes after the last question.
+  const finishing = rooms.filter((r) => r.status === 'finished');
 
   $('subtitle').textContent = joinable.length
     ? `${joinable.length} Room${joinable.length === 1 ? '' : 's'} Waiting`
     : 'No Rooms Waiting';
-  $('submeta').textContent = `${free.length} free · ${running.length} in progress`;
+  $('submeta').textContent = [
+    `${free.length} free`,
+    running.length ? `${running.length} in progress` : null,
+    finishing.length ? `${finishing.length} finishing` : null,
+  ].filter(Boolean).join(' · ');
 
   const box = clear($('lobby'));
 
@@ -341,6 +349,10 @@ function render(s) {
 
   renderPlayers(s);
 
+  // The header clock only belongs there while a question is running.
+  show('head-timer', s.status === 'playing');
+  show('head-side', s.status !== 'playing');
+
   show('setup', s.status === 'open' && s.is_host);
   show('waiting', s.status === 'open' && !s.is_host);
   show('game', s.status === 'playing');
@@ -371,7 +383,50 @@ function render(s) {
         ])
       );
     });
+    paintVerdict(s);
   }
+}
+
+/** Where you came, in words, before the table of everyone else. */
+function paintVerdict(s) {
+  const box = $('verdict');
+  if (!box) return;
+
+  const total = s.players.length;
+  const idx = s.players.findIndex((p) => p.is_me);
+  if (idx < 0 || !total) { box.hidden = true; return; }
+
+  const me = s.players[idx];
+  const place = idx + 1;
+  // Players on the same score share a place; coming "third" out of three
+  // when all three tied would be a lie.
+  const tied = s.players.filter((p) => p.score === me.score).length > 1;
+  const nth = (n) => {
+    const s10 = n % 10;
+    const s100 = n % 100;
+    if (s10 === 1 && s100 !== 11) return `${n}st`;
+    if (s10 === 2 && s100 !== 12) return `${n}nd`;
+    if (s10 === 3 && s100 !== 13) return `${n}rd`;
+    return `${n}th`;
+  };
+
+  let headline;
+  if (total === 1) headline = 'Round complete.';
+  else if (place === 1 && !tied) headline = 'You won.';
+  else if (place === 1) headline = `You tied for first.`;
+  else if (place <= Math.ceil(total / 2)) headline = `You came ${nth(place)} of ${total}.`;
+  else if (place === total) headline = `You came last of ${total}.`;
+  else headline = `You came ${nth(place)} of ${total}. Nice try.`;
+
+  const detail = `${me.correct} of ${s.total} correct · ${me.score} points`;
+  const mood = place === 1 && total > 1 ? 'cheer'
+    : place <= Math.ceil(total / 2) ? 'happy' : 'idle';
+
+  box.hidden = false;
+  box.innerHTML = `<div class="state" style="padding:22px 12px">
+      <div class="state__art">${mascot(mood, { size: 120 })}</div>
+      <strong>${headline}</strong>${detail}
+    </div>`;
 }
 
 async function refresh() {
