@@ -4,9 +4,9 @@ Do these in order. Steps 1–9 get the game running on your machine with the
 real question bank behind it; 10–15 put it on the internet. Nothing after
 step 1 is hard to undo.
 
-**Where things stand, 1 December.** Steps 1–8 are done. What is left before
-the site goes up is **step 9: play one round and open the admin panel**, then
-10–15 to publish.
+**Where things stand, 1 December.** Steps 1–9 are done: the game runs
+locally against the real database, with 4,850 questions behind it and two
+rounds played. Everything left is publishing — **step 10 onward**.
 
 ---
 
@@ -202,7 +202,31 @@ table, and writes a duplicate report with `--dupes-out`.
 
 ---
 
-## 9. Check it worked — half done
+## 9. Check it worked — done
+
+Two rounds played on 1 December, and the whole path holds up:
+
+| | mode | score | correct | answers written | time |
+| --- | --- | --- | --- | --- | --- |
+| 1 | free | 720 | 8/10 | 10 | 109s |
+| 2 | daily | 667 | 7/10 | 10 | 69s |
+
+Both finished cleanly, ten answer rows each, scores written server-side.
+`my_stats()` returns streak 1, accuracy 75%, 20 answered, best rank 1; the
+daily board shows jrob on 667 with the Google avatar; `category_counts()`
+reports all 15.
+
+Two things that came out of it:
+
+- **Accuracy counts free play.** 15 correct out of 20 across both rounds, so
+  75%. That is one of the open decisions below, now with a real number
+  against it.
+- **Today's round is spent.** It was built from the 25 seed questions before
+  the import and has now been played, so it is no longer worth rebuilding —
+  that would shuffle the board under an attempt that already exists.
+  Tomorrow's draws from all 4,850.
+
+The original instructions, for a future check:
 
 Already confirmed: 12 tables with row-level security, 39 functions, the counts
 above, and `safe_questions` returning a correctly shaped round with no
