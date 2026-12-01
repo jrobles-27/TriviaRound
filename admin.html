@@ -1,0 +1,301 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin — Trivia Round</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E0D16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F4FA" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute('data-theme',
+        t === 'light' || t === 'dark' ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" role="img" aria-label="Trivia Round">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="36 14" transform="rotate(-62 12 12)"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__name">Trivia Round</span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="play.html?mode=free">Play</a>
+      <a href="categories.html">Categories</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="match.html">Match</a>
+    </div>
+    <div class="nav__end">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+      <a class="user-pill" id="account" href="#signin">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span id="account-name">Sign In</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="pagehead">
+    <div>
+      <p class="pagehead__eyebrow">Admin</p>
+      <h1 class="pagehead__title">Control Panel</h1>
+    </div>
+    <span class="rule" aria-hidden="true"></span>
+    <div class="sidenote">
+      <span class="sidenote__title" id="open-reports">&nbsp;</span>
+      <span class="sidenote__meta" id="open-reports-sub"></span>
+    </div>
+    <div class="actions">
+      <div class="tabs" role="tablist" aria-label="Admin sections">
+        <button type="button" class="tab" id="tab-stats" role="tab" aria-selected="true">Stats</button>
+        <button type="button" class="tab" id="tab-reports" role="tab" aria-selected="false">Reports</button>
+        <button type="button" class="tab" id="tab-questions" role="tab" aria-selected="false">Questions</button>
+        <button type="button" class="tab" id="tab-add" role="tab" aria-selected="false">Add</button>
+        <button type="button" class="tab" id="tab-import" role="tab" aria-selected="false">Import</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="errorbar" id="error-bar" hidden></div>
+
+  <div id="gate"></div>
+
+  <!-- Stats -->
+  <section id="panel-stats" hidden>
+    <div class="metrics" style="margin-bottom:16px">
+      <div class="card metric">
+        <span class="metric__glow" aria-hidden="true"></span>
+        <span class="metric__label">Players</span>
+        <span>
+          <span class="metric__value" id="s-players">0</span>
+          <span class="metric__sub" id="s-players-sub">0 joined this week</span>
+        </span>
+      </div>
+      <div class="card metric metric--accent">
+        <span class="metric__glow" aria-hidden="true"></span>
+        <span class="metric__label">Rounds Today</span>
+        <span class="metric__row">
+          <span class="metric__value" id="s-rounds">0</span>
+          <span class="pill-dark" id="s-rounds-sub">0 finished</span>
+        </span>
+      </div>
+      <div class="card metric">
+        <span class="metric__label">Questions</span>
+        <span>
+          <span class="metric__value" id="s-questions">0</span>
+          <span class="metric__sub" id="s-questions-sub">live</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="split">
+      <section class="card card--pad split__main">
+        <div class="card__head">
+          <span class="card__title">Players per day</span>
+          <span class="card__meta">Last 14 days</span>
+        </div>
+        <div class="chart" id="s-chart" role="img" aria-label="Finished daily rounds per day over the last fortnight"></div>
+      </section>
+      <aside class="split__side">
+        <section class="card card--pad">
+          <div class="card__head" style="margin-bottom:10px">
+            <span class="card__title">Hardest questions</span>
+            <span class="card__meta">5+ answers</span>
+          </div>
+          <div class="tablewrap"><table class="table"><tbody id="s-hardest"></tbody></table></div>
+        </section>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Reports -->
+  <section id="panel-reports" hidden>
+    <div class="card card--pad">
+      <div class="card__head">
+        <span class="card__title">Reports</span>
+        <span class="card__meta"></span>
+        <select class="input" id="report-filter" style="width:auto">
+          <option value="open" selected>Open</option>
+          <option value="reviewing">Reviewing</option>
+          <option value="resolved">Resolved</option>
+          <option value="rejected">Rejected</option>
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div class="tablewrap">
+        <table class="table">
+          <thead><tr><th>When</th><th>Question</th><th>Reason</th><th>Detail</th><th>By</th><th></th></tr></thead>
+          <tbody id="reports-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Questions -->
+  <section id="panel-questions" hidden>
+    <div class="card card--pad">
+      <div class="card__head">
+        <span class="card__title">Questions</span>
+        <span class="card__meta"></span>
+        <input class="input" id="q-search" placeholder="Search text" style="width:auto;min-width:200px">
+        <select class="input" id="q-status" style="width:auto">
+          <option value="all">All</option>
+          <option value="live" selected>Live</option>
+          <option value="draft">Draft</option>
+          <option value="retired">Retired</option>
+        </select>
+      </div>
+      <div class="tablewrap">
+        <table class="table">
+          <thead><tr><th>#</th><th>Question</th><th>Answer</th><th>Category</th><th>Asked</th><th>Accuracy</th><th>Status</th><th></th></tr></thead>
+          <tbody id="questions-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Add one -->
+  <section id="panel-add" hidden>
+    <div class="card card--pad" style="max-width:720px">
+      <div class="card__head">
+        <span class="card__title">Add a question</span>
+        <span class="card__meta" id="add-note"></span>
+      </div>
+      <form id="add-form">
+        <input type="hidden" id="f-id">
+        <div class="field">
+          <label for="f-prompt">Question</label>
+          <textarea class="input" id="f-prompt" required></textarea>
+        </div>
+        <div class="row2">
+          <div class="field"><label for="f-o0">Option A</label><input class="input" id="f-o0" required></div>
+          <div class="field"><label for="f-o1">Option B</label><input class="input" id="f-o1" required></div>
+          <div class="field"><label for="f-o2">Option C</label><input class="input" id="f-o2"></div>
+          <div class="field"><label for="f-o3">Option D</label><input class="input" id="f-o3"></div>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="f-correct">Correct option</label>
+            <select class="input" id="f-correct">
+              <option value="0">A</option><option value="1">B</option>
+              <option value="2">C</option><option value="3">D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-category">Category</label>
+            <select class="input" id="f-category"></select>
+          </div>
+          <div class="field">
+            <label for="f-difficulty">Difficulty</label>
+            <select class="input" id="f-difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-explanation">Explanation</label>
+          <textarea class="input" id="f-explanation" placeholder="Shown after the answer is locked in"></textarea>
+        </div>
+        <div class="row3">
+          <div class="field">
+            <label for="f-country">Country</label>
+            <input class="input" id="f-country" placeholder="Blank if the question is global">
+          </div>
+          <div class="field"><label for="f-tags">Tags, comma separated</label><input class="input" id="f-tags" placeholder="modern, classic"></div>
+          <div class="field">
+            <label for="f-status">Status</label>
+            <select class="input" id="f-status">
+              <option value="draft" selected>Draft</option>
+              <option value="live">Live</option>
+            </select>
+          </div>
+        </div>
+        <div class="field"><label for="f-source">Source URL</label><input class="input" id="f-source" placeholder="Optional"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="submit" class="btn btn--primary" id="f-save">Save Question</button>
+          <button type="button" class="btn" id="f-reset">Clear</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Bulk import -->
+  <section id="panel-import" hidden>
+    <div class="card card--pad" style="max-width:860px">
+      <div class="card__head">
+        <span class="card__title">Bulk import from CSV</span>
+        <span class="card__meta"></span>
+        <a class="card__link" href="assets/sample-questions.csv" download>Download template</a>
+      </div>
+
+      <p class="qa__why" style="margin-bottom:16px">
+        Columns: <code>question, option_a, option_b, option_c, option_d, answer,
+        explanation, category, country, difficulty</code> — the question-bank format,
+        where <code>answer</code> is the correct option's own text.
+        The older <code>prompt</code> + <code>correct</code> (A/B/C/D or 0–3) still works,
+        and so do <code>tags</code>, <code>source_url</code> and <code>status</code>.
+        <code>option_c</code> and <code>option_d</code> may be blank for true/false.
+        Every row is tried on its own, so one bad line does not lose the rest.
+      </p>
+
+      <div class="row2" style="margin-bottom:4px">
+        <div class="field">
+          <label for="csv-status">Import these as</label>
+          <select class="input" id="csv-status">
+            <option value="live" selected>Live — playable straight away</option>
+            <option value="draft">Draft — hold them back</option>
+            <option value="">Whatever each row says</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="csv-batch">Rows per request</label>
+          <input class="input" type="number" id="csv-batch" value="200" min="25" max="500" step="25">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="csv-file">CSV file</label>
+        <input class="input" type="file" id="csv-file" accept=".csv,text/csv">
+      </div>
+      <div class="field">
+        <label for="csv-text">Or paste the rows</label>
+        <textarea class="input" id="csv-text" style="min-height:140px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px"></textarea>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <button type="button" class="btn" id="csv-preview">Check File</button>
+        <button type="button" class="btn btn--primary" id="csv-import" disabled>Import</button>
+        <span class="card__meta" id="csv-note"></span>
+      </div>
+
+      <div id="csv-result" style="margin-top:20px"></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Trivia Round admin</span>
+    <span><a href="index.html">Back to site</a></span>
+  </footer>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/admin.js"></script>
+</body>
+</html>

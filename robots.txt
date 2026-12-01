@@ -1,0 +1,6 @@
+﻿User-agent: *
+Allow: /
+Disallow: /play.html
+Disallow: /admin.html
+
+Sitemap: https://jrobles-27.github.io/TriviaRound/sitemap.xml

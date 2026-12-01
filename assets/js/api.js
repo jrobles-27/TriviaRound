@@ -1,0 +1,315 @@
+/* Supabase client, auth and the RPC wrappers.
+
+   Design rule this file exists to enforce: the browser never receives a
+   question's correct answer. Questions come back through RPCs that omit it,
+   and grading happens inside Postgres. Until SUPABASE_URL is filled in,
+   everything falls back to the sample data at the bottom so the pages render. */
+
+import { SUPABASE_URL, SUPABASE_ANON_KEY, REDIRECT_URL, isConfigured } from './config.js';
+
+const SUPABASE_ESM = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.47.10/+esm';
+
+let clientPromise = null;
+
+export function getClient() {
+  if (!isConfigured) return Promise.resolve(null);
+  if (!clientPromise) {
+    clientPromise = import(SUPABASE_ESM).then(({ createClient }) =>
+      createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+      })
+    );
+  }
+  return clientPromise;
+}
+
+/* ---------- auth ---------- */
+
+export async function signInWithGoogle() {
+  const sb = await getClient();
+  if (!sb) throw new Error('Supabase is not configured yet.');
+  const { error } = await sb.auth.signInWithOAuth({
+    provider: 'google',
+    options: { redirectTo: REDIRECT_URL },
+  });
+  if (error) throw error;
+}
+
+export async function signOut() {
+  const sb = await getClient();
+  if (sb) await sb.auth.signOut();
+}
+
+export async function getSession() {
+  const sb = await getClient();
+  if (!sb) return null;
+  const { data } = await sb.auth.getSession();
+  return data.session ?? null;
+}
+
+export async function onAuthChange(fn) {
+  const sb = await getClient();
+  if (!sb) return () => {};
+  const { data } = sb.auth.onAuthStateChange((_event, session) => fn(session));
+  return () => data.subscription.unsubscribe();
+}
+
+export async function getProfile() {
+  const sb = await getClient();
+  if (!sb) return null;
+  const session = await getSession();
+  if (!session) return null;
+  const { data, error } = await sb
+    .from('profiles')
+    .select('id, username, display_name, avatar_url, role')
+    .eq('id', session.user.id)
+    .maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
+/* ---------- reads ---------- */
+
+export async function getCategories() {
+  const sb = await getClient();
+  if (!sb) return DEMO.categories;
+  const { data, error } = await sb.rpc('category_counts');
+  if (error) throw error;
+  return data;
+}
+
+export async function getMyStats() {
+  const sb = await getClient();
+  if (!sb) return DEMO.stats;
+  const { data, error } = await sb.rpc('my_stats');
+  if (error) throw error;
+  return data;
+}
+
+export async function getDailyLeaderboard(limit = 5) {
+  const sb = await getClient();
+  if (!sb) return DEMO.leaderboard;
+  const { data, error } = await sb.rpc('daily_leaderboard', { p_limit: limit });
+  if (error) throw error;
+  return data;
+}
+
+/* ---------- play ---------- */
+
+/** Starts (or resumes) today's daily round. Returns { attempt_id, questions, answered }. */
+export async function startDaily() {
+  const sb = await getClient();
+  if (!sb) return DEMO.round;
+  const { data, error } = await sb.rpc('start_daily');
+  if (error) throw error;
+  return data;
+}
+
+/** Starts a free-play run. Returns { attempt_id, questions }. */
+export async function startFreePlay(categorySlug = null, limit = 10) {
+  const sb = await getClient();
+  if (!sb) return DEMO.round;
+  const { data, error } = await sb.rpc('start_free_play', {
+    p_category: categorySlug,
+    p_limit: limit,
+  });
+  if (error) throw error;
+  return data;
+}
+
+/** Grades one answer server-side. Returns { is_correct, correct_index, explanation, points }. */
+export async function submitAnswer(attemptId, questionId, chosenIndex, msTaken) {
+  const sb = await getClient();
+  if (!sb) return demoGrade(questionId, chosenIndex);
+  const { data, error } = await sb.rpc('submit_answer', {
+    p_attempt_id: attemptId,
+    p_question_id: questionId,
+    p_choice: chosenIndex,
+    p_ms: msTaken,
+  });
+  if (error) throw error;
+  return data;
+}
+
+export async function finishAttempt(attemptId) {
+  const sb = await getClient();
+  if (!sb) return { score: 0 };
+  const { data, error } = await sb.rpc('finish_attempt', { p_attempt_id: attemptId });
+  if (error) throw error;
+  return data;
+}
+
+export async function reportQuestion(questionId, reason, detail) {
+  const sb = await getClient();
+  if (!sb) return { ok: true };
+  const { error } = await sb.from('reports').insert({
+    question_id: questionId,
+    reason,
+    detail,
+  });
+  if (error) throw error;
+  return { ok: true };
+}
+
+/* ---------- shared RPC helper ---------- */
+
+async function rpc(name, args = {}) {
+  const sb = await getClient();
+  if (!sb) throw new Error('Supabase is not configured yet. Add your keys in assets/js/config.js.');
+  const { data, error } = await sb.rpc(name, args);
+  if (error) throw error;
+  return data;
+}
+
+/* ---------- archive, categories, rankings ---------- */
+
+export const archiveDates = (limit = 60) => rpc('archive_dates', { p_limit: limit });
+export const archiveRound = (date) => rpc('archive_round', { p_date: date });
+export const categoryPage = (slug, limit = 40) => rpc('category_page', { p_slug: slug, p_limit: limit });
+export const allTimeLeaderboard = (limit = 25) => rpc('all_time_leaderboard', { p_limit: limit });
+export const myRank = () => rpc('my_rank');
+
+/* ---------- match rooms ---------- */
+
+export const listRooms = () => rpc('list_rooms');
+export const joinRoom = (roomId) => rpc('join_room', { p_room_id: roomId });
+export const leaveRoom = (roomId) => rpc('leave_room', { p_room_id: roomId });
+export const configureRoom = (roomId, questions, seconds) =>
+  rpc('configure_room', { p_room_id: roomId, p_questions: questions, p_seconds: seconds });
+export const startRoom = (roomId) => rpc('start_room', { p_room_id: roomId });
+export const roomState = (roomId) => rpc('room_state', { p_room_id: roomId });
+export const advanceRoom = (roomId, fromIndex) =>
+  rpc('advance_room', { p_room_id: roomId, p_from_index: fromIndex });
+export const submitRoomAnswer = (roomId, questionId, choice, ms) =>
+  rpc('submit_room_answer', {
+    p_room_id: roomId, p_question_id: questionId, p_choice: choice, p_ms: ms,
+  });
+
+/** Live updates for one room. Returns an unsubscribe function. */
+export async function subscribeRoom(roomId, onChange) {
+  const sb = await getClient();
+  if (!sb) return () => {};
+  const channel = sb
+    .channel(`room-${roomId}`)
+    .on('postgres_changes',
+      { event: '*', schema: 'public', table: 'rooms', filter: `id=eq.${roomId}` },
+      onChange)
+    .on('postgres_changes',
+      { event: '*', schema: 'public', table: 'room_players', filter: `room_id=eq.${roomId}` },
+      onChange)
+    .subscribe();
+  return () => sb.removeChannel(channel);
+}
+
+/** Live updates for the lobby list. */
+export async function subscribeLobby(onChange) {
+  const sb = await getClient();
+  if (!sb) return () => {};
+  const channel = sb
+    .channel('lobby')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'rooms' }, onChange)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'room_players' }, onChange)
+    .subscribe();
+  return () => sb.removeChannel(channel);
+}
+
+/* ---------- admin ---------- */
+
+export const adminStats = () => rpc('admin_stats');
+export const adminReports = (status = 'open') => rpc('admin_reports', { p_status: status });
+export const adminSetReportStatus = (id, status) =>
+  rpc('admin_set_report_status', { p_id: id, p_status: status });
+export const adminQuestions = (search = null, status = null, limit = 50) =>
+  rpc('admin_questions', { p_search: search, p_status: status, p_limit: limit });
+export const adminSetQuestionStatus = (id, status) =>
+  rpc('admin_set_question_status', { p_id: id, p_status: status });
+export const adminSaveQuestion = (question) => rpc('admin_save_question', { p: question });
+export const adminImportQuestions = (rows) => rpc('admin_import_questions', { p_rows: rows });
+
+/* ---------- sample data, used only before Supabase is configured ---------- */
+
+const DEMO = {
+  categories: [
+    { slug: 'history', name: 'History', question_count: 312 },
+    { slug: 'science', name: 'Science', question_count: 286 },
+    { slug: 'mathematics', name: 'Mathematics', question_count: 164 },
+    { slug: 'geography', name: 'Geography', question_count: 241 },
+    { slug: 'technology', name: 'Technology', question_count: 198 },
+    { slug: 'literature', name: 'Literature', question_count: 177 },
+    { slug: 'film-tv', name: 'Film & TV', question_count: 254 },
+    { slug: 'music', name: 'Music', question_count: 229 },
+    { slug: 'sport', name: 'Sport', question_count: 203 },
+    { slug: 'health-body', name: 'Health & Body', question_count: 146 },
+    { slug: 'food', name: 'Food', question_count: 132 },
+    { slug: 'art-design', name: 'Art & Design', question_count: 119 },
+    { slug: 'language', name: 'Language', question_count: 108 },
+    { slug: 'business', name: 'Business', question_count: 94 },
+    { slug: 'politics', name: 'Politics', question_count: 87 },
+  ],
+  stats: {
+    streak: 0,
+    best_streak: 0,
+    accuracy: null,
+    answered: 0,
+    best_rank: null,
+    recent_scores: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+  },
+  // Sample names, so the board on the landing page shows its shape before
+  // Supabase is connected. The real board starts empty each morning.
+  leaderboard: [
+    { username: 'mikaela.p', score: 980 },
+    { username: 'juan.dlc', score: 955 },
+    { username: 'sage_owl', score: 940 },
+  ],
+  round: {
+    attempt_id: null,
+    answered: 0,
+    questions: [
+      {
+        id: 1,
+        prompt: 'Which Philippine city is known as the Summer Capital of the country?',
+        options: ['Tagaytay', 'Baguio', 'Sagada', 'Banaue'],
+        category: 'History',
+        country: 'Philippines',
+        tags: [],
+        difficulty: 'easy',
+      },
+      {
+        id: 2,
+        prompt: 'What is the chemical symbol for potassium?',
+        options: ['P', 'Pt', 'K', 'Po'],
+        category: 'Science',
+        tags: [],
+        difficulty: 'easy',
+      },
+      {
+        id: 3,
+        prompt: 'How many sides does a dodecagon have?',
+        options: ['10', '12', '14', '20'],
+        category: 'Mathematics',
+        tags: [],
+        difficulty: 'medium',
+      },
+    ],
+  },
+};
+
+const DEMO_ANSWERS = {
+  1: { correct_index: 1, explanation: 'Baguio sits about 1,500 m up in the Cordilleras, which keeps it far cooler than the lowlands.' },
+  2: { correct_index: 2, explanation: 'K comes from kalium, the Latin name for potash.' },
+  3: { correct_index: 1, explanation: 'Dodeca- is twelve.' },
+};
+
+function demoGrade(questionId, chosenIndex) {
+  const a = DEMO_ANSWERS[questionId] ?? { correct_index: 0, explanation: null };
+  const is_correct = chosenIndex === a.correct_index;
+  return {
+    is_correct,
+    correct_index: a.correct_index,
+    explanation: a.explanation,
+    points: is_correct ? 95 : 0,
+    demo: true,
+  };
+}
+
+export const IS_DEMO = !isConfigured;

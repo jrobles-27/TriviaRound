@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!-- Starter sitemap. tools/build_pages.py rewrites this with every category
+     and past-round page once Supabase is connected. Replace the host below
+     with your own GitHub Pages URL. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://jrobles-27.github.io/TriviaRound/</loc></url>
+  <url><loc>https://jrobles-27.github.io/TriviaRound/about.html</loc></url>
+  <url><loc>https://jrobles-27.github.io/TriviaRound/categories.html</loc></url>
+  <url><loc>https://jrobles-27.github.io/TriviaRound/archive.html</loc></url>
+  <url><loc>https://jrobles-27.github.io/TriviaRound/rankings.html</loc></url>
+  <url><loc>https://jrobles-27.github.io/TriviaRound/match.html</loc></url>
+</urlset>

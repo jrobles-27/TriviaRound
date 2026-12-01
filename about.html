@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Trivia Round Works</title>
+<meta name="description" content="How Trivia Round scores answers, when the daily round resets, how streaks work, and how match rooms are set up.">
+<link rel="canonical" href="https://jrobles-27.github.io/TriviaRound/about.html">
+<meta name="theme-color" content="#0E0D16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F4FA" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute('data-theme',
+        t === 'light' || t === 'dark' ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" role="img" aria-label="Trivia Round">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="36 14" transform="rotate(-62 12 12)"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__name">Trivia Round</span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="play.html?mode=free">Play</a>
+      <a href="categories.html">Categories</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="match.html">Match</a>
+    </div>
+    <div class="nav__end">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+      <a class="user-pill" id="account" href="#signin">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span id="account-name">Sign In</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="pagehead">
+    <div>
+      <p class="pagehead__eyebrow">About</p>
+      <h1 class="pagehead__title">How It Works</h1>
+    </div>
+  </header>
+
+  <section class="card card--pad">
+    <div class="prose">
+      <h2>The daily round</h2>
+      <p>Ten questions, the same ten for everyone, one attempt. The set is chosen in
+      advance from the question pool and is identical whoever you are and wherever
+      you play from. It resets at midnight Manila time, which is 16:00 UTC.</p>
+
+      <h2>Scoring</h2>
+      <p>A correct answer is worth 60 points, plus up to 40 more for speed against a
+      30-second clock. A wrong answer and a timed-out answer are both worth nothing.
+      Accuracy is therefore worth far more than reflexes, which is the balance a
+      knowledge game should have.</p>
+      <p>Scoring happens on the server. Your browser sends which option you picked
+      and nothing else, so a score cannot be edited on the way out.</p>
+
+      <h2>Streaks</h2>
+      <p>Finishing a daily round extends your streak. Missing a day ends it. Your
+      best streak is kept even after the current one resets.</p>
+
+      <h2>Free play</h2>
+      <p>Random questions with no clock pressure and no limit on attempts. Free play
+      counts towards your overall accuracy and answered total, but not towards the
+      daily leaderboard or your streak.</p>
+
+      <h2>Match rooms</h2>
+      <p>Twelve rooms, up to ten players each. The first player into an empty room is
+      the host and sets how many questions the round runs for, up to 20, and how long
+      each one lasts, up to 30 seconds. Everyone sees the same question at the same
+      time, and the clock belongs to the server, so a slow connection does not hand
+      anyone an advantage. A round moves on once everyone has answered or the clock
+      runs out.</p>
+
+      <h2>Categories and tags</h2>
+      <p>Questions sit in one of fifteen categories: History, Science, Mathematics,
+      Geography, Technology, Literature, Film &amp; TV, Music, Sport, Health &amp; Body,
+      Food, Art &amp; Design, Language, Business and Politics.</p>
+      <p>Tags cut across those. Philippines is a tag rather than a category, so a
+      question about Philippine history is filed under History and tagged Philippines
+      at the same time. That keeps the game global while letting Filipino players
+      find the material that is closest to them.</p>
+
+      <h2>When answers become public</h2>
+      <p>A question's answer is published only after that question has appeared in a
+      daily round on an earlier date. You can read every past round in the
+      <a href="archive.html">archive</a>, and browse answered questions by
+      <a href="categories.html">category</a>. Today's round is never readable ahead
+      of time, by anyone.</p>
+
+      <h2>Something wrong with a question?</h2>
+      <p>Every question has a report link while you are answering it, and there is a
+      <a href="report.html">report form</a> as well. Reports go straight to the
+      moderation queue.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Trivia Round</span>
+    <span style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="categories.html">Categories</a>
+      <a href="archive.html">Daily Archive</a>
+      <a href="report.html">Report a Question</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module">
+  import { paintAccount } from './assets/js/ui.js';
+  paintAccount();
+</script>
+</body>
+</html>

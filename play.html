@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play — Trivia Round</title>
+<meta name="description" content="Answer today's ten questions, or play freely across 16 categories.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08080D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDEAF6" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        t === 'light' || t === 'dark'
+          ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      );
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+
+<div class="shell">
+
+  <h1 class="visually-hidden" id="page-title">Trivia Round</h1>
+
+  <div class="qbar">
+    <a class="pill" href="index.html">&#8249;&nbsp;Leave</a>
+    <span class="dots" id="dots" role="img" aria-label="Round progress"></span>
+    <span class="pill pill--num" id="clock" role="timer" aria-label="Seconds left">0:30</span>
+  </div>
+
+  <div class="qwrap" aria-live="polite">
+
+    <section class="qsheet" id="qcard">
+      <div class="qtags" id="q-tags"></div>
+      <p class="qprompt" id="q-prompt">&nbsp;</p>
+    </section>
+
+    <div class="options" id="q-options"></div>
+
+    <div class="why" id="q-why" hidden>
+      <p class="why__label">Why</p>
+      <p class="why__text" id="q-why-text"></p>
+    </div>
+
+    <button type="button" class="btn btn--primary btn--lg btn--block" id="advance" disabled>Lock In</button>
+
+    <div class="qfoot">
+      <button type="button" class="btn btn--quiet" id="report-btn">Report a question</button>
+      <span style="font-size:13.5px;color:var(--muted);font-weight:550" id="score-line">0 points</span>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/play.js"></script>
+</body>
+</html>

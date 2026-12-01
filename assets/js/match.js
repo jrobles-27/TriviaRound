@@ -1,0 +1,392 @@
+﻿import {
+  IS_DEMO, listRooms, joinRoom, leaveRoom, configureRoom, startRoom,
+  roomState, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
+} from './api.js';
+import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG } from './ui.js';
+
+const CIRC = 119.38;
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+const roomId = Number(new URLSearchParams(location.search).get('room')) || null;
+
+const live = {
+  state: null,
+  renderedIndex: -1,
+  picked: null,
+  answeredAt: 0,
+  shownAt: 0,
+  advancing: false,
+  unsub: null,
+  poll: null,
+  tick: null,
+};
+
+/* ------------------------------------------------------------- lobby */
+
+function roomCard(r) {
+  const full = r.players >= r.capacity;
+  const busy = r.status !== 'open';
+  const disabled = full || busy;
+
+  const badge = el('span', {
+    class: 'badge' + (!disabled ? ' badge--on' : ''),
+    text: busy ? (r.status === 'playing' ? 'In progress' : 'Finishing') : full ? 'Full' : 'Open',
+  });
+
+  return el('div', { class: 'card card--pad' }, [
+    el('div', { class: 'card__head', style: 'margin-bottom:12px' }, [
+      el('span', { class: 'card__title', text: `Room ${r.code}` }),
+      el('span', { class: 'card__meta' }),
+      badge,
+    ]),
+    el('p', {
+      class: 'qa__why',
+      style: 'margin-bottom:14px',
+      text: `${r.players} of ${r.capacity} players · ${r.question_count} questions · ${r.seconds_per_question}s each`
+        + (r.host ? ` · host ${r.host}` : ''),
+    }),
+    el('a', {
+      class: 'btn' + (disabled ? '' : ' btn--primary'),
+      href: disabled ? '#' : `match.html?room=${r.id}`,
+      text: disabled ? 'Unavailable' : r.players === 0 ? 'Open and Host' : 'Join',
+      'aria-disabled': disabled ? 'true' : null,
+      onclick: disabled ? (e) => e.preventDefault() : null,
+    }),
+  ]);
+}
+
+async function renderLobby() {
+  let rooms;
+  try {
+    rooms = await listRooms();
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  const open = rooms.filter((r) => r.status === 'open' && r.players < r.capacity).length;
+  $('subtitle').textContent = `${open} Rooms Open`;
+  $('submeta').textContent = `${rooms.length} total · 10 players each`;
+
+  const box = clear($('lobby'));
+  const grid = el('div', { class: 'grid' });
+  rooms.forEach((r) => grid.append(roomCard(r)));
+  box.append(grid);
+}
+
+async function startLobby() {
+  $('lobby').hidden = false;
+  $('room').hidden = true;
+  await renderLobby();
+  live.unsub = await subscribeLobby(() => renderLobby());
+  live.poll = setInterval(renderLobby, 6000);
+}
+
+/* -------------------------------------------------------------- room */
+
+function show(id, on) {
+  const node = $(id);
+  if (node) node.hidden = !on;
+}
+
+function renderPlayers(s) {
+  const box = clear($('players'));
+  $('player-count').textContent = `${s.players.length} of 10`;
+  s.players.forEach((p) => {
+    box.append(
+      el('div', { class: 'player' + (p.is_me ? ' player--me' : '') }, [
+        el('span', {
+          class: 'avatar avatar--art',
+          style: 'width:30px;height:30px',
+          html: avatarSVG(p.username, { size: 30 }),
+        }),
+        el('span', { class: 'player__name', text: p.username + (p.is_me ? ' (you)' : '') }),
+        s.status === 'playing' && p.answered
+          ? el('span', { class: 'badge badge--on', text: 'In' })
+          : null,
+        el('span', { class: 'player__score', text: String(p.score) }),
+      ])
+    );
+  });
+}
+
+function renderQuestion(s) {
+  const q = s.question;
+  if (!q) return;
+
+  live.renderedIndex = s.index;
+  live.picked = null;
+  live.answeredAt = 0;
+  live.shownAt = performance.now();
+
+  const tags = clear($('q-tags'));
+  [q.category, ...(q.tags || [])].filter(Boolean).forEach((t, i) => {
+    tags.append(
+      el('span', { class: 'chip' }, [
+        el('span', { class: 'chip__dot', style: `background:${DOTS[i % DOTS.length]}` }),
+        el('span', { text: t }),
+      ])
+    );
+  });
+
+  $('q-prompt').textContent = q.prompt;
+  $('q-why').hidden = true;
+  $('points-note').textContent = '';
+
+  const box = clear($('q-options'));
+  (q.options || []).forEach((text, i) => {
+    box.append(
+      el('button', {
+        type: 'button',
+        class: 'option',
+        onclick: () => answer(i),
+      }, [
+        el('span', { class: 'option__key', text: LETTERS[i] }),
+        el('span', { class: 'option__text', text }),
+        el('span', { class: 'option__tag' }),
+      ])
+    );
+  });
+}
+
+async function answer(i) {
+  const s = live.state;
+  if (!s || s.i_answered || live.answeredAt) return;
+
+  live.picked = i;
+  live.answeredAt = Date.now();
+
+  [...$('q-options').children].forEach((node, n) => {
+    node.classList.toggle('option--picked', n === i);
+    node.disabled = true;
+  });
+
+  try {
+    const res = await submitRoomAnswer(
+      s.room_id,
+      s.question.id,
+      i,
+      Math.round(performance.now() - live.shownAt)
+    );
+    reveal(res, i);
+  } catch (err) {
+    showError(err);
+    [...$('q-options').children].forEach((node) => {
+      node.disabled = false;
+      node.classList.remove('option--picked');
+    });
+    live.answeredAt = 0;
+  }
+}
+
+function reveal(res, picked) {
+  [...$('q-options').children].forEach((node, n) => {
+    node.disabled = true;
+    node.classList.remove('option--picked');
+    const tag = node.querySelector('.option__tag');
+    tag.textContent = '';
+    if (n === res.correct_index) {
+      node.classList.add('option--right');
+      tag.textContent = 'Correct';
+    } else if (n === picked) {
+      node.classList.add('option--wrong');
+      tag.textContent = 'Your answer';
+    }
+  });
+
+  if (res.explanation) {
+    $('q-why-text').textContent = res.explanation;
+    $('q-why').hidden = false;
+  }
+  $('points-note').textContent = res.is_correct ? `+${res.points}` : 'No points';
+}
+
+function paintTimer(s) {
+  if (s.status !== 'playing' || !s.deadline) {
+    $('timer-num').textContent = '—';
+    $('timer-arc').setAttribute('stroke-dashoffset', String(CIRC));
+    return 0;
+  }
+  const total = s.seconds_per_question;
+  const left = Math.max(0, (new Date(s.deadline).getTime() - Date.now()) / 1000);
+  $('timer-num').textContent = String(Math.ceil(left));
+  $('timer-arc').setAttribute('stroke-dashoffset', String(CIRC * (1 - Math.min(1, left / total))));
+  return left;
+}
+
+async function maybeAdvance(s, left) {
+  if (live.advancing || s.status !== 'playing') return;
+  const everyone = s.players.length > 0 && s.players.every((p) => p.answered);
+  if (left > 0.4 && !everyone) return;
+
+  live.advancing = true;
+  try {
+    await advanceRoom(s.room_id, s.index);
+    await refresh();
+  } catch (err) {
+    console.error(err);
+  } finally {
+    live.advancing = false;
+  }
+}
+
+function render(s) {
+  live.state = s;
+
+  $('eyebrow').textContent = `Room ${s.code}`;
+  $('title').textContent =
+    s.status === 'playing' ? `Question ${s.index + 1} of ${s.total}` :
+    s.status === 'finished' ? 'Round Complete' : 'Waiting Room';
+
+  $('subtitle').textContent = `${s.players.length} Players`;
+  $('submeta').textContent = `${s.question_count} questions · ${s.seconds_per_question}s each`;
+  $('round-note').textContent = s.status === 'playing' ? `${s.index + 1} / ${s.total}` : '';
+  $('progress-line').textContent =
+    s.status === 'playing' ? `Question ${s.index + 1}` :
+    s.status === 'finished' ? 'Finished' : 'Not started';
+  $('progress-sub').textContent =
+    s.status === 'playing' ? `${s.players.filter((p) => p.answered).length} of ${s.players.length} answered` : '';
+
+  renderPlayers(s);
+
+  show('setup', s.status === 'open' && s.is_host);
+  show('waiting', s.status === 'open' && !s.is_host);
+  show('game', s.status === 'playing');
+  show('done', s.status === 'finished');
+
+  if (s.status === 'open' && !s.is_host) {
+    $('waiting-note').textContent =
+      `The host is setting up ${s.question_count} questions at ${s.seconds_per_question} seconds each.`;
+  }
+
+  if (s.status === 'playing' && s.index !== live.renderedIndex) {
+    renderQuestion(s);
+  }
+
+  if (s.status === 'playing') {
+    $('answered-note').textContent =
+      `${s.players.filter((p) => p.answered).length} of ${s.players.length} answered`;
+  }
+
+  if (s.status === 'finished') {
+    const ol = clear($('final'));
+    s.players.forEach((p, i) => {
+      ol.append(
+        el('li', {}, [
+          el('span', { class: `rank__n rank__n--${i + 1}`, text: String(i + 1) }),
+          el('span', { class: 'rank__name', text: p.username + (p.is_me ? ' (you)' : '') }),
+          el('span', { class: 'rank__score', text: `${p.correct} correct · ${p.score}` }),
+        ])
+      );
+    });
+  }
+}
+
+async function refresh() {
+  try {
+    const s = await roomState(roomId);
+    render(s);
+  } catch (err) {
+    showError(err);
+  }
+}
+
+async function startRoomView() {
+  $('lobby').hidden = true;
+  $('room').hidden = false;
+
+  try {
+    await joinRoom(roomId);
+  } catch (err) {
+    showState($('lobby'), 'Could not join', err.message, {
+      href: 'match.html',
+      label: 'Back to Rooms',
+    });
+    $('lobby').hidden = false;
+    $('room').hidden = true;
+    return;
+  }
+
+  clear($('head-actions')).append(
+    el('a', { class: 'btn', href: 'match.html', text: 'All Rooms' })
+  );
+
+  $('start').addEventListener('click', async () => {
+    $('start').disabled = true;
+    try {
+      await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value));
+      await startRoom(roomId);
+      await refresh();
+    } catch (err) {
+      showError(err);
+    } finally {
+      $('start').disabled = false;
+    }
+  });
+
+  const saveConfig = async () => {
+    try {
+      await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value));
+    } catch (err) {
+      console.error(err);
+    }
+  };
+  $('qcount').addEventListener('change', saveConfig);
+  $('qsecs').addEventListener('change', saveConfig);
+
+  $('leave').addEventListener('click', async () => {
+    try {
+      await leaveRoom(roomId);
+    } catch (err) {
+      console.error(err);
+    }
+    location.href = 'match.html';
+  });
+
+  await refresh();
+
+  live.unsub = await subscribeRoom(roomId, () => refresh());
+  live.poll = setInterval(refresh, 2500);
+  live.tick = setInterval(() => {
+    if (!live.state) return;
+    const left = paintTimer(live.state);
+    maybeAdvance(live.state, left);
+  }, 250);
+}
+
+/* --------------------------------------------------------------- boot */
+
+async function main() {
+  await paintAccount();
+
+  if (IS_DEMO) {
+    showState(
+      $('lobby'),
+      'Supabase is not connected',
+      'Match needs the database. Add your project URL and anon key in assets/js/config.js.',
+      { href: 'index.html', label: 'Back to Home' }
+    );
+    return;
+  }
+
+  if (!(await getSession())) {
+    showState(
+      $('lobby'),
+      'Sign in to play a match',
+      'Rooms are tied to accounts so scores can be tracked.',
+      { href: 'index.html', label: 'Back to Home' }
+    );
+    return;
+  }
+
+  if (roomId) await startRoomView();
+  else await startLobby();
+}
+
+window.addEventListener('beforeunload', () => {
+  if (live.unsub) live.unsub();
+  clearInterval(live.poll);
+  clearInterval(live.tick);
+});
+
+main();

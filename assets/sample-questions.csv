@@ -1,0 +1,5 @@
+category,difficulty,prompt,option_a,option_b,option_c,option_d,correct,explanation,tags,source_url,status
+history,easy,"Which Philippine province is Mount Mayon in?",Albay,Sorsogon,Camarines Sur,Masbate,A,"Mayon sits in Albay, in the Bicol Region.",philippines,,live
+science,medium,"What is the most abundant gas in the Earth's atmosphere?",Oxygen,Nitrogen,Argon,Carbon dioxide,B,"Nitrogen makes up about 78% of dry air.",,,live
+geography,easy,"Is Palawan the largest island in the Philippines?",True,False,,,B,"Luzon is the largest; Palawan is fifth.",philippines,,live
+music,medium,"Which instrument has 47 strings and seven pedals?",Harp,Piano,Lute,Zither,A,"A modern concert harp has 47 strings.",,,draft

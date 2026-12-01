@@ -1,0 +1,85 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Archive — Trivia Round</title>
+<meta name="description" content="Every past Trivia Round daily: all ten questions, the answers and who topped the board.">
+<link rel="canonical" href="https://jrobles-27.github.io/TriviaRound/archive.html">
+<meta name="theme-color" content="#0E0D16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F4FA" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute('data-theme',
+        t === 'light' || t === 'dark' ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" role="img" aria-label="Trivia Round">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="36 14" transform="rotate(-62 12 12)"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__name">Trivia Round</span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="play.html?mode=free">Play</a>
+      <a href="categories.html">Categories</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="match.html">Match</a>
+    </div>
+    <div class="nav__end">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+      <a class="user-pill" id="account" href="#signin">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span id="account-name">Sign In</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="pagehead">
+    <div>
+      <p class="pagehead__eyebrow" id="eyebrow">Past rounds</p>
+      <h1 class="pagehead__title" id="title">Daily Archive</h1>
+    </div>
+    <span class="rule" aria-hidden="true"></span>
+    <div class="sidenote">
+      <span class="sidenote__title" id="subtitle">&nbsp;</span>
+      <span class="sidenote__meta">Answers appear the day after</span>
+    </div>
+    <div class="actions" id="head-actions"></div>
+  </header>
+
+  <div class="errorbar" id="error-bar" hidden></div>
+
+  <section id="list"></section>
+
+  <footer class="foot">
+    <span>Trivia Round</span>
+    <span style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="about.html">About</a>
+      <a href="categories.html">Categories</a>
+      <a href="report.html">Report a Question</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/archive.js"></script>
+</body>
+</html>

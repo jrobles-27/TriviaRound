@@ -1,0 +1,35 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found — Trivia Round</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        t === 'light' || t === 'dark'
+          ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      );
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/theme.css?v=12">
+<link rel="stylesheet" href="/assets/css/app.css?v=12">
+</head>
+<body>
+<div class="shell" style="min-height:100vh;justify-content:center">
+  <div class="card card--pad" style="text-align:center;padding:64px 32px">
+    <p style="margin:0 0 10px;font-size:46px;font-weight:600;letter-spacing:-0.035em">404</p>
+    <p style="margin:0 0 28px;color:var(--muted)">That page is not here.</p>
+    <a class="btn btn--primary" href="/">Back to Home</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,189 @@
+/* Small helpers shared by every page. */
+
+import { IS_DEMO, getSession, getProfile, signInWithGoogle, signOut } from './api.js';
+import { avatarSVG } from './avatar.js';
+import { scene } from './art.js';
+
+export { avatarSVG } from './avatar.js';
+export { mascot, scene } from './art.js';
+export { iconMarkup, categoryIcon } from './icons.js';
+
+export const $ = (id) => document.getElementById(id);
+/** The hue set from theme.css, for colouring chips, dots and tiles by index. */
+export const DOTS = [
+  'var(--h1)', 'var(--h2)', 'var(--h3)', 'var(--h4)', 'var(--h5)',
+  'var(--h6)', 'var(--h7)', 'var(--h8)', 'var(--h9)', 'var(--h10)',
+];
+
+/** Matching .hue-N utility class, so a whole tile takes one hue. */
+export const hueClass = (i) => `hue-${(i % 10) + 1}`;
+
+/** Build an element without touching innerHTML, so text is never parsed. */
+export function el(tag, props = {}, kids = []) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') node.className = v;
+    else if (k === 'text') node.textContent = v;
+    else if (k === 'html') node.innerHTML = v;
+    else if (k === 'style') node.style.cssText = v;
+    else if (k.startsWith('on') && typeof v === 'function') node.addEventListener(k.slice(2), v);
+    else node.setAttribute(k, v === true ? '' : String(v));
+  }
+  for (const kid of [].concat(kids)) {
+    if (kid == null) continue;
+    node.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return node;
+}
+
+export function clear(node) {
+  while (node && node.firstChild) node.removeChild(node.firstChild);
+  return node;
+}
+
+export function initials(name) {
+  return (
+    (name || '?')
+      .split(/\s+/)
+      .slice(0, 2)
+      .map((w) => w[0] || '')
+      .join('')
+      .toUpperCase() || '?'
+  );
+}
+
+/** Signed-out shows "Sign In"; signed-in shows the handle and signs out on click. */
+export async function paintAccount() {
+  const pill = $('account');
+  if (!pill) return null;
+
+  const session = await getSession();
+
+  if (!session) {
+    $('account-name').textContent = IS_DEMO ? 'Set Up Supabase' : 'Sign In';
+    const av = $('avatar');
+    if (av) av.textContent = '?';
+    pill.onclick = (e) => {
+      e.preventDefault();
+      if (!IS_DEMO) signInWithGoogle().catch((err) => showError(err));
+    };
+    return null;
+  }
+
+  const profile = await getProfile().catch(() => null);
+  const name = profile?.display_name || profile?.username || session.user.email;
+  $('account-name').textContent = name;
+
+  const av = $('avatar');
+  if (av) {
+    if (profile?.avatar_url) {
+      const img = el('img', { class: 'avatar', id: 'avatar', src: profile.avatar_url, alt: '' });
+      av.replaceWith(img);
+    } else {
+      av.classList.add('avatar--art');
+      av.textContent = '';
+      av.innerHTML = avatarSVG(profile?.username || name, { size: 30 });
+    }
+  }
+
+  pill.onclick = async (e) => {
+    e.preventDefault();
+    await signOut();
+    location.reload();
+  };
+
+  return profile;
+}
+
+/**
+ * Replaces a container with a short message.
+ * `art` names a scene from art.js ('empty-board', 'empty-archive',
+ * 'round-complete', 'no-questions') or a mascot mood.
+ */
+export function showState(container, title, detail, action, art) {
+  const box = typeof container === 'string' ? $(container) : container;
+  if (!box) return;
+  clear(box);
+  box.append(
+    el('div', { class: 'state' }, [
+      art ? el('div', { class: 'state__art', html: scene(art, 190) }) : null,
+      el('strong', { text: title }),
+      detail ? document.createTextNode(detail) : null,
+      action
+        ? el('div', { style: 'margin-top:22px' }, [
+            el('a', { class: 'btn btn--primary', href: action.href, text: action.label }),
+          ])
+        : null,
+    ])
+  );
+}
+
+export function showError(err) {
+  console.error(err);
+  const msg = err?.message || String(err);
+  const bar = $('error-bar');
+  if (bar) {
+    bar.textContent = msg;
+    bar.hidden = false;
+  }
+  return msg;
+}
+
+export function fmtDate(d) {
+  const date = d instanceof Date ? d : new Date(`${d}T00:00:00`);
+  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
+}
+
+export function fmtShortDate(d) {
+  const date = d instanceof Date ? d : new Date(`${d}T00:00:00`);
+  return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+}
+
+/** Past questions with their answers — the indexable content. */
+export function renderQA(questions) {
+  const frag = document.createDocumentFragment();
+  questions.forEach((q) => {
+    const opts = el('ul', { class: 'qa__opts' });
+    (q.options || []).forEach((text, i) => {
+      const right = i === q.correct_index;
+      opts.append(
+        el('li', {
+          class: 'qa__opt' + (right ? ' qa__opt--right' : ''),
+          text: right ? `${text} ✓` : text,
+        })
+      );
+    });
+
+    const meta = [q.category, ...(q.tags || [])].filter(Boolean).join(' · ');
+
+    frag.append(
+      el('article', { class: 'qa' }, [
+        el('p', { class: 'qa__prompt', text: q.prompt }),
+        opts,
+        q.explanation ? el('p', { class: 'qa__why', text: q.explanation }) : null,
+        el('p', {
+          class: 'qa__why',
+          style: 'margin-top:8px;font-size:12px;opacity:.8',
+          text: meta,
+        }),
+      ])
+    );
+  });
+  return frag;
+}
+
+/** Signed-in guard for pages that need an account. */
+export async function requireAuth(container) {
+  const session = await getSession();
+  if (session) return session;
+  showState(
+    container,
+    IS_DEMO ? 'Supabase is not connected' : 'Sign in to continue',
+    IS_DEMO
+      ? 'Add your project URL and anon key in assets/js/config.js.'
+      : 'Use the Sign In button at the top right.',
+    null
+  );
+  return null;
+}

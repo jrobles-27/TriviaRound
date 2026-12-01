@@ -1,0 +1,273 @@
+/* Trivia Round — Liquid Glass tokens (direction C).
+
+   The look depends on two things working together: a saturated colour field
+   on <html>, and translucent surfaces that let it through. Remove either and
+   it collapses into flat grey, so the backdrop is load-bearing, not decoration.
+
+   Colours are Apple's published system palette. One deviation: Apple's
+   secondary label is around 3.5:1 on white, which fails AA for small text on
+   the web, so the secondary and tertiary text colours here are darkened.
+
+   --glass-bg and --glass-blur are the two knobs every surface reads. The
+   fallback blocks at the bottom retune them for browsers without
+   backdrop-filter, for people who ask for less transparency, and for phones,
+   where blurring a dozen surfaces at once is the expensive case. */
+
+:root {
+  color-scheme: light;
+
+  /* iOS system colours */
+  --blue: #007AFF;   --green: #34C759;  --red: #FF3B30;    --orange: #FF9500;
+  --yellow: #FFCC00; --pink: #FF2D55;   --purple: #AF52DE; --indigo: #5856D6;
+  --teal: #30B0C7;   --mint: #00C7BE;   --brown: #A2845E;
+
+  /* the colour field behind the glass */
+  --field: #EDEAF6;
+  --blob-1: rgba(255, 149, 0, 0.40);
+  --blob-2: rgba(255, 45, 85, 0.34);
+  --blob-3: rgba(88, 86, 214, 0.38);
+  --blob-4: rgba(48, 176, 199, 0.32);
+
+  /* glass */
+  --glass-bg: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.74);
+  --glass-blur: blur(24px) saturate(185%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+  --glass-hairline: inset 0 0 0 1px rgba(255, 255, 255, 0.34);
+  --glass-shadow: 0 10px 30px rgba(24, 18, 56, 0.13);
+  --glass-shadow-lg: 0 20px 52px rgba(24, 18, 56, 0.18);
+
+  /* fills that sit on top of glass, so they stay opaque-ish */
+  --fill: rgba(120, 120, 128, 0.16);
+  --fill-2: rgba(120, 120, 128, 0.11);
+  --sep: rgba(60, 60, 67, 0.22);
+
+  --text: #0B0B10;
+  --text-soft: #32323A;
+  --muted: #4F4F58;
+  --icon: #6B6B74;
+
+  --ink: #141418;          /* the primary button */
+  --on-ink: #FFFFFF;
+
+  --r-sm: 14px;
+  --r-md: 18px;
+  --r-card: 24px;
+  --r-lg: 30px;
+
+  --ff: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
+
+  /* hue set — kept so the page scripts and .hue-N classes keep working */
+  --h1: var(--indigo); --h2: var(--pink);   --h3: var(--orange); --h4: var(--teal);
+  --h5: var(--blue);   --h6: var(--red);    --h7: var(--yellow); --h8: var(--green);
+  --h9: var(--purple); --h10: var(--mint);
+  --on-hue: #FFFFFF;
+  --h1-soft: rgba(88, 86, 214, 0.16);  --h2-soft: rgba(255, 45, 85, 0.16);
+  --h3-soft: rgba(255, 149, 0, 0.18);  --h4-soft: rgba(48, 176, 199, 0.16);
+  --h5-soft: rgba(0, 122, 255, 0.15);  --h6-soft: rgba(255, 59, 48, 0.15);
+  --h7-soft: rgba(255, 204, 0, 0.22);  --h8-soft: rgba(52, 199, 89, 0.16);
+  --h9-soft: rgba(175, 82, 222, 0.16); --h10-soft: rgba(0, 199, 190, 0.16);
+
+  /* ---- aliases the existing markup and scripts still reference ---- */
+  --bg: var(--field);
+  --surface: var(--glass-bg);
+  --surface-2: var(--fill);
+  --surface-3: var(--fill);
+  --border: transparent;
+  --border-strong: var(--sep);
+  --accent: var(--blue);
+  --accent-ink: var(--blue);
+  --accent-soft: var(--h5-soft);
+  --accent-fill: var(--blue);
+  --accent-text: var(--blue);
+  --accent-deep: var(--indigo);
+  --ochre: var(--orange);
+  --on-accent: #FFFFFF;
+  --accent-wash: var(--h5-soft);
+  --accent-line: rgba(0, 122, 255, 0.38);
+  --btn-bg: var(--ink);
+  --btn-text: var(--on-ink);
+  --bar-idle: rgba(120, 120, 128, 0.22);
+  --tooltip-bg: var(--ink);
+  --tooltip-text: #FFFFFF;
+  --dash-line: rgba(60, 60, 67, 0.24);
+  --glow-core: rgba(255, 255, 255, 0.40);
+  --glow-edge: rgba(255, 255, 255, 0.10);
+  --grad: linear-gradient(135deg, #5856D6 0%, #AF52DE 55%, #FF2D55 100%);
+  --shadow-sm: var(--glass-shadow);
+  --shadow: var(--glass-shadow);
+  --shadow-lift: var(--glass-shadow-lg);
+  --shadow-accent: 0 12px 30px rgba(88, 86, 214, 0.30);
+  --card-shadow: var(--glass-shadow);
+  --radius-card: var(--r-card);
+  --radius-lg: var(--r-lg);
+  --radius-chip: 999px;
+  --edge-hi: rgba(255, 255, 255, 0.60);
+  --edge-line: rgba(255, 255, 255, 0.28);
+  --edge-hi-on-colour: rgba(255, 255, 255, 0.30);
+  --dot-grid: rgba(255, 255, 255, 0.34);
+  --grain: 0.03;
+}
+
+/* ---------------------------------------------------------------- dark */
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --blue: #0A84FF;   --green: #30D158;  --red: #FF453A;    --orange: #FF9F0A;
+    --yellow: #FFD60A; --pink: #FF375F;   --purple: #BF5AF2; --indigo: #5E5CE6;
+    --teal: #40C8E0;   --mint: #63E6E2;   --brown: #AC8E68;
+
+    --field: #08080D;
+    --blob-1: rgba(94, 92, 230, 0.48);
+    --blob-2: rgba(191, 90, 242, 0.34);
+    --blob-3: rgba(10, 132, 255, 0.32);
+    --blob-4: rgba(64, 200, 224, 0.24);
+
+    --glass-bg: rgba(32, 32, 40, 0.58);
+    --glass-strong: rgba(38, 38, 46, 0.76);
+    --glass-blur: blur(24px) saturate(180%);
+    --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --glass-hairline: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
+    --glass-shadow-lg: 0 22px 58px rgba(0, 0, 0, 0.56);
+
+    --fill: rgba(120, 120, 128, 0.30);
+    --fill-2: rgba(120, 120, 128, 0.20);
+    --sep: rgba(235, 235, 245, 0.16);
+
+    --text: #FFFFFF;
+    --text-soft: #D6D6E0;
+    --muted: #A8A8B3;
+    --icon: #8E8E99;
+
+    --ink: #FFFFFF;
+    --on-ink: #0B0B10;
+
+    --on-hue: #0B0B10;
+    --h1-soft: rgba(94, 92, 230, 0.26);  --h2-soft: rgba(255, 55, 95, 0.24);
+    --h3-soft: rgba(255, 159, 10, 0.24); --h4-soft: rgba(64, 200, 224, 0.24);
+    --h5-soft: rgba(10, 132, 255, 0.26); --h6-soft: rgba(255, 69, 58, 0.24);
+    --h7-soft: rgba(255, 214, 10, 0.24); --h8-soft: rgba(48, 209, 88, 0.24);
+    --h9-soft: rgba(191, 90, 242, 0.24); --h10-soft: rgba(99, 230, 226, 0.24);
+
+    --bar-idle: rgba(120, 120, 128, 0.34);
+    --dash-line: rgba(235, 235, 245, 0.22);
+    --glow-core: rgba(255, 255, 255, 0.16);
+    --glow-edge: rgba(255, 255, 255, 0.04);
+    --accent-line: rgba(10, 132, 255, 0.48);
+    --edge-hi: rgba(255, 255, 255, 0.10);
+    --edge-line: rgba(255, 255, 255, 0.07);
+    --dot-grid: rgba(255, 255, 255, 0.18);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --blue: #0A84FF;   --green: #30D158;  --red: #FF453A;    --orange: #FF9F0A;
+  --yellow: #FFD60A; --pink: #FF375F;   --purple: #BF5AF2; --indigo: #5E5CE6;
+  --teal: #40C8E0;   --mint: #63E6E2;   --brown: #AC8E68;
+
+  --field: #08080D;
+  --blob-1: rgba(94, 92, 230, 0.48);
+  --blob-2: rgba(191, 90, 242, 0.34);
+  --blob-3: rgba(10, 132, 255, 0.32);
+  --blob-4: rgba(64, 200, 224, 0.24);
+
+  --glass-bg: rgba(32, 32, 40, 0.58);
+  --glass-strong: rgba(38, 38, 46, 0.76);
+  --glass-blur: blur(24px) saturate(180%);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  --glass-hairline: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 34px rgba(0, 0, 0, 0.44);
+  --glass-shadow-lg: 0 22px 58px rgba(0, 0, 0, 0.56);
+
+  --fill: rgba(120, 120, 128, 0.30);
+  --fill-2: rgba(120, 120, 128, 0.20);
+  --sep: rgba(235, 235, 245, 0.16);
+
+  --text: #FFFFFF;
+  --text-soft: #D6D6E0;
+  --muted: #A8A8B3;
+  --icon: #8E8E99;
+
+  --ink: #FFFFFF;
+  --on-ink: #0B0B10;
+
+  --on-hue: #0B0B10;
+  --h1-soft: rgba(94, 92, 230, 0.26);  --h2-soft: rgba(255, 55, 95, 0.24);
+  --h3-soft: rgba(255, 159, 10, 0.24); --h4-soft: rgba(64, 200, 224, 0.24);
+  --h5-soft: rgba(10, 132, 255, 0.26); --h6-soft: rgba(255, 69, 58, 0.24);
+  --h7-soft: rgba(255, 214, 10, 0.24); --h8-soft: rgba(48, 209, 88, 0.24);
+  --h9-soft: rgba(191, 90, 242, 0.24); --h10-soft: rgba(99, 230, 226, 0.24);
+
+  --bar-idle: rgba(120, 120, 128, 0.34);
+  --dash-line: rgba(235, 235, 245, 0.22);
+  --glow-core: rgba(255, 255, 255, 0.16);
+  --glow-edge: rgba(255, 255, 255, 0.04);
+  --accent-line: rgba(10, 132, 255, 0.48);
+  --edge-hi: rgba(255, 255, 255, 0.10);
+  --edge-line: rgba(255, 255, 255, 0.07);
+  --dot-grid: rgba(255, 255, 255, 0.18);
+}
+
+/* ------------------------------------------------------------ fallbacks
+   Each of these only retunes the two glass knobs. Nothing else in the
+   stylesheet needs to know which path it is on. */
+
+/* Phones: blurring a dozen surfaces at once is the expensive case, and this
+   audience skews to mid and low-end Android. Keep the translucency, drop the
+   blur. */
+@media (max-width: 767px) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.80);
+    --glass-strong: rgba(255, 255, 255, 0.90);
+    --glass-blur: none;
+  }
+  :root[data-theme='dark'] {
+    --glass-bg: rgba(30, 30, 38, 0.84);
+    --glass-strong: rgba(38, 38, 46, 0.92);
+    --glass-blur: none;
+  }
+}
+@media (max-width: 767px) and (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --glass-bg: rgba(30, 30, 38, 0.84);
+    --glass-strong: rgba(38, 38, 46, 0.92);
+    --glass-blur: none;
+  }
+}
+
+/* No backdrop-filter at all: go nearly solid, or text lands on raw colour. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root {
+    --glass-bg: rgba(255, 255, 255, 0.94);
+    --glass-strong: rgba(255, 255, 255, 0.97);
+    --glass-blur: none;
+  }
+  :root[data-theme='dark'] {
+    --glass-bg: rgba(28, 28, 34, 0.95);
+    --glass-strong: rgba(34, 34, 42, 0.97);
+    --glass-blur: none;
+  }
+}
+
+/* Someone who asked their system for less transparency gets none. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-bg: #FFFFFF;
+    --glass-strong: #FFFFFF;
+    --glass-blur: none;
+    --blob-1: rgba(255, 149, 0, 0.18);
+    --blob-2: rgba(255, 45, 85, 0.15);
+    --blob-3: rgba(88, 86, 214, 0.17);
+    --blob-4: rgba(48, 176, 199, 0.14);
+  }
+  :root[data-theme='dark'] {
+    --glass-bg: #1C1C22;
+    --glass-strong: #24242C;
+    --glass-blur: none;
+  }
+}

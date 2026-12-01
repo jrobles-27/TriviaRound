@@ -1,0 +1,123 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Round — 10 Daily Questions</title>
+<meta name="description" content="A daily ten-question trivia round, the same ten for every player, plus free play across 15 categories and timed match rooms.">
+<link rel="canonical" href="https://jrobles-27.github.io/TriviaRound/">
+<meta property="og:title" content="Trivia Round — 10 Daily Questions">
+<meta property="og:description" content="A daily ten-question trivia round, the same ten for every player.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#08080D" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EDEAF6" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  /* Set the theme before first paint so there is no flash. */
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute(
+        'data-theme',
+        t === 'light' || t === 'dark'
+          ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+      );
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Bump ?v= when you change CSS, or browsers keep the old copy. -->
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+
+<div class="shell">
+
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" role="img" aria-label="Trivia Round">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="36 14" transform="rotate(-62 12 12)"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__name">Trivia Round</span>
+    </a>
+
+    <div class="nav__links">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="play.html?mode=free">Play</a>
+      <a href="categories.html">Categories</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="match.html">Match</a>
+    </div>
+
+    <div class="nav__end">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+      <a class="user-pill" id="account" href="#signin">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span id="account-name">Sign In</span>
+      </a>
+    </div>
+  </nav>
+
+  <div class="banner" id="setup-banner" hidden>
+    <span><strong>Sample data.</strong> Add your Supabase URL and anon key in <code>assets/js/config.js</code> to go live.</span>
+  </div>
+
+  <main class="landing">
+    <span class="pill" id="today-date">&nbsp;</span>
+
+    <h1 class="landing__title">10 Daily Questions</h1>
+
+    <p class="landing__meta">
+      <span id="streak-line">0 day streak</span> &middot; <span id="reset-line">resets at midnight</span>
+    </p>
+
+    <div class="landing__actions">
+      <a class="btn btn--primary btn--lg" href="play.html?mode=daily">Play Now</a>
+      <a class="btn btn--lg" href="play.html?mode=free">Free Play</a>
+    </div>
+
+    <div class="landing__cards">
+      <div class="sheet">
+        <b class="sheet__big" id="stat-accuracy">&mdash;</b>
+        <span class="sheet__cap">Accuracy</span>
+      </div>
+
+      <div class="sheet">
+        <b class="sheet__big" id="stat-answered">0</b>
+        <span class="sheet__cap">Answered</span>
+      </div>
+
+      <div class="sheet">
+        <p class="sheet__title">
+          <span>Today&rsquo;s board</span>
+          <a href="rankings.html">All</a>
+        </p>
+        <ol class="ranks" id="ranks"></ol>
+        <div class="rank-you" id="rank-you" hidden>
+          <span class="rank__n" id="you-rank">&mdash;</span>
+          <span class="rank__name">You</span>
+          <span class="rank__score" id="you-score">0</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <span>Trivia Round</span>
+    <span class="foot__links">
+      <a href="archive.html">Archive</a>
+      <a href="about.html">About</a>
+      <a href="report.html">Report a Question</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+﻿<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Match — Trivia Round</title>
+<meta name="description" content="Play a timed trivia round against up to nine other people. Twelve rooms, host sets the length and the clock.">
+<link rel="canonical" href="https://jrobles-27.github.io/TriviaRound/match.html">
+<meta name="theme-color" content="#0E0D16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F5F4FA" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('tr-theme');
+      document.documentElement.setAttribute('data-theme',
+        t === 'light' || t === 'dark' ? t
+          : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+    } catch (e) {}
+  })();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/theme.css?v=12">
+<link rel="stylesheet" href="assets/css/app.css?v=12">
+</head>
+<body>
+<div class="shell">
+
+  <nav class="nav">
+    <a class="brand" href="index.html">
+      <span class="brand__mark">
+        <svg width="21" height="21" viewBox="0 0 24 24" role="img" aria-label="Trivia Round">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-dasharray="36 14" transform="rotate(-62 12 12)"/>
+          <circle cx="12" cy="12" r="2.6" fill="currentColor"/>
+        </svg>
+      </span>
+      <span class="brand__name">Trivia Round</span>
+    </a>
+    <div class="nav__links">
+      <a href="index.html">Home</a>
+      <a href="play.html?mode=free">Play</a>
+      <a href="categories.html">Categories</a>
+      <a href="rankings.html">Rankings</a>
+      <a href="match.html" aria-current="page">Match</a>
+    </div>
+    <div class="nav__end">
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
+      <a class="user-pill" id="account" href="#signin">
+        <span class="avatar" id="avatar" aria-hidden="true">?</span>
+        <span id="account-name">Sign In</span>
+      </a>
+    </div>
+  </nav>
+
+  <header class="pagehead">
+    <div>
+      <p class="pagehead__eyebrow" id="eyebrow">Multiplayer</p>
+      <h1 class="pagehead__title" id="title">Match</h1>
+    </div>
+    <span class="rule" aria-hidden="true"></span>
+    <div class="sidenote" id="head-side">
+      <span class="sidenote__title" id="subtitle">12 Rooms</span>
+      <span class="sidenote__meta" id="submeta">10 players each</span>
+    </div>
+    <div class="actions" id="head-actions"></div>
+  </header>
+
+  <div class="errorbar" id="error-bar" hidden></div>
+
+  <!-- lobby -->
+  <section id="lobby"></section>
+
+  <!-- in a room -->
+  <section id="room" hidden>
+    <div class="split">
+      <div class="split__main">
+
+        <section class="card card--pad" id="setup" hidden>
+          <div class="card__head">
+            <span class="card__title">Round Setup</span>
+            <span class="card__meta" id="setup-note">You are the host</span>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="qcount">Questions</label>
+              <select class="input" id="qcount">
+                <option value="5">5</option>
+                <option value="10" selected>10</option>
+                <option value="15">15</option>
+                <option value="20">20</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qsecs">Seconds per question</label>
+              <select class="input" id="qsecs">
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="20" selected>20</option>
+                <option value="30">30</option>
+              </select>
+            </div>
+          </div>
+          <button type="button" class="btn btn--primary" id="start">Start Round</button>
+        </section>
+
+        <section class="card card--pad" id="waiting" hidden>
+          <div class="state">
+            <strong id="waiting-title">Waiting for the host</strong>
+            <span id="waiting-note"></span>
+          </div>
+        </section>
+
+        <section class="card qcard" id="game" hidden>
+          <span class="qcard__glow" aria-hidden="true"></span>
+          <div class="chips" id="q-tags"></div>
+          <h2 class="qprompt" id="q-prompt">&nbsp;</h2>
+          <div class="options" id="q-options"></div>
+          <div class="why" id="q-why" hidden>
+            <p class="why__label">Why</p>
+            <p class="why__text" id="q-why-text"></p>
+          </div>
+          <div class="qfoot">
+            <span class="card__meta" id="answered-note"></span>
+            <span class="card__meta" id="points-note"></span>
+          </div>
+        </section>
+
+        <section class="card card--pad" id="done" hidden>
+          <div class="card__head">
+            <span class="card__title">Final Scores</span>
+          </div>
+          <ol class="ranks" id="final"></ol>
+          <div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn--primary" href="match.html">Back to Rooms</a>
+            <a class="btn" href="index.html">Home</a>
+          </div>
+        </section>
+      </div>
+
+      <aside class="split__side">
+        <div class="card card--pad">
+          <div class="card__head" style="margin-bottom:14px">
+            <span class="card__title">Players</span>
+            <span class="card__meta" id="player-count"></span>
+          </div>
+          <div class="players" id="players"></div>
+        </div>
+
+        <div class="card card--pad">
+          <div class="card__head" style="margin-bottom:14px">
+            <span class="card__title">Round</span>
+            <span class="card__meta" id="round-note"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:14px">
+            <span class="timer">
+              <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+                <circle class="timer__track" cx="22" cy="22" r="19" fill="none" stroke-width="3"/>
+                <circle class="timer__fill" id="timer-arc" cx="22" cy="22" r="19" fill="none" stroke-width="3"
+                        stroke-linecap="round" stroke-dasharray="119.4" stroke-dashoffset="119.4"
+                        transform="rotate(-90 22 22)"/>
+              </svg>
+              <span class="timer__num" id="timer-num">—</span>
+            </span>
+            <span>
+              <span class="sidenote__title" id="progress-line">Not started</span>
+              <span class="sidenote__meta" id="progress-sub"></span>
+            </span>
+          </div>
+        </div>
+
+        <button type="button" class="btn" id="leave">Leave Room</button>
+      </aside>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <span>Trivia Round</span>
+    <span style="display:flex;gap:22px;flex-wrap:wrap">
+      <a href="about.html">About</a>
+      <a href="categories.html">Categories</a>
+      <a href="report.html">Report a Question</a>
+    </span>
+  </footer>
+</div>
+
+<script type="module" src="assets/js/theme.js"></script>
+<script type="module" src="assets/js/match.js"></script>
+</body>
+</html>

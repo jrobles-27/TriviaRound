@@ -1,0 +1,418 @@
+﻿import {
+  IS_DEMO, getSession, getCategories,
+  adminStats, adminReports, adminSetReportStatus,
+  adminQuestions, adminSetQuestionStatus, adminSaveQuestion, adminImportQuestions,
+} from './api.js';
+import { $, el, clear, paintAccount, showState, showError, fmtShortDate } from './ui.js';
+import { parseCSVObjects, rowToQuestion, validateQuestion } from './csv.js';
+
+const PANELS = ['stats', 'reports', 'questions', 'add', 'import'];
+let pendingImport = null;
+
+/* ------------------------------------------------------------- tabs */
+
+function setPanel(name) {
+  PANELS.forEach((p) => {
+    $(`panel-${p}`).hidden = p !== name;
+    $(`tab-${p}`).setAttribute('aria-selected', String(p === name));
+  });
+  if (name === 'reports') loadReports();
+  if (name === 'questions') loadQuestions();
+  if (name === 'stats') loadStats();
+}
+
+/* ------------------------------------------------------------ stats */
+
+async function loadStats() {
+  let s;
+  try {
+    s = await adminStats();
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  $('s-players').textContent = s.players.toLocaleString();
+  $('s-players-sub').textContent = `${s.players_7d} joined this week`;
+  $('s-rounds').textContent = s.rounds_today;
+  $('s-rounds-sub').textContent = `${s.rounds_finished_today} finished`;
+  $('s-questions').textContent = s.questions_live;
+  $('s-questions-sub').textContent =
+    `live · ${s.questions_draft} draft · ${s.questions_retired} retired`;
+  $('open-reports').textContent = `${s.reports_open} Open Reports`;
+  $('open-reports-sub').textContent =
+    `${s.answers_total.toLocaleString()} answers · ${s.accuracy_overall ?? '—'}% correct · ${s.rooms_busy} rooms busy`;
+
+  const chart = clear($('s-chart'));
+  chart.append(el('span', { class: 'chart__line', 'aria-hidden': 'true' }));
+  const counts = s.daily_counts || [];
+  const max = Math.max(1, ...counts.map((d) => d.players));
+  if (!counts.length) {
+    chart.append(el('span', { class: 'qa__why', text: 'No finished rounds yet.' }));
+  } else {
+    counts.forEach((d) => {
+      chart.append(
+        el('span', {
+          class: 'chart__bar ' + (d.players >= max * 0.8 ? 'chart__bar--hi' : 'chart__bar--mid'),
+          style: `height:${Math.max(6, Math.round((d.players / max) * 100))}%`,
+          title: `${d.play_date}: ${d.players}`,
+        })
+      );
+    });
+  }
+
+  const body = clear($('s-hardest'));
+  (s.hardest || []).forEach((h) => {
+    body.append(
+      el('tr', {}, [
+        el('td', {}, [el('span', { text: h.prompt })]),
+        el('td', { class: 'num', text: `${h.accuracy}%` }),
+      ])
+    );
+  });
+  if (!(s.hardest || []).length) {
+    body.append(el('tr', {}, [el('td', { text: 'Not enough answers yet.' })]));
+  }
+}
+
+/* ----------------------------------------------------------- reports */
+
+async function loadReports() {
+  let rows;
+  try {
+    rows = await adminReports($('report-filter').value);
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  const body = clear($('reports-body'));
+  if (!rows.length) {
+    body.append(el('tr', {}, [el('td', { colspan: '6', text: 'Nothing here.' })]));
+    return;
+  }
+
+  rows.forEach((r) => {
+    const select = el('select', { class: 'input', style: 'width:auto;padding:6px 10px' });
+    ['open', 'reviewing', 'resolved', 'rejected'].forEach((s) =>
+      select.append(el('option', { value: s, text: s, selected: s === r.status }))
+    );
+    select.addEventListener('change', async () => {
+      try {
+        await adminSetReportStatus(r.id, select.value);
+      } catch (err) {
+        showError(err);
+      }
+    });
+
+    body.append(
+      el('tr', {}, [
+        el('td', { class: 'num', text: fmtShortDate(new Date(r.created_at)) }),
+        el('td', {}, [
+          r.question_id
+            ? el('a', {
+                href: `admin.html#q${r.question_id}`,
+                text: r.prompt || `#${r.question_id}`,
+              })
+            : el('span', { text: '—' }),
+        ]),
+        el('td', { text: r.reason.replace(/_/g, ' ') }),
+        el('td', { text: r.detail || '—' }),
+        el('td', { text: r.reporter || '—' }),
+        el('td', {}, [select]),
+      ])
+    );
+  });
+}
+
+/* --------------------------------------------------------- questions */
+
+async function loadQuestions() {
+  let rows;
+  try {
+    rows = await adminQuestions($('q-search').value.trim() || null, $('q-status').value, 200);
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  const body = clear($('questions-body'));
+  if (!rows.length) {
+    body.append(el('tr', {}, [el('td', { colspan: '8', text: 'No questions match.' })]));
+    return;
+  }
+
+  rows.forEach((q) => {
+    const select = el('select', { class: 'input', style: 'width:auto;padding:6px 10px' });
+    ['draft', 'live', 'retired'].forEach((s) =>
+      select.append(el('option', { value: s, text: s, selected: s === q.status }))
+    );
+    select.addEventListener('change', async () => {
+      try {
+        await adminSetQuestionStatus(q.id, select.value);
+      } catch (err) {
+        showError(err);
+      }
+    });
+
+    body.append(
+      el('tr', { id: `q${q.id}` }, [
+        el('td', { class: 'num', text: String(q.id) }),
+        el('td', { text: q.prompt }),
+        el('td', { text: q.options[q.correct_index] ?? '—' }),
+        el('td', { text: q.category }),
+        el('td', { class: 'num', text: String(q.asked) }),
+        el('td', { class: 'num', text: q.accuracy == null ? '—' : `${q.accuracy}%` }),
+        el('td', {}, [select]),
+        el('td', {}, [
+          el('button', {
+            class: 'btn',
+            style: 'height:32px;padding:0 14px;font-size:12.5px',
+            text: 'Edit',
+            onclick: () => editQuestion(q),
+          }),
+        ]),
+      ])
+    );
+  });
+}
+
+function editQuestion(q) {
+  setPanel('add');
+  $('f-id').value = q.id;
+  $('f-prompt').value = q.prompt;
+  [0, 1, 2, 3].forEach((i) => { $(`f-o${i}`).value = q.options[i] ?? ''; });
+  $('f-correct').value = String(q.correct_index);
+  $('f-category').value = q.category_slug;
+  $('f-difficulty').value = q.difficulty;
+  $('f-explanation').value = q.explanation ?? '';
+  $('f-country').value = q.country ?? '';
+  $('f-status').value = q.status;
+  $('add-note').textContent = `Editing question ${q.id}`;
+}
+
+/* --------------------------------------------------------- add / edit */
+
+function readForm() {
+  return {
+    id: $('f-id').value || null,
+    prompt: $('f-prompt').value.trim(),
+    options: [0, 1, 2, 3].map((i) => $(`f-o${i}`).value.trim()).filter(Boolean),
+    correct_index: Number($('f-correct').value),
+    category: $('f-category').value,
+    difficulty: $('f-difficulty').value,
+    explanation: $('f-explanation').value.trim(),
+    source_url: $('f-source').value.trim(),
+    country: $('f-country').value.trim(),
+    status: $('f-status').value,
+    tags: $('f-tags').value.split(',').map((t) => t.trim().toLowerCase().replace(/\s+/g, '-')).filter(Boolean),
+  };
+}
+
+function resetForm() {
+  $('add-form').reset();
+  $('f-id').value = '';
+  $('add-note').textContent = '';
+}
+
+async function initAddForm() {
+  const cats = await getCategories().catch(() => []);
+  const sel = clear($('f-category'));
+  cats.forEach((c) => sel.append(el('option', { value: c.slug, text: c.name })));
+
+  $('f-reset').addEventListener('click', resetForm);
+
+  $('add-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const q = readForm();
+    const problem = validateQuestion(q);
+    if (problem) {
+      showError(new Error(problem));
+      return;
+    }
+    $('f-save').disabled = true;
+    try {
+      const id = await adminSaveQuestion(q);
+      $('add-note').textContent = `Saved as question ${id}`;
+      resetForm();
+      $('add-note').textContent = `Saved as question ${id}`;
+    } catch (err) {
+      showError(err);
+    } finally {
+      $('f-save').disabled = false;
+    }
+  });
+}
+
+/* -------------------------------------------------------- CSV import */
+
+function renderPreview(checked) {
+  const box = clear($('csv-result'));
+  const bad = checked.filter((r) => r.error);
+
+  $('csv-note').textContent =
+    `${checked.length} rows · ${checked.length - bad.length} ready · ${bad.length} with problems`;
+
+  const wrap = el('div', { class: 'tablewrap' });
+  const table = el('table', { class: 'table' });
+  table.append(
+    el('thead', {}, [
+      el('tr', {}, [
+        el('th', { text: 'Row' }), el('th', { text: 'Question' }),
+        el('th', { text: 'Answer' }), el('th', { text: 'Category' }),
+        el('th', { text: 'Problem' }),
+      ]),
+    ])
+  );
+  const body = el('tbody');
+  checked.slice(0, 200).forEach((r) => {
+    body.append(
+      el('tr', {}, [
+        el('td', { class: 'num', text: String(r.row) }),
+        el('td', { text: r.q.prompt || '—' }),
+        el('td', { text: r.q.options[r.q.correct_index] ?? '—' }),
+        el('td', { text: r.q.category || '—' }),
+        el('td', {}, [
+          r.error
+            ? el('span', { class: 'badge', style: 'border-color:var(--accent-deep)', text: r.error })
+            : el('span', { class: 'badge badge--on', text: 'ready' }),
+        ]),
+      ])
+    );
+  });
+  table.append(body);
+  wrap.append(table);
+  box.append(wrap);
+}
+
+function checkRows(text) {
+  const { items } = parseCSVObjects(text);
+  return items.map((o, i) => {
+    const q = rowToQuestion(o);
+    return { row: i + 2, q, error: validateQuestion(q) };
+  });
+}
+
+function initImport() {
+  $('csv-file').addEventListener('change', async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    $('csv-text').value = await file.text();
+    $('csv-note').textContent = `Loaded ${file.name}`;
+  });
+
+  $('csv-preview').addEventListener('click', () => {
+    const text = $('csv-text').value.trim();
+    if (!text) {
+      showError(new Error('Choose a file or paste some rows first.'));
+      return;
+    }
+    const checked = checkRows(text);
+    if (!checked.length) {
+      showError(new Error('No data rows found. The first line must be the header.'));
+      return;
+    }
+    renderPreview(checked);
+    pendingImport = checked.filter((r) => !r.error).map((r) => r.q);
+    $('csv-import').disabled = pendingImport.length === 0;
+  });
+
+  $('csv-import').addEventListener('click', async () => {
+    if (!pendingImport?.length) return;
+    $('csv-import').disabled = true;
+
+    // A few thousand rows in one request times out somewhere between the
+    // browser, the API gateway and Postgres. Send them in batches, and keep
+    // the failures from every batch so nothing is silently dropped.
+    const size = Math.min(500, Math.max(25, Number($('csv-batch').value) || 200));
+    const status = $('csv-status').value;
+    const rows = status
+      ? pendingImport.map((q) => ({ ...q, status }))
+      : pendingImport;
+
+    const box = clear($('csv-result'));
+    const line = el('p', { class: 'qa__why' });
+    box.append(line);
+
+    let saved = 0;
+    const failed = [];
+
+    try {
+      for (let i = 0; i < rows.length; i += size) {
+        const batch = rows.slice(i, i + size);
+        $('csv-note').textContent =
+          `Importing ${i + 1}–${Math.min(i + size, rows.length)} of ${rows.length}`;
+
+        const res = await adminImportQuestions(batch);
+        saved += res.imported ?? 0;
+        (res.rows || [])
+          .filter((r) => !r.ok)
+          .forEach((r) => failed.push({ ...r, row: (r.row ?? 0) + i }));
+
+        line.textContent = `${saved} saved, ${failed.length} rejected so far…`;
+      }
+
+      $('csv-note').textContent = `Imported ${saved} of ${rows.length}`;
+      line.textContent = failed.length
+        ? `${saved} saved. ${failed.length} were rejected by the database:`
+        : `${saved} questions saved.`;
+
+      if (failed.length) {
+        const ul = el('ul', { style: 'margin:10px 0 0;padding-left:20px' });
+        failed.slice(0, 100).forEach((f) =>
+          ul.append(el('li', { class: 'qa__why', text: `Row ${f.row}: ${f.error}` }))
+        );
+        if (failed.length > 100) {
+          ul.append(el('li', { class: 'qa__why', text: `…and ${failed.length - 100} more.` }));
+        }
+        box.append(ul);
+      }
+      pendingImport = null;
+    } catch (err) {
+      showError(err);
+      line.textContent = `Stopped after ${saved} saved. Nothing already saved was lost — `
+        + 'fix the problem and import the remaining rows.';
+      $('csv-import').disabled = false;
+    }
+  });
+}
+
+/* --------------------------------------------------------------- boot */
+
+async function main() {
+  const profile = await paintAccount();
+
+  if (IS_DEMO) {
+    showState($('gate'), 'Supabase is not connected',
+      'Add your project URL and anon key in assets/js/config.js.',
+      { href: 'index.html', label: 'Back to Home' });
+    return;
+  }
+  if (!(await getSession())) {
+    showState($('gate'), 'Sign in', 'This panel is for administrators.',
+      { href: 'index.html', label: 'Back to Home' });
+    return;
+  }
+  if (profile?.role !== 'admin') {
+    showState($('gate'), 'Not an administrator',
+      'Your account does not have the admin role.',
+      { href: 'index.html', label: 'Back to Home' });
+    return;
+  }
+
+  PANELS.forEach((p) => $(`tab-${p}`).addEventListener('click', () => setPanel(p)));
+  $('report-filter').addEventListener('change', loadReports);
+  $('q-status').addEventListener('change', loadQuestions);
+  $('q-search').addEventListener('input', debounce(loadQuestions, 350));
+
+  await initAddForm();
+  initImport();
+  setPanel('stats');
+}
+
+function debounce(fn, ms) {
+  let t;
+  return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
+}
+
+main();

@@ -1,0 +1,368 @@
+﻿# Trivia Round
+
+A daily ten-question trivia game. Static front end on GitHub Pages, Postgres and
+Google sign-in on Supabase. No build step, no Node, no bundler — the browser
+loads the files as written.
+
+## What is in here
+
+```
+index.html             Landing page: the date, Play Now, two figures, today's board
+play.html              The question screen (daily and free play)
+match.html             Twelve rooms, up to 10 players each
+categories.html        All categories, and past Q&A per category
+archive.html           Past daily rounds, with answers
+rankings.html          Today's board and all-time standings
+about.html             How scoring, streaks and rooms work
+report.html            Report a question
+admin.html             Stats, reports, question editor, CSV import
+404.html
+
+assets/css/theme.css   Colour tokens — dark and light
+assets/css/app.css     Components
+assets/js/config.js    Your Supabase URL and anon key go here
+assets/js/api.js       Supabase client, auth, every RPC wrapper, sample-data fallback
+assets/js/ui.js        Shared helpers: account pill, DOM builder, empty states
+assets/js/theme.js     Light/dark toggle
+assets/js/csv.js       RFC 4180 CSV reader and row validation
+assets/js/*.js         One module per page
+assets/sample-questions.csv  Import template
+
+supabase/schema.sql    Tables, row-level security, grading functions
+supabase/seed.sql      15 categories, 5 tags, 25 starter questions
+supabase/match.sql     Rooms, live scoreboard, server-held clock
+supabase/content.sql   Archive, category and ranking reads
+supabase/admin.sql     Admin stats, moderation, question import
+supabase/country.sql   The country column, and the functions that carry it
+
+data/                  Question-bank CSVs
+docs/question-bank-brief.md  The spec those CSVs are written to
+
+tools/build_pages.py       Generates the indexable pages and sitemap.xml
+tools/import_questions.py  Loads a question CSV into Supabase
+```
+
+Run the six SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
+`content.sql`, `admin.sql`, `country.sql`. The last one depends on the
+others, so the order matters.
+
+## The theme
+
+Light by default, with a real dark counterpart. The toggle writes `data-theme`
+on `<html>` and remembers the choice; with no choice saved it follows the
+operating system.
+
+There is **no single accent colour**. `theme.css` defines a hue set,
+`--h1`..`--h10`, each paired with a `--h*-soft` tint. Every hue is dark enough
+in light mode, and light enough in dark mode, to carry `--on-hue` text at
+4.5:1, so any hue is safe as a fill. Categories, chips and tiles take a hue by
+index: add `.hue-3` to a container and its `.chip__dot` or `.mode__icon`
+follows automatically, or use `hueClass(i)` from `ui.js`.
+
+The `--accent-*`, `--ochre` and `--card-shadow` names at the bottom of
+`theme.css` are aliases kept so older markup keeps working. Prefer the new
+names in anything you write.
+
+The page is built up in layers: a saturated colour field on `<html>`, and
+translucent surfaces — the nav pill, sheets, cards, answer rows — that let it
+through. `--glass-bg` and `--glass-blur` are the only two knobs any surface
+reads, so the fallbacks at the foot of `theme.css` reroute the whole page at
+once: phones keep the translucency but drop the blur, a browser without
+`backdrop-filter` goes nearly solid, and `prefers-reduced-transparency` goes
+fully solid.
+
+**Icons are line glyphs in `--icon` at 22–24px with nothing behind them.** They
+were saturated squircle tiles; a screen full of them reads as clutter, and the
+colour belongs in the field. Keep new icons flat, single-weight and quiet.
+
+Two screens set the pattern for everything else, both drawn from
+`design/ios-kit.html` (direction C):
+
+- **The landing page** is a date pill, the title, one line of meta, Play Now,
+  and three glass sheets. Nothing else. Modes, the category grid, the score
+  chart and the round strip were removed from it deliberately — Categories,
+  Rankings and Match live in the nav, Archive in the footer.
+- **The question screen** has no nav at all: a Leave pill, a row of progress
+  dots, a clock pill, one sheet holding the tags and the question, four answer
+  rows, and one dark button.
+
+Two things that look like style but are load-bearing:
+
+- The backdrop lives on `<html>` as ordinary layered backgrounds. It was
+  fixed-position pseudo-elements with negative z-index, which got composited
+  *over* the animated cards and washed the whole page out.
+- The staggered entrance is gated on a `.tr-animate` class that `theme.js`
+  adds only once the page is visible. It starts at opacity 0, so without that
+  gate a throttled background tab or a JS failure leaves the page blank.
+
+**Bump `?v=` on the CSS links in every page whenever you change a stylesheet**,
+or browsers will keep serving the old copy. It is currently `v=12`. The JS
+modules are not versioned; GitHub Pages serves them with a ten-minute cache, so
+a change shows up on its own shortly, or immediately on a hard refresh.
+
+## Artwork
+
+All of it is drawn in this repo. Nothing is downloaded, nothing is licensed,
+and nothing leaves the site at runtime.
+
+- `assets/js/icons.js` — the line icon set. 24px box, stroke only, 1.8 weight,
+  round caps, `currentColor`. `categoryIcon(slug)` gives a category its icon;
+  `iconMarkup(name)` gives any of the interface ones.
+- `assets/js/art.js` — the mascot and the spot illustrations. `mascot(mood)`
+  takes `idle`, `happy`, `think`, `sad` or `cheer`. `scene(name)` takes
+  `empty-board`, `empty-archive`, `round-complete` or `no-questions`. Both
+  paint from theme variables, so one drawing serves light and dark and takes
+  the hue of whatever `.hue-N` container it sits in.
+- `assets/js/avatar.js` — avatars generated from the username with a small
+  hash, so the same person always gets the same character with nothing stored
+  and no third-party request. The characters are abstract shapes rather than
+  faces with skin tones, deliberately.
+
+To give a new empty state artwork, pass a scene name as the fifth argument to
+`showState()`.
+
+## Run it locally
+
+The pages use ES modules, which browsers refuse to load over `file://`. Serve
+the folder instead — Python 3.11 is already on this machine:
+
+```powershell
+python -m http.server 8000
+```
+
+Then open <http://localhost:8000>. Until you add Supabase keys it runs on sample
+data, so you can click through the theme toggle and the question flow right away.
+
+## Supabase setup
+
+**1. Create the project.** <https://supabase.com> → New project. Pick the
+Singapore region — it is the closest to Manila. Save the database password.
+
+**2. Create the tables.** SQL Editor → New query → paste each file and run it,
+in this order: `schema.sql`, `seed.sql`, `match.sql`, `content.sql`,
+`admin.sql`, `country.sql`.
+
+**3. Turn on Google sign-in.** This is two sides.
+
+In Google Cloud Console (<https://console.cloud.google.com>):
+- APIs & Services → OAuth consent screen → External → fill in the app name and
+  your email.
+- APIs & Services → Credentials → Create credentials → OAuth client ID → Web
+  application.
+- Under **Authorised redirect URIs** add exactly this, with your own project ref:
+  `https://<project-ref>.supabase.co/auth/v1/callback`
+- Copy the Client ID and Client Secret.
+
+In Supabase:
+- Authentication → Providers → Google → enable, paste the Client ID and Secret.
+- Authentication → URL Configuration:
+  - **Site URL**: `https://jrobles-27.github.io/TriviaRound/`
+  - **Redirect URLs**: add both
+    `http://localhost:8000/**`
+    `https://jrobles-27.github.io/TriviaRound/**`
+
+**4. Wire up the keys.** Supabase → Settings → Data API for the URL, Settings →
+API Keys for the anon (publishable) key. Put them in `assets/js/config.js`:
+
+```js
+export const SUPABASE_URL = 'https://abcdefgh.supabase.co';
+export const SUPABASE_ANON_KEY = 'eyJhbGci...';
+```
+
+The anon key belongs in public source. It identifies the project; it grants
+nothing, because every table is behind row-level security. **Never put the
+`service_role` key in this repo** — it bypasses all of it.
+
+**5. Make yourself an admin.** Sign in once on the site so your profile row is
+created, then in the SQL editor:
+
+```sql
+update public.profiles set role = 'admin' where username = 'your-handle';
+```
+
+**6. Keep the daily round topped up.** `build_daily_set()` creates a day's
+questions on first request, so nothing breaks without this. To build them ahead
+of time, add a scheduled job: Supabase → Integrations → Cron → new job, every
+day at 15:50 UTC (23:50 Manila), running `select public.build_daily_set((now() at time zone 'Asia/Manila')::date + 1);`
+
+## GitHub setup
+
+The repository is already set up: branch `main`, remote
+`https://github.com/jrobles-27/TriviaRound.git`. Commit and push from GitHub
+Desktop, or from a terminal.
+
+**`git` is not on PATH on this machine.** GitHub Desktop bundles its own copy
+and keeps it to itself, so a bare `git` command reports "not recognised". Use
+the full path:
+
+```powershell
+& "$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe" status
+```
+
+That path contains the GitHub Desktop version and changes when it updates. For
+a `git` that keeps working, either install
+[Git for Windows](https://git-scm.com/download/win) alongside it, or add the
+folder to PATH once:
+
+```powershell
+[Environment]::SetEnvironmentVariable('Path', $env:Path + ';' + "$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app\git\cmd", 'User')
+```
+
+Then the usual:
+
+```powershell
+git add -A
+```
+
+```powershell
+git commit -m "Site, schema, tooling, question bank"
+```
+
+```powershell
+git push -u origin main
+```
+
+**Turn on Pages**: repository → Settings → Pages → Source: *Deploy from a
+branch* → Branch `main`, folder `/ (root)` → Save. The site appears at
+`https://jrobles-27.github.io/TriviaRound/` within a minute or two.
+
+The `.nojekyll` file in the root is deliberate: without it GitHub Pages runs
+Jekyll, which ignores folders beginning with an underscore and can drop files.
+
+### When you buy a domain later
+
+Add a `CNAME` file containing the bare domain, point the DNS at GitHub, then
+update the Supabase **Site URL** and **Redirect URLs** to match. The Google
+Cloud redirect URI does not change — it points at Supabase, not at your site.
+
+## How cheating is prevented
+
+`questions` has no SELECT policy, so no client can read `correct_index`, even
+with the anon key and a hand-written query. Rounds are served by
+`start_daily()` and `start_free_play()`, which return prompts and options only.
+`submit_answer()` is the single place the comparison happens; it checks that the
+attempt belongs to you, that the question is part of that round, and that you
+have not already answered it, then writes the score itself. The browser is never
+trusted with a score.
+
+## Match rooms
+
+Twelve rooms exist permanently and are reset rather than created. The first
+player into an empty room becomes host and picks the length (5–20 questions)
+and the clock (5–30 seconds). Up to ten players.
+
+There is no background worker. `advance_room()` is idempotent and takes the
+index it expects to move on from, so every client can safely call it on a timer;
+it only advances when the clock has run out or everyone has answered. The
+deadline is a server timestamp, and `submit_room_answer()` discards an answer
+that arrives late, so a doctored client clock buys nothing.
+
+Rooms free themselves: `sweep_rooms()` resets any room whose players have all
+been gone for 90 seconds, or that finished more than 10 minutes ago.
+
+## Admin panel
+
+`admin.html`, gated on `profiles.role = 'admin'`. Every admin function
+re-checks `is_admin()` inside Postgres, so hiding the page is cosmetic and the
+real barrier is in the database.
+
+It has five tabs: site stats with a 14-day chart and the hardest questions,
+the report queue, a question browser with inline status changes, a single-question
+editor, and CSV bulk import.
+
+**CSV import** accepts two header styles. The question-bank format:
+
+```
+question, option_a, option_b, option_c, option_d, answer,
+explanation, category, country, difficulty
+```
+
+where `answer` is the correct option's own text, copied exactly. And the older
+one, still supported:
+
+```
+category, difficulty, prompt, option_a, option_b, option_c, option_d,
+correct, explanation, tags, source_url, status
+```
+
+where `correct` is A/B/C/D or 0–3. You can mix: any file with `prompt` or
+`question`, two to four options, and either `answer` or `correct` will load.
+Leave `option_c` and `option_d` blank for true/false. `tags` is semicolon
+separated. Any other column — `verified`, say — is read and ignored.
+
+A CSV row with no `status` column is imported as **live**, not draft, because
+a bank is loaded to be played. The Import tab has a selector to override that
+for the whole file.
+
+Check File validates every row in the browser first and shows exactly what is
+wrong where. Import then sends the good rows in batches, each row in its own
+transaction, so one bad row never loses the rest of the file and a large file
+never arrives as one enormous request.
+
+### Loading a few thousand at once
+
+The Import tab is fine for a few hundred rows. Past that, use the command
+line, which talks to PostgREST directly instead of holding a browser tab open:
+
+```powershell
+$env:SUPABASE_URL = "https://abcdefgh.supabase.co"
+```
+
+```powershell
+$env:SUPABASE_SERVICE_KEY = "<service_role key>"
+```
+
+```powershell
+python tools/import_questions.py data/data-bank-set1.csv --dry-run
+```
+
+```powershell
+python tools/import_questions.py data/data-bank-set1.csv
+```
+
+It validates every row the same way the browser does, skips questions that ask
+the same thing with the same answer as an earlier row (`--keep-duplicates`
+turns that off), and skips prompts already in the table, so running it twice
+is harmless. `--status draft` holds the whole file back.
+
+This and `build_pages.py` are the only two things that use the `service_role`
+key. It is read from the environment and never written to disk.
+
+## SEO: generating the indexable pages
+
+The app is client-rendered, which gives crawlers nothing. `tools/build_pages.py`
+writes real HTML — questions and answers already in the markup, plus FAQPage
+structured data — for every category and every past daily round, and rebuilds
+`sitemap.xml`.
+
+```powershell
+$env:SUPABASE_URL = "https://abcdefgh.supabase.co"
+```
+
+```powershell
+$env:SUPABASE_SERVICE_KEY = "<service_role key>"
+```
+
+```powershell
+python tools/build_pages.py --site-url https://jrobles-27.github.io/TriviaRound
+```
+
+Then commit the generated `c/`, `r/` and `sitemap.xml`. Use `--dry-run` first if
+you want to see what it would write.
+
+This is the one place the `service_role` key is used. It is read from the
+environment and never written to disk — do not paste it into any file in this
+repository.
+
+**A question is published only after it has appeared in a daily round on an
+earlier date.** That rule lives in `published_question_ids()` in the database,
+not in the script, so the generator cannot leak today's answers even by mistake.
+Which is the whole point: the archive gives Google several hundred pages of
+genuine Q&A while the live game stays unspoiled.
+
+## Scoring
+
+A correct answer is worth 60 points flat plus up to 40 for speed, measured
+against a 30-second question. A wrong or timed-out answer is worth nothing.
+Accuracy therefore matters more than reflexes, which is the intended balance for
+a knowledge game.

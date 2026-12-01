@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivia Round — iOS directions</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Trivia Round — iOS snippet kit.
+   Standalone. Shares nothing with the live site, so picking one
+   of these is a clean start rather than a patch on the old theme.
+
+   Colours are Apple's published system palette. One deliberate
+   deviation, marked below: Apple's secondaryLabel is too low
+   contrast for body text on the web, so it is darkened.
+   ============================================================ */
+
+:root {
+  --sf: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif;
+
+  /* system colours, light */
+  --blue:#007AFF; --green:#34C759; --red:#FF3B30; --orange:#FF9500;
+  --yellow:#FFCC00; --pink:#FF2D55; --purple:#AF52DE; --indigo:#5856D6;
+  --teal:#30B0C7; --mint:#00C7BE; --brown:#A2845E;
+
+  --bg:#F2F2F7;            /* systemGroupedBackground */
+  --card:#FFFFFF;          /* secondarySystemGroupedBackground */
+  --raised:#FFFFFF;
+  --label:#000000;
+  /* Apple ships rgba(60,60,67,.6) here; that is ~3.5:1 on white and
+     fails AA for small text, so this is darkened to pass. */
+  --label2:#6C6C70;
+  --label3:#8E8E93;
+  --sep:rgba(60,60,67,0.29);
+  --fill2:rgba(120,120,128,0.16);
+  --fill3:rgba(120,120,128,0.12);
+  --mat:rgba(255,255,255,0.72);   /* regular material */
+  --page:#EFEFF4;
+}
+
+:root[data-theme='dark'] {
+  --blue:#0A84FF; --green:#30D158; --red:#FF453A; --orange:#FF9F0A;
+  --yellow:#FFD60A; --pink:#FF375F; --purple:#BF5AF2; --indigo:#5E5CE6;
+  --teal:#40C8E0; --mint:#63E6E2; --brown:#AC8E68;
+
+  --bg:#000000;
+  --card:#1C1C1E;
+  --raised:#2C2C2E;
+  --label:#FFFFFF;
+  --label2:#A1A1A8;
+  --label3:#8E8E93;
+  --sep:rgba(84,84,88,0.65);
+  --fill2:rgba(120,120,128,0.32);
+  --fill3:rgba(120,120,128,0.24);
+  --mat:rgba(30,30,32,0.72);
+  --page:#0B0B0C;
+}
+
+* { box-sizing:border-box; }
+body {
+  margin:0; background:var(--page); color:var(--label);
+  font-family:var(--sf); font-size:15px; -webkit-font-smoothing:antialiased;
+}
+
+/* ---- kit chrome (not part of the design) ---- */
+.kit { max-width:1340px; margin:0 auto; padding:34px 26px 70px; }
+.kit__head { display:flex; align-items:center; gap:18px; flex-wrap:wrap; margin-bottom:8px; }
+.kit h1 { font-size:30px; font-weight:800; letter-spacing:-0.03em; margin:0; }
+.kit__lead { color:var(--label2); font-size:15px; line-height:1.6; max-width:760px; margin:6px 0 34px; }
+.kit h2 { font-size:21px; font-weight:700; letter-spacing:-0.02em; margin:0 0 4px; }
+.kit h2 small { font-weight:500; color:var(--label2); font-size:14px; letter-spacing:0; }
+.kit__note { color:var(--label2); font-size:14px; line-height:1.6; max-width:720px; margin:6px 0 20px; }
+.kit__row { display:flex; gap:26px; flex-wrap:wrap; margin-bottom:54px; }
+.kit__toggle {
+  border:0; background:var(--fill2); color:var(--label); font:inherit; font-weight:600;
+  padding:9px 16px; border-radius:980px; cursor:pointer;
+}
+
+/* ---- phone frame ---- */
+.phone {
+  width:372px; height:748px; flex:none; position:relative;
+  border-radius:44px; background:var(--bg); overflow:hidden;
+  box-shadow:0 0 0 9px #1a1a1c, 0 0 0 10px #3a3a3c, 0 26px 60px rgba(0,0,0,.26);
+}
+.phone__scroll { position:absolute; inset:0; overflow:hidden; }
+.phone__label {
+  font-size:12.5px; color:var(--label2); font-weight:600; text-align:center;
+  margin-top:14px; letter-spacing:.01em;
+}
+.frame { display:flex; flex-direction:column; }
+
+/* status bar */
+.status {
+  height:46px; display:flex; align-items:flex-end; justify-content:space-between;
+  padding:0 26px 6px; font-size:14px; font-weight:600; letter-spacing:-0.01em;
+}
+.status span:last-child { display:flex; gap:5px; align-items:center; }
+
+/* ============ A · GROUPED ============ */
+
+.navbar {
+  padding:4px 20px 8px; position:sticky; top:0;
+  background:var(--mat); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+}
+.navbar__small { display:flex; align-items:center; justify-content:space-between; height:30px; }
+.navbar__small b { font-size:16px; font-weight:600; letter-spacing:-0.01em; }
+.navbar__large { font-size:34px; font-weight:700; letter-spacing:-0.022em; padding:2px 0 8px; }
+.navlink { color:var(--blue); font-size:16px; font-weight:400; }
+
+.body { padding:0 16px 24px; }
+
+.grouphdr {
+  font-size:13px; font-weight:400; color:var(--label2);
+  text-transform:uppercase; letter-spacing:.04em; padding:18px 16px 7px;
+}
+.group { background:var(--card); border-radius:11px; overflow:hidden; }
+.row {
+  display:flex; align-items:center; gap:12px; min-height:46px;
+  padding:9px 15px 9px 15px; position:relative;
+}
+.row + .row::before {
+  content:''; position:absolute; left:54px; right:0; top:0; height:1px;
+  background:var(--sep); transform:scaleY(.5);
+}
+.row--plain + .row--plain::before { left:15px; }
+.tile {
+  width:29px; height:29px; flex:none; border-radius:7px;
+  display:flex; align-items:center; justify-content:center; color:#fff;
+}
+.row__text { flex:1; min-width:0; font-size:17px; letter-spacing:-0.012em; }
+.row__sub { display:block; font-size:13px; color:var(--label2); margin-top:1px; letter-spacing:0; }
+.row__value { font-size:17px; color:var(--label2); letter-spacing:-0.012em; }
+.chev { color:var(--label3); flex:none; }
+
+.bigrow { padding:14px 16px; }
+.bigrow__n { font-size:30px; font-weight:700; letter-spacing:-0.03em; font-variant-numeric:tabular-nums; }
+
+.btn-filled {
+  display:block; width:100%; border:0; border-radius:13px; background:var(--blue);
+  color:#fff; font:inherit; font-size:17px; font-weight:600; letter-spacing:-0.012em;
+  padding:14px; cursor:pointer;
+}
+.btn-tinted {
+  display:block; width:100%; border:0; border-radius:13px;
+  background:color-mix(in srgb, var(--blue) 15%, transparent);
+  color:var(--blue); font:inherit; font-size:17px; font-weight:600; padding:14px; cursor:pointer;
+}
+
+.seg {
+  display:flex; background:var(--fill3); border-radius:9px; padding:2px; margin:14px 0 2px;
+}
+.seg button {
+  flex:1; border:0; background:transparent; font:inherit; font-size:13px; font-weight:500;
+  color:var(--label); padding:6px; border-radius:7px; cursor:pointer;
+}
+.seg button[aria-selected='true'] {
+  background:var(--raised); font-weight:600;
+  box-shadow:0 3px 8px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04);
+}
+
+.tabbar {
+  position:absolute; left:0; right:0; bottom:0; height:76px;
+  background:var(--mat); backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-top:.5px solid var(--sep);
+  display:flex; align-items:flex-start; padding-top:9px;
+}
+.tab {
+  flex:1; display:flex; flex-direction:column; align-items:center; gap:3px;
+  color:var(--label3); font-size:10px; font-weight:500; letter-spacing:.005em;
+}
+.tab--on { color:var(--blue); }
+
+/* ============ B · RINGS ============ */
+
+.rings-hero { padding:10px 20px 4px; text-align:center; }
+.rings-wrap { position:relative; width:230px; height:230px; margin:6px auto 2px; }
+.rings-centre {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+}
+.rings-centre b { font-size:44px; font-weight:800; letter-spacing:-0.04em; font-variant-numeric:tabular-nums; }
+.rings-centre span { font-size:12.5px; color:var(--label2); font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+
+.legend { display:flex; justify-content:center; gap:18px; margin:12px 0 4px; }
+.legend div { text-align:center; }
+.legend b { display:block; font-size:19px; font-weight:700; letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+.legend span { font-size:11px; color:var(--label2); font-weight:600; }
+.dotk { display:inline-block; width:7px; height:7px; border-radius:9px; margin-right:5px; vertical-align:middle; }
+
+.stack { padding:6px 16px 24px; display:flex; flex-direction:column; gap:12px; }
+.scard {
+  background:var(--card); border-radius:17px; padding:16px 17px;
+  display:flex; align-items:center; gap:13px;
+}
+.scard__t { flex:1; min-width:0; }
+.scard__t b { display:block; font-size:16px; font-weight:600; letter-spacing:-0.015em; }
+.scard__t span { display:block; font-size:13.5px; color:var(--label2); margin-top:2px; }
+
+/* ============ C · GLASS ============ */
+
+.glass-bg { position:absolute; inset:0; }
+.glass-bg i {
+  position:absolute; border-radius:50%; filter:blur(44px); display:block;
+}
+.glass-sheet {
+  position:relative; background:var(--mat);
+  backdrop-filter:saturate(190%) blur(26px); -webkit-backdrop-filter:saturate(190%) blur(26px);
+  border-radius:24px; padding:18px; box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 16px 40px rgba(20,16,50,.18);
+}
+.glass-pill {
+  display:inline-flex; align-items:center; gap:8px; padding:9px 15px; border-radius:980px;
+  background:var(--mat); backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:0 1px 0 rgba(255,255,255,.45) inset, 0 8px 22px rgba(20,16,50,.14);
+  font-size:14px; font-weight:600;
+}
+.glass-tabbar {
+  position:absolute; left:16px; right:16px; bottom:16px; height:62px; border-radius:980px;
+  background:var(--mat); backdrop-filter:blur(24px) saturate(190%);
+  -webkit-backdrop-filter:blur(24px) saturate(190%);
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 14px 34px rgba(20,16,50,.22);
+  display:flex; align-items:center;
+}
+
+/* ---- question screen bits shared by all three ---- */
+.q { font-size:25px; font-weight:700; letter-spacing:-0.028em; line-height:1.24; margin:4px 0 16px; }
+.answers { display:flex; flex-direction:column; gap:9px; }
+.ans {
+  display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  background:var(--card); border:0; border-radius:13px; padding:14px 15px;
+  font:inherit; font-size:16.5px; letter-spacing:-0.012em; color:var(--label); cursor:pointer;
+}
+.ans__k {
+  width:26px; height:26px; flex:none; border-radius:999px; background:var(--fill2);
+  color:var(--label2); display:flex; align-items:center; justify-content:center;
+  font-size:12.5px; font-weight:600;
+}
+.ans--sel { box-shadow:inset 0 0 0 2px var(--blue); }
+.ans--sel .ans__k { background:var(--blue); color:#fff; }
+.ans--ok { box-shadow:inset 0 0 0 2px var(--green); }
+.ans--ok .ans__k { background:var(--green); color:#fff; }
+.ans--no .ans__k { background:var(--red); color:#fff; }
+.ans--no { opacity:.72; }
+
+.progress-dots { display:flex; gap:5px; justify-content:center; padding:6px 0 2px; }
+.progress-dots i { width:7px; height:7px; border-radius:9px; background:var(--fill2); display:block; }
+.progress-dots i.on { background:var(--blue); }
+.progress-dots i.ok { background:var(--green); }
+
+@media (prefers-reduced-motion: reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="kit">
+
+  <div class="kit__head">
+    <h1>Three iOS directions</h1>
+    <button class="kit__toggle" id="toggle" type="button">Switch to dark</button>
+  </div>
+  <p class="kit__lead">
+    All three use Apple's own system palette, type scale and control shapes, at real phone
+    width (372&nbsp;px). They differ in which iOS app they take after, which changes the whole
+    feel. Nothing here touches the live site — pick one and I'll rebuild on it.
+  </p>
+
+  <!-- ============ A ============ -->
+  <h2>A &middot; Grouped <small>after Settings, Health, Mail</small></h2>
+  <p class="kit__note">
+    The most unmistakably iOS pattern: inset grouped lists, 29&nbsp;px colour tiles, separators
+    that start after the icon, chevrons, a large title that sits under a translucent bar, and a
+    blurred tab bar. Calm and native. The colour comes entirely from the tiles.
+  </p>
+  <div class="kit__row">
+
+    <div>
+      <div class="phone"><div class="phone__scroll"><div class="frame">
+        <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+        <div class="navbar">
+          <div class="navbar__small"><b></b><span class="navlink">Edit</span></div>
+          <div class="navbar__large">Today</div>
+        </div>
+        <div class="body">
+          <div class="group">
+            <div class="row">
+              <span class="tile" style="background:var(--blue)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.1v13.8L19 12z"/></svg>
+              </span>
+              <span class="row__text">Daily Round<span class="row__sub">10 questions &middot; resets 12:00 AM</span></span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+            <div class="row">
+              <span class="tile" style="background:var(--green)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+              <span class="row__text">Free Play<span class="row__sub">2,750 questions</span></span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+            <div class="row">
+              <span class="tile" style="background:var(--pink)">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="9.4" r="2.7"/><path d="M3 19c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2z"/></svg>
+              </span>
+              <span class="row__text">Match<span class="row__sub">7 rooms open</span></span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+          </div>
+
+          <div class="grouphdr">Your record</div>
+          <div class="group">
+            <div class="row row--plain"><span class="row__text">Accuracy</span><span class="row__value">78%</span></div>
+            <div class="row row--plain"><span class="row__text">Day streak</span><span class="row__value">12</span></div>
+            <div class="row row--plain"><span class="row__text">Answered</span><span class="row__value">1,284</span></div>
+            <div class="row row--plain"><span class="row__text">Best rank</span><span class="row__value">#42</span></div>
+          </div>
+
+          <div class="grouphdr">Categories</div>
+          <div class="group">
+            <div class="row">
+              <span class="tile" style="background:var(--orange)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 3h10M7 21h10M8.4 3v3c0 2 1.6 3.2 3.6 5.4 2-2.2 3.6-3.4 3.6-5.4V3M8.4 21v-3c0-2 1.6-3.2 3.6-5.4 2 2.2 3.6 3.4 3.6 5.4v3"/></svg>
+              </span>
+              <span class="row__text">History</span><span class="row__value">312</span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+            <div class="row">
+              <span class="tile" style="background:var(--teal)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3v6.3L5 17.5A2.6 2.6 0 007.2 21h9.6a2.6 2.6 0 002.2-3.5L14.4 9.3V3M8.2 3h7.6"/></svg>
+              </span>
+              <span class="row__text">Science</span><span class="row__value">286</span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+            <div class="row">
+              <span class="tile" style="background:var(--indigo)">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 21s7-6.2 7-11.2a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg>
+              </span>
+              <span class="row__text">Philippines</span><span class="row__value">341</span>
+              <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      <div class="tabbar">
+        <span class="tab tab--on"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2.6v9h-5v-6h-2.8v6h-5v-9H3z"/></svg>Today</span>
+        <span class="tab"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.1v13.8L19 12z"/></svg>Play</span>
+        <span class="tab"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.6" height="8" rx="1.4"/><rect x="9.7" y="6" width="4.6" height="14" rx="1.4"/><rect x="16.4" y="9" width="4.6" height="11" rx="1.4"/></svg>Ranks</span>
+        <span class="tab"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>You</span>
+      </div>
+      </div>
+      <p class="phone__label">A &middot; Home</p>
+    </div>
+
+    <div>
+      <div class="phone"><div class="phone__scroll"><div class="frame">
+        <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+        <div class="navbar">
+          <div class="navbar__small"><span class="navlink">&#8249; Today</span><span class="navlink">0:18</span></div>
+        </div>
+        <div class="body">
+          <div class="progress-dots">
+            <i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="grouphdr">Question 4 of 10 &middot; History</div>
+          <p class="q">Which Philippine city is known as the Summer Capital of the country?</p>
+          <div class="answers">
+            <button class="ans"><span class="ans__k">A</span>Tagaytay</button>
+            <button class="ans ans--ok"><span class="ans__k">&#10003;</span>Baguio</button>
+            <button class="ans ans--no"><span class="ans__k">C</span>Sagada</button>
+            <button class="ans"><span class="ans__k">D</span>Banaue</button>
+          </div>
+          <div class="group" style="margin-top:16px;padding:14px 15px">
+            <div style="font-size:12.5px;font-weight:600;color:var(--label2);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px">Why</div>
+            <div style="font-size:15px;line-height:1.5;color:var(--label)">Baguio sits about 1,500&nbsp;m up in the Cordilleras, which keeps it far cooler than the lowlands.</div>
+          </div>
+          <div style="margin-top:16px"><button class="btn-filled">Next Question</button></div>
+        </div>
+      </div></div></div>
+      <p class="phone__label">A &middot; Question</p>
+    </div>
+  </div>
+
+  <!-- ============ B ============ -->
+  <h2>B &middot; Rings <small>after Fitness and Activity</small></h2>
+  <p class="kit__note">
+    Dark by default, built around concentric progress rings. Accuracy, streak and today's round
+    each get a ring, which turns your stats into the main image on the screen. Energetic, and the
+    one that looks least like a generic app.
+  </p>
+  <div class="kit__row">
+
+    <div>
+      <div class="phone" style="background:#000"><div class="phone__scroll"><div class="frame">
+        <div class="status" style="color:#fff"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+        <div style="padding:2px 20px 0;display:flex;align-items:baseline;justify-content:space-between">
+          <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em;color:#fff">Today</div>
+          <div style="font-size:14px;color:#8E8E93;font-weight:600">30 Nov</div>
+        </div>
+
+        <div class="rings-hero">
+          <div class="rings-wrap">
+            <svg width="230" height="230" viewBox="0 0 230 230">
+              <g transform="rotate(-90 115 115)" fill="none" stroke-linecap="round">
+                <circle cx="115" cy="115" r="98" stroke="rgba(255,69,58,.19)" stroke-width="22"/>
+                <circle cx="115" cy="115" r="98" stroke="#FF453A" stroke-width="22"
+                        stroke-dasharray="615.8" stroke-dashoffset="135"/>
+                <circle cx="115" cy="115" r="72" stroke="rgba(48,209,88,.19)" stroke-width="22"/>
+                <circle cx="115" cy="115" r="72" stroke="#30D158" stroke-width="22"
+                        stroke-dasharray="452.4" stroke-dashoffset="190"/>
+                <circle cx="115" cy="115" r="46" stroke="rgba(10,132,255,.19)" stroke-width="22"/>
+                <circle cx="115" cy="115" r="46" stroke="#0A84FF" stroke-width="22"
+                        stroke-dasharray="289" stroke-dashoffset="202"/>
+              </g>
+            </svg>
+            <div class="rings-centre">
+              <b style="color:#fff">78%</b>
+              <span>Accuracy</span>
+            </div>
+          </div>
+          <div class="legend">
+            <div><b style="color:#FF453A"><span class="dotk" style="background:#FF453A"></span>12</b><span>Streak</span></div>
+            <div><b style="color:#30D158"><span class="dotk" style="background:#30D158"></span>58%</b><span>Today</span></div>
+            <div><b style="color:#0A84FF"><span class="dotk" style="background:#0A84FF"></span>#42</b><span>Rank</span></div>
+          </div>
+        </div>
+
+        <div class="stack">
+          <div class="scard" style="background:#1C1C1E">
+            <span class="tile" style="width:38px;height:38px;border-radius:11px;background:var(--blue)">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.1v13.8L19 12z"/></svg>
+            </span>
+            <span class="scard__t"><b style="color:#fff">Daily Round</b><span>7 of 10 left</span></span>
+            <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+          </div>
+          <div class="scard" style="background:#1C1C1E">
+            <span class="tile" style="width:38px;height:38px;border-radius:11px;background:var(--pink)">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="9.4" r="2.7"/><path d="M3 19c0-3.1 2.7-5.2 6-5.2s6 2.1 6 5.2z"/></svg>
+            </span>
+            <span class="scard__t"><b style="color:#fff">Match</b><span>7 rooms open</span></span>
+            <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+          </div>
+          <div class="scard" style="background:#1C1C1E">
+            <span class="tile" style="width:38px;height:38px;border-radius:11px;background:var(--orange)">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5c3 4.2 6.2 5.8 6.2 9.9A6.2 6.2 0 0112 18.6 6.2 6.2 0 015.8 12.4C5.8 8.6 9 6.6 12 2.5z"/></svg>
+            </span>
+            <span class="scard__t"><b style="color:#fff">12 Day Streak</b><span>Best 31</span></span>
+            <svg class="chev" width="7" height="12" viewBox="0 0 7 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M1 1l5 5-5 5"/></svg>
+          </div>
+        </div>
+      </div></div></div>
+      <p class="phone__label">B &middot; Home</p>
+    </div>
+
+    <div>
+      <div class="phone" style="background:#000"><div class="phone__scroll"><div class="frame">
+        <div class="status" style="color:#fff"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+        <div style="padding:6px 20px 0;display:flex;align-items:center;justify-content:space-between">
+          <span style="color:var(--blue);font-size:16px">&#8249; Leave</span>
+          <span style="color:#8E8E93;font-size:14px;font-weight:600">4 of 10</span>
+        </div>
+
+        <div style="display:flex;justify-content:center;padding:16px 0 4px">
+          <div style="position:relative;width:132px;height:132px">
+            <svg width="132" height="132" viewBox="0 0 132 132">
+              <g transform="rotate(-90 66 66)" fill="none" stroke-linecap="round">
+                <circle cx="66" cy="66" r="56" stroke="rgba(10,132,255,.2)" stroke-width="13"/>
+                <circle cx="66" cy="66" r="56" stroke="#0A84FF" stroke-width="13"
+                        stroke-dasharray="351.9" stroke-dashoffset="140"/>
+              </g>
+            </svg>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <b style="font-size:38px;font-weight:800;color:#fff;letter-spacing:-0.04em;font-variant-numeric:tabular-nums">18</b>
+              <span style="font-size:11px;color:#8E8E93;font-weight:700;letter-spacing:.07em">SECONDS</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="padding:4px 18px 22px">
+          <div style="display:flex;gap:7px;margin-bottom:12px">
+            <span style="background:rgba(10,132,255,.2);color:#0A84FF;font-size:12px;font-weight:700;padding:5px 11px;border-radius:980px">History</span>
+            <span style="background:rgba(94,92,230,.2);color:#5E5CE6;font-size:12px;font-weight:700;padding:5px 11px;border-radius:980px">Philippines</span>
+          </div>
+          <p class="q" style="color:#fff">Which Philippine city is known as the Summer Capital?</p>
+          <div class="answers">
+            <button class="ans" style="background:#1C1C1E;color:#fff"><span class="ans__k" style="background:#2C2C2E;color:#8E8E93">A</span>Tagaytay</button>
+            <button class="ans ans--sel" style="background:#1C1C1E;color:#fff"><span class="ans__k">B</span>Baguio</button>
+            <button class="ans" style="background:#1C1C1E;color:#fff"><span class="ans__k" style="background:#2C2C2E;color:#8E8E93">C</span>Sagada</button>
+            <button class="ans" style="background:#1C1C1E;color:#fff"><span class="ans__k" style="background:#2C2C2E;color:#8E8E93">D</span>Banaue</button>
+          </div>
+          <div style="margin-top:18px"><button class="btn-filled">Lock In</button></div>
+        </div>
+      </div></div></div>
+      <p class="phone__label">B &middot; Question</p>
+    </div>
+  </div>
+
+  <!-- ============ C ============ -->
+  <h2>C &middot; Glass <small>after iOS 26 Liquid Glass</small></h2>
+  <p class="kit__note">
+    Translucent floating controls over a colour field, with content passing behind them. The
+    newest Apple language and the boldest of the three. The risk is that heavy blur is expensive
+    on low-end Android, which matters for a Philippine audience, so this one would ship with a
+    solid fallback.
+  </p>
+  <div class="kit__row">
+
+    <div>
+      <div class="phone" style="background:#EDE9FE">
+        <div class="glass-bg">
+          <i style="width:260px;height:260px;background:#FF9500;opacity:.55;left:-60px;top:-40px"></i>
+          <i style="width:230px;height:230px;background:#FF2D55;opacity:.5;right:-70px;top:90px"></i>
+          <i style="width:280px;height:280px;background:#5856D6;opacity:.5;left:-30px;bottom:-60px"></i>
+          <i style="width:200px;height:200px;background:#30B0C7;opacity:.45;right:-40px;bottom:120px"></i>
+        </div>
+        <div class="phone__scroll"><div class="frame">
+          <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+          <div style="padding:6px 18px 0;display:flex;align-items:center;justify-content:space-between">
+            <span class="glass-pill">30 November</span>
+            <span class="glass-pill" style="padding:9px 11px">&#9881;</span>
+          </div>
+
+          <div style="padding:16px 18px 0">
+            <div style="font-size:38px;font-weight:800;letter-spacing:-0.035em;line-height:1.04">10 Daily<br>Questions</div>
+            <div style="font-size:15px;color:#3C3C43;opacity:.75;margin:8px 0 16px;font-weight:500">12 day streak &middot; resets at midnight</div>
+            <button class="btn-filled" style="background:rgba(0,0,0,.82);backdrop-filter:blur(10px)">Play Today</button>
+          </div>
+
+          <div style="padding:16px 18px 0;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="glass-sheet">
+              <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em">78%</div>
+              <div style="font-size:12.5px;color:#3C3C43;opacity:.72;font-weight:600;margin-top:2px">Accuracy</div>
+            </div>
+            <div class="glass-sheet">
+              <div style="font-size:30px;font-weight:800;letter-spacing:-0.03em">1,284</div>
+              <div style="font-size:12.5px;color:#3C3C43;opacity:.72;font-weight:600;margin-top:2px">Answered</div>
+            </div>
+          </div>
+
+          <div style="padding:12px 18px 0">
+            <div class="glass-sheet">
+              <div style="font-size:14px;font-weight:700;margin-bottom:10px">Today's board</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <div style="display:flex;align-items:center;gap:10px;font-size:14.5px">
+                  <b style="color:#FF9500;width:14px">1</b><span style="flex:1">mikaela.p</span><b>980</b>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:14.5px">
+                  <b style="color:#8E8E93;width:14px">2</b><span style="flex:1">juan.dlc</span><b>955</b>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:14.5px">
+                  <b style="color:#A2845E;width:14px">3</b><span style="flex:1">sage_owl</span><b>940</b>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <div class="glass-tabbar">
+          <span class="tab tab--on" style="color:#000"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-2.6v9h-5v-6h-2.8v6h-5v-9H3z"/></svg>Today</span>
+          <span class="tab" style="color:#3C3C43;opacity:.6"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.1v13.8L19 12z"/></svg>Play</span>
+          <span class="tab" style="color:#3C3C43;opacity:.6"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="12" width="4.6" height="8" rx="1.4"/><rect x="9.7" y="6" width="4.6" height="14" rx="1.4"/><rect x="16.4" y="9" width="4.6" height="11" rx="1.4"/></svg>Ranks</span>
+          <span class="tab" style="color:#3C3C43;opacity:.6"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z"/></svg>You</span>
+        </div>
+      </div>
+      <p class="phone__label">C &middot; Home</p>
+    </div>
+
+    <div>
+      <div class="phone" style="background:#E0F2FE">
+        <div class="glass-bg">
+          <i style="width:280px;height:280px;background:#5856D6;opacity:.5;left:-70px;top:-60px"></i>
+          <i style="width:240px;height:240px;background:#30B0C7;opacity:.5;right:-60px;top:160px"></i>
+          <i style="width:260px;height:260px;background:#FF2D55;opacity:.4;left:-40px;bottom:-70px"></i>
+        </div>
+        <div class="phone__scroll"><div class="frame">
+          <div class="status"><span>9:41</span><span>&#9679;&#9679;&#9679; &#9646;</span></div>
+          <div style="padding:6px 18px 0;display:flex;align-items:center;justify-content:space-between">
+            <span class="glass-pill">&#8249; Leave</span>
+            <span class="glass-pill">0:18</span>
+          </div>
+
+          <div style="padding:18px 18px 0">
+            <div class="glass-sheet" style="padding:22px">
+              <div style="display:flex;gap:7px;margin-bottom:12px">
+                <span style="background:rgba(0,0,0,.08);font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:980px">HISTORY</span>
+                <span style="background:rgba(0,0,0,.08);font-size:11.5px;font-weight:700;padding:5px 11px;border-radius:980px">PHILIPPINES</span>
+              </div>
+              <p class="q" style="margin-bottom:4px">Which Philippine city is known as the Summer Capital?</p>
+            </div>
+          </div>
+
+          <div style="padding:14px 18px 0" class="answers">
+            <button class="ans glass-sheet" style="border-radius:16px;padding:15px 16px">
+              <span class="ans__k" style="background:rgba(0,0,0,.08)">A</span>Tagaytay
+            </button>
+            <button class="ans glass-sheet" style="border-radius:16px;padding:15px 16px;box-shadow:0 0 0 2px #007AFF inset, 0 16px 40px rgba(20,16,50,.18)">
+              <span class="ans__k" style="background:#007AFF;color:#fff">B</span>Baguio
+            </button>
+            <button class="ans glass-sheet" style="border-radius:16px;padding:15px 16px">
+              <span class="ans__k" style="background:rgba(0,0,0,.08)">C</span>Sagada
+            </button>
+            <button class="ans glass-sheet" style="border-radius:16px;padding:15px 16px">
+              <span class="ans__k" style="background:rgba(0,0,0,.08)">D</span>Banaue
+            </button>
+          </div>
+
+          <div style="padding:18px 18px 0">
+            <button class="btn-filled" style="background:rgba(0,0,0,.82)">Lock In</button>
+          </div>
+        </div></div>
+      </div>
+      <p class="phone__label">C &middot; Question</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const t = document.getElementById('toggle');
+  t.addEventListener('click', () => {
+    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', dark ? 'light' : 'dark');
+    t.textContent = dark ? 'Switch to dark' : 'Switch to light';
+  });
+</script>
+</body>
+</html>
