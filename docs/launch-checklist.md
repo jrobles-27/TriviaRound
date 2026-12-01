@@ -10,9 +10,8 @@ Supabase, with the leaderboard working and tomorrow's round already built.
 What is left: **sign in once on the live site**, and the **SEO pages**
 (14–15), which cannot produce anything until the game has run a few days.
 
-One known gap, not a step: **`sweep_rooms()` is never called.** No client
-calls it and no job runs it, so an abandoned match room is never reset and
-stays occupied. It needs either a cron entry or a call from `match.js`.
+The `sweep_rooms()` gap is closed: the `sweep-dead-rooms` job runs every
+minute, and `match.js` also sweeps when the lobby loads.
 
 ---
 

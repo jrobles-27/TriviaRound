@@ -1,5 +1,5 @@
 ﻿import {
-  IS_DEMO, listRooms, joinRoom, leaveRoom, configureRoom, startRoom,
+  IS_DEMO, listRooms, sweepRooms, joinRoom, leaveRoom, configureRoom, startRoom,
   roomState, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
 } from './api.js';
 import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG } from './ui.js';
@@ -56,6 +56,16 @@ function roomCard(r) {
 }
 
 async function renderLobby() {
+  // Free any room whose players have all gone before listing, so an abandoned
+  // one is not shown as occupied. A cron job does this every minute as well;
+  // this covers the moment someone is actually looking at the list. It is
+  // idempotent, and a failure here must not stop the lobby rendering.
+  try {
+    await sweepRooms();
+  } catch (err) {
+    console.error('Room sweep failed, listing anyway:', err);
+  }
+
   let rooms;
   try {
     rooms = await listRooms();

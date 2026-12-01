@@ -22,4 +22,24 @@ select cron.schedule(
   $job$ select public.build_daily_set((now() at time zone 'Asia/Manila')::date + 1); $job$
 );
 
+-- ------------------------------------------------------ free dead rooms
+-- Every minute. There are only twelve rooms and they are reset rather than
+-- created, so an abandoned one is a slot nobody can use: somebody opens a
+-- room, closes the tab, and it stays occupied forever.
+--
+-- sweep_rooms() resets any room whose players have all been gone for 90
+-- seconds, or that finished more than 10 minutes ago. It is cheap and does
+-- nothing when there is nothing to do. match.js also calls it when the lobby
+-- loads, which covers the gap between ticks; this job covers the case where
+-- nobody is looking.
+
+select cron.unschedule('sweep-dead-rooms')
+ where exists (select 1 from cron.job where jobname = 'sweep-dead-rooms');
+
+select cron.schedule(
+  'sweep-dead-rooms',
+  '* * * * *',
+  $job$ select public.sweep_rooms(); $job$
+);
+
 select jobid, jobname, schedule, active from cron.job order by jobid;

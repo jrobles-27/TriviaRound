@@ -172,6 +172,8 @@ export const myRank = () => rpc('my_rank');
 /* ---------- match rooms ---------- */
 
 export const listRooms = () => rpc('list_rooms');
+/** Resets rooms whose players have all left, or that finished long ago. */
+export const sweepRooms = () => rpc('sweep_rooms');
 export const joinRoom = (roomId) => rpc('join_room', { p_room_id: roomId });
 export const leaveRoom = (roomId) => rpc('leave_room', { p_room_id: roomId });
 export const configureRoom = (roomId, questions, seconds) =>

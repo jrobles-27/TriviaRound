@@ -259,8 +259,14 @@ it only advances when the clock has run out or everyone has answered. The
 deadline is a server timestamp, and `submit_room_answer()` discards an answer
 that arrives late, so a doctored client clock buys nothing.
 
-Rooms free themselves: `sweep_rooms()` resets any room whose players have all
-been gone for 90 seconds, or that finished more than 10 minutes ago.
+Rooms free themselves through `sweep_rooms()`, which resets any room whose
+players have all been gone for 90 seconds, or that finished more than 10
+minutes ago. **Nothing calls a function on its own**, which is how this was
+broken for a while: the function existed and no caller did, so an abandoned
+room held its slot forever. Two things call it now — the `sweep-dead-rooms`
+cron job every minute in `supabase/cron.sql`, and `match.js` whenever the
+lobby loads. The cron covers the hours when nobody is looking; the lobby call
+covers the seconds when somebody is.
 
 ## Admin panel
 
