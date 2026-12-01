@@ -15,7 +15,7 @@ archive.html           Past daily rounds, with answers
 rankings.html          Today's board and all-time standings
 about.html             How scoring, streaks and rooms work
 report.html            Report a question
-admin.html             Stats, reports, question editor, CSV import
+admin.html             Stats, reports, the Contribute queue, question editor, CSV import
 404.html
 
 assets/css/theme.css   Colour tokens — dark and light

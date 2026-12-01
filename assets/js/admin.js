@@ -2,12 +2,17 @@
   IS_DEMO, getSession, getCategories,
   adminStats, adminReports, adminSetReportStatus,
   adminQuestions, adminSetQuestionStatus, adminSaveQuestion, adminImportQuestions,
+  adminSuggestions, adminSetSuggestionStatus,
 } from './api.js';
 import { $, el, clear, paintAccount, showState, showError, fmtShortDate } from './ui.js';
 import { parseCSVObjects, rowToQuestion, validateQuestion } from './csv.js';
 
-const PANELS = ['stats', 'reports', 'questions', 'add', 'import'];
+const PANELS = ['stats', 'reports', 'suggestions', 'questions', 'add', 'import'];
 let pendingImport = null;
+
+/** The two things the header line is built from, each loaded separately. */
+let lastStats = null;
+let newSuggestions = null;
 
 /* ------------------------------------------------------------- tabs */
 
@@ -17,6 +22,7 @@ function setPanel(name) {
     $(`tab-${p}`).setAttribute('aria-selected', String(p === name));
   });
   if (name === 'reports') loadReports();
+  if (name === 'suggestions') loadSuggestions();
   if (name === 'questions') loadQuestions();
   if (name === 'stats') loadStats();
 }
@@ -39,9 +45,9 @@ async function loadStats() {
   $('s-questions').textContent = s.questions_live;
   $('s-questions-sub').textContent =
     `live · ${s.questions_draft} draft · ${s.questions_retired} retired`;
-  $('open-reports').textContent = `${s.reports_open} Open Reports`;
-  $('open-reports-sub').textContent =
-    `${s.answers_total.toLocaleString()} answers · ${s.accuracy_overall ?? '—'}% correct · ${s.rooms_busy} rooms busy`;
+
+  lastStats = s;
+  paintHead();
 
   const chart = clear($('s-chart'));
   chart.append(el('span', { class: 'chart__line', 'aria-hidden': 'true' }));
@@ -73,6 +79,26 @@ async function loadStats() {
   if (!(s.hardest || []).length) {
     body.append(el('tr', {}, [el('td', { text: 'Not enough answers yet.' })]));
   }
+}
+
+/**
+ * The line under the title. It is built from two requests that arrive
+ * separately, so each one repaints from whatever has landed so far rather
+ * than overwriting the other's half.
+ */
+function paintHead() {
+  const s = lastStats;
+  if (!s) return;
+
+  $('open-reports').textContent = `${s.reports_open} Open Reports`;
+  $('open-reports-sub').textContent = [
+    `${s.answers_total.toLocaleString()} answers`,
+    `${s.accuracy_overall ?? '—'}% correct`,
+    `${s.rooms_busy} rooms busy`,
+    newSuggestions
+      ? `${newSuggestions} new suggestion${newSuggestions === 1 ? '' : 's'}`
+      : null,
+  ].filter(Boolean).join(' · ');
 }
 
 /* ----------------------------------------------------------- reports */
@@ -123,6 +149,117 @@ async function loadReports() {
       ])
     );
   });
+}
+
+/* ------------------------------------------------------- suggestions */
+
+const SUG_STATUS = ['new', 'reading', 'accepted', 'declined', 'done'];
+const SUG_KIND = {
+  question: 'Question', category: 'Category', feature: 'Feature',
+  problem: 'Problem', other: 'Other',
+};
+
+/**
+ * The Contribute queue. This existed in the database from the day the
+ * Contribute page shipped and nothing ever read it, so everything players
+ * sent went into a drawer nobody could open.
+ */
+async function loadSuggestions() {
+  const filter = $('sug-filter').value;
+  let rows;
+  try {
+    rows = await adminSuggestions(filter);
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  // The count in the header is the size of the queue, not of this view, so
+  // only a look at the new ones can tell us anything about it.
+  if (filter === 'new') {
+    newSuggestions = rows.length;
+    paintHead();
+  }
+
+  $('sug-note').textContent = rows.length
+    ? `${rows.length} ${filter === 'all' ? 'in total' : filter}`
+    : '';
+
+  const box = clear($('suggestions-body'));
+  if (!rows.length) {
+    box.append(el('p', { class: 'qa__why', text: 'Nothing here.' }));
+    return;
+  }
+
+  rows.forEach((s) => {
+    const select = el('select', { class: 'input', style: 'width:auto;padding:6px 10px' });
+    SUG_STATUS.forEach((v) =>
+      select.append(el('option', { value: v, text: v, selected: v === s.status }))
+    );
+    select.addEventListener('change', async () => {
+      select.disabled = true;
+      try {
+        await adminSetSuggestionStatus(s.id, select.value);
+        s.status = select.value;
+        // Moving something out of the view you are looking at should take it
+        // off the list, or you deal with it twice. Reloading also keeps the
+        // header count right, since it is the New view that counts.
+        if (filter !== 'all') loadSuggestions();
+      } catch (err) {
+        showError(err);
+        select.value = s.status;
+      } finally {
+        select.disabled = false;
+      }
+    });
+
+    box.append(el('article', { class: 'qa' }, [
+      el('div', { class: 'card__head', style: 'margin-bottom:8px' }, [
+        el('span', { class: 'badge', text: SUG_KIND[s.kind] ?? s.kind }),
+        el('span', { class: 'qa__prompt', style: 'margin:0', text: s.title }),
+      ]),
+      el('p', {
+        class: 'qa__why',
+        // A suggested question arrives as several lines — the options, the
+        // answer, where it was checked. Collapsing them loses the shape.
+        style: 'white-space:pre-wrap;margin-bottom:10px',
+        text: s.body,
+      }),
+      el('div', { style: 'display:flex;gap:10px;align-items:center;flex-wrap:wrap' }, [
+        el('span', {
+          class: 'card__meta',
+          text: `${s.username || 'deleted account'} · ${fmtShortDate(new Date(s.created_at))}`,
+        }),
+        el('span', { style: 'flex:1' }),
+        s.kind === 'question'
+          ? el('button', {
+              class: 'btn',
+              style: 'height:32px;padding:0 14px;font-size:12.5px',
+              text: 'Draft It',
+              onclick: () => draftFromSuggestion(s),
+            })
+          : null,
+        select,
+      ]),
+    ]));
+  });
+}
+
+/**
+ * Carry a suggested question over to the Add form. The title is the closest
+ * thing to a prompt and the body holds the options and the answer, which
+ * only a person can split up — so the body goes where it can be read while
+ * the rest of the form is filled in.
+ */
+function draftFromSuggestion(s) {
+  setPanel('add');
+  resetForm();
+  $('f-prompt').value = s.title;
+  $('f-explanation').value = s.body;
+  $('f-status').value = 'draft';
+  $('add-note').textContent =
+    `From ${s.username || 'a player'} — split the body into the options, then clear it`;
+  $('f-prompt').focus();
 }
 
 /* --------------------------------------------------------- questions */
@@ -402,12 +539,18 @@ async function main() {
 
   PANELS.forEach((p) => $(`tab-${p}`).addEventListener('click', () => setPanel(p)));
   $('report-filter').addEventListener('change', loadReports);
+  $('sug-filter').addEventListener('change', loadSuggestions);
   $('q-status').addEventListener('change', loadQuestions);
   $('q-search').addEventListener('input', debounce(loadQuestions, 350));
 
   await initAddForm();
   initImport();
   setPanel('stats');
+
+  // Once, on the way in, so the header says there is something waiting
+  // without anyone having to open the tab to find out. It fills the
+  // Suggestions panel at the same time, so this is not a wasted request.
+  loadSuggestions().catch((err) => console.error(err));
 }
 
 function debounce(fn, ms) {

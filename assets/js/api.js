@@ -290,6 +290,11 @@ export const adminSetQuestionStatus = (id, status) =>
   rpc('admin_set_question_status', { p_id: id, p_status: status });
 export const adminSaveQuestion = (question) => rpc('admin_save_question', { p: question });
 export const adminImportQuestions = (rows) => rpc('admin_import_questions', { p_rows: rows });
+/** What players sent from the Contribute page. `null` or 'all' for everything. */
+export const adminSuggestions = (status = 'new', limit = 200) =>
+  rpc('admin_suggestions', { p_status: status, p_limit: limit });
+export const adminSetSuggestionStatus = (id, status) =>
+  rpc('admin_set_suggestion_status', { p_id: id, p_status: status });
 
 /* ---------- sample data, used only before Supabase is configured ---------- */
 
