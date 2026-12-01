@@ -418,6 +418,29 @@ button.btn--primary:disabled {
 .qcard { border-radius: var(--r-card); padding: 24px; }
 .qcard__glow { display: none; }
 
+/* The avatar picker. Twenty characters and your own photo, shown as faces
+   rather than as labelled chips: the picture is the label. The name is on
+   each button for anyone reading it by title or by screen reader. */
+.avgrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(54px, 1fr));
+  gap: 8px;
+}
+.avpick {
+  aspect-ratio: 1; padding: 3px; border: 0; cursor: pointer;
+  background: transparent; border-radius: 999px;
+  display: grid; place-items: center;
+  transition: background .15s ease, box-shadow .15s ease;
+}
+.avpick > img, .avpick > svg {
+  display: block; width: 100%; height: 100%; border-radius: 999px;
+}
+.avpick:hover { background: var(--fill-2); }
+.avpick[aria-pressed='true'] {
+  box-shadow: 0 0 0 2.5px var(--accent);
+}
+.avpick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* The ten-second countdown between the host starting the round and question
    one. Big enough to read across a room, since that is where the other nine
    players are. */

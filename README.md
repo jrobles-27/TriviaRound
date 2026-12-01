@@ -26,6 +26,7 @@ assets/js/ui.js        Shared helpers: account pill, DOM builder, empty states
 assets/js/theme.js     Light/dark toggle
 assets/js/csv.js       RFC 4180 CSV reader and row validation
 assets/js/*.js         One module per page
+assets/avatars/*.svg   The 20 characters a player can pick as a picture
 assets/sample-questions.csv  Import template
 
 supabase/schema.sql    Tables, row-level security, grading functions

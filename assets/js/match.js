@@ -3,7 +3,7 @@
   roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
   getCategories,
 } from './api.js';
-import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG, mascot } from './ui.js';
+import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, mascot } from './ui.js';
 
 const CIRC = 119.38;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -201,7 +201,10 @@ function renderPlayers(s) {
         el('span', {
           class: 'avatar avatar--art',
           style: 'width:30px;height:30px',
-          html: avatarSVG(p.username, { size: 30 }),
+          // room_state() has carried avatar_url all along; this drew the
+          // generated art regardless, so nobody's chosen picture showed up
+          // in a match.
+          html: avatarMarkup(p.avatar_url, p.username, 30),
         }),
         el('span', { class: 'player__name', text: p.username + (p.is_me ? ' (you)' : '') }),
         s.status === 'playing' && p.answered

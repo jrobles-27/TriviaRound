@@ -7,11 +7,15 @@
 import {
   IS_DEMO, getSession, getProfile, signOut, updateMyProfile, myProfileStats,
 } from './api.js';
-import { $, el, clear, paintAccount, showState, showError, avatarMarkup } from './ui.js';
+import {
+  $, el, clear, paintAccount, showState, showError, avatarMarkup, AVATARS,
+} from './ui.js';
 
 let profile = null;
-/** null means "keep the Google picture"; a seed means use a drawn avatar. */
+/** What is stored in profiles.avatar_url: a URL, or `av:<key>`. */
 let avatarChoice = null;
+/** Google's own picture for this account, read from the session. */
+let googlePhoto = null;
 
 /* ---------- details ---------- */
 
@@ -26,37 +30,37 @@ function fillForm(p) {
 }
 
 /**
- * Avatar choices: the Google picture, or one of four drawn from a seed.
+ * Your Google picture, or one of the twenty characters in assets/avatars.
  * No uploads — a file picker means a storage bucket and moderating whatever
  * people put in it, which is a bigger decision than a profile page.
+ *
+ * The Google picture comes from the session, not from the profile row. The
+ * row holds whichever avatar is in use, so reading it from there meant that
+ * the moment you picked a character the Google option disappeared and there
+ * was no way back to your own photo.
  */
 function paintAvatarChoice(p) {
   const box = clear($('avatar-choice'));
-  const google = p.avatar_url && p.avatar_url.startsWith('http') ? p.avatar_url : null;
 
-  const option = (label, seed, url) => {
-    const picked = (url ?? null) === (avatarChoice ?? null);
-    const chip = el('button', {
+  const option = (label, url, seed) => {
+    // Google hands out a slightly different URL over time (a new photo, a
+    // different size suffix), so any http value counts as "the Google photo"
+    // rather than leaving nothing selected.
+    const picked = url === avatarChoice
+      || (url === googlePhoto && /^https?:\/\//.test(avatarChoice ?? ''));
+    return el('button', {
       type: 'button',
-      class: 'chip' + (picked ? ' chip--on' : ''),
+      class: 'avpick',
       'aria-pressed': String(picked),
+      'aria-label': label,
+      title: label,
+      html: avatarMarkup(url, seed, 52),
       onclick: () => { avatarChoice = url ?? null; paintAvatarChoice(p); },
-    }, [
-      el('span', {
-        class: 'avatar avatar--art',
-        style: 'width:26px;height:26px',
-        html: avatarMarkup(url, seed, 26),
-      }),
-      label,
-    ]);
-    return chip;
+    });
   };
 
-  if (google) box.append(option('Google photo', p.username, google));
-  ['a', 'b', 'c', 'd'].forEach((suffix, i) => {
-    const seed = `${p.username}-${suffix}`;
-    box.append(option(`Drawn ${i + 1}`, seed, `tr:${seed}`));
-  });
+  if (googlePhoto) box.append(option('Your Google photo', googlePhoto, p.username));
+  AVATARS.forEach((a) => box.append(option(a.name, `av:${a.key}`, p.username)));
 }
 
 /* ---------- numbers ---------- */
@@ -153,12 +157,20 @@ async function main() {
       { href: 'index.html', label: 'Back to Home' });
     return;
   }
-  if (!(await getSession())) {
+  const session = await getSession();
+  if (!session) {
     showState($('gate'), 'Sign in to see your profile',
       'Your streak, accuracy and record are tied to your account.',
       { href: 'index.html', label: 'Back to Home' });
     return;
   }
+
+  // Google hands this back on every sign-in, so the option to go back to your
+  // own photo survives picking a character — and a changed Google photo turns
+  // up here without anything having to be migrated.
+  const meta = session.user?.user_metadata ?? {};
+  const fromGoogle = meta.avatar_url || meta.picture || null;
+  googlePhoto = /^https?:\/\//.test(fromGoogle ?? '') ? fromGoogle : null;
 
   $('body').hidden = false;
   initForm();

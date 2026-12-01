@@ -7,6 +7,54 @@
    The characters are abstract on purpose: shapes and expressions rather than
    faces with skin tones, which avoids making a poor guess about anyone. */
 
+/* The drawn avatars below are the fallback: what a player gets before they
+   choose anything and have no Google picture. The twenty characters in
+   assets/avatars are the ones you can actually pick. */
+
+/**
+ * The picture avatars, keyed by filename. Listed here rather than read from
+ * the directory because a static host has no directory index — and because a
+ * key out of the database is only ever trusted when it is one of these. It
+ * ends up in an <img src> on every other player's screen.
+ *
+ * The names are each file's own <title>.
+ */
+export const AVATARS = [
+  { key: '01-fox', name: 'Fox' },
+  { key: '02-cat', name: 'Black cat' },
+  { key: '03-robot', name: 'Robot' },
+  { key: '04-slime', name: 'Slime' },
+  { key: '05-ghost', name: 'Ghost' },
+  { key: '06-panda', name: 'Panda' },
+  { key: '07-astronaut', name: 'Astronaut' },
+  { key: '08-ninja', name: 'Ninja' },
+  { key: '09-owl', name: 'Owl' },
+  { key: '10-dragon', name: 'Dragon' },
+  { key: '11-mushroom', name: 'Mushroom' },
+  { key: '12-cactus', name: 'Cactus' },
+  { key: '13-penguin', name: 'Penguin' },
+  { key: '14-frog', name: 'Frog' },
+  { key: '15-octopus', name: 'Octopus' },
+  { key: '16-knight', name: 'Knight' },
+  { key: '17-onigiri', name: 'Onigiri' },
+  { key: '18-alien', name: 'Alien' },
+  { key: '19-bunny', name: 'Bunny' },
+  { key: '20-wizard', name: 'Wizard' },
+];
+
+const AVATAR_KEYS = new Set(AVATARS.map((a) => a.key));
+
+/**
+ * The URL of one picture avatar, or null when the key is not one of ours.
+ * Resolved against this module rather than the page, so it still points at
+ * the right file from a generated page in a subdirectory.
+ */
+export function avatarFile(key) {
+  return AVATAR_KEYS.has(key)
+    ? new URL(`../avatars/${key}.svg`, import.meta.url).href
+    : null;
+}
+
 const HUES = 10;
 
 /** FNV-1a, 32-bit. Small, fast, and spreads short strings well. */

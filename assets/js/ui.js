@@ -1,10 +1,10 @@
 /* Small helpers shared by every page. */
 
 import { IS_DEMO, getSession, getProfile, signInWithGoogle, signOut } from './api.js';
-import { avatarSVG } from './avatar.js';
+import { avatarSVG, avatarFile } from './avatar.js';
 import { scene } from './art.js';
 
-export { avatarSVG } from './avatar.js';
+export { avatarSVG, avatarFile, AVATARS } from './avatar.js';
 export { mascot, scene } from './art.js';
 export { iconMarkup, categoryIcon } from './icons.js';
 
@@ -53,19 +53,39 @@ export function initials(name) {
   );
 }
 
+/** For values that go inside a double-quoted HTML attribute. */
+function escapeAttr(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 /**
  * Avatar markup for a profile row.
  *
- * `avatar_url` holds one of three things: an http URL (the Google picture),
- * `tr:<seed>` for one of the drawn avatars chosen on the profile page, or
- * nothing at all. Anything that is not an http URL is drawn locally, so a
- * `tr:` value never reaches an <img src> and renders as a broken image.
+ * `avatar_url` holds one of four things: an http URL (the Google picture),
+ * `av:<key>` for one of the characters in assets/avatars, `tr:<seed>` for one
+ * of the drawn avatars, or nothing at all. Anything else is drawn locally, so
+ * a stored token never reaches an <img src> and renders as a broken image.
+ *
+ * The URL is escaped and the `av:` key has to be one we ship. This value is
+ * another player's, it is free text in the database, and it lands in an
+ * <img src> on everybody's leaderboard.
  */
 export function avatarMarkup(avatarUrl, seed, size = 30) {
-  if (avatarUrl && /^https?:\/\//.test(avatarUrl)) {
-    return `<img src="${avatarUrl}" alt="" width="${size}" height="${size}"`
-         + ' style="width:100%;height:100%;border-radius:999px;object-fit:cover">';
+  const img = (src) =>
+    `<img src="${escapeAttr(src)}" alt="" width="${size}" height="${size}"`
+    + ' style="width:100%;height:100%;border-radius:999px;object-fit:cover">';
+
+  if (avatarUrl && /^https?:\/\//.test(avatarUrl)) return img(avatarUrl);
+
+  if (avatarUrl && avatarUrl.startsWith('av:')) {
+    const file = avatarFile(avatarUrl.slice(3));
+    if (file) return img(file);
   }
+
   const drawn = avatarUrl && avatarUrl.startsWith('tr:') ? avatarUrl.slice(3) : seed;
   return avatarSVG(drawn || seed || '?', { size });
 }
