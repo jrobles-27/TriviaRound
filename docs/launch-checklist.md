@@ -4,9 +4,11 @@ Do these in order. Steps 1–9 get the game running on your machine with the
 real question bank behind it; 10–15 put it on the internet. Nothing after
 step 1 is hard to undo.
 
-**Where things stand, 1 December.** Steps 1–9 are done: the game runs
-locally against the real database, with 4,850 questions behind it and two
-rounds played. Everything left is publishing — **step 10 onward**.
+**Where things stand, 1 December.** Steps 1–12 are done. The site is live at
+<https://jrobles-27.github.io/TriviaRound/>, reading 4,850 questions from
+Supabase, with the leaderboard working. What is left: **sign in once on the
+live site** (step 12), the **cron job** (13), and the **SEO pages** (14–15),
+which cannot produce anything until the game has run a few days.
 
 ---
 
@@ -244,21 +246,17 @@ regardless.
 
 ---
 
-## 10. Push, and turn on Pages
+## 10. Push, and turn on Pages — done
 
-The repository and the remote already exist, so this is Push origin in GitHub
-Desktop, or:
+**<https://jrobles-27.github.io/TriviaRound/> is live**, served by GitHub with
+a ten-minute cache. Checked on 1 December:
 
-```powershell
-& "$env:LOCALAPPDATA\GitHubDesktop\app-3.7.1\resources\app\git\cmd\git.exe" push -u origin main
-```
-
-**Turn on Pages:** repository → Settings → Pages → Source: *Deploy from a
-branch* → Branch `main`, folder `/ (root)` → Save. The site appears at
-**<https://jrobles-27.github.io/TriviaRound/>** in a minute or two.
-
-If the repository is private, Pages needs a paid plan — make it public, or
-expect the URL to 404.
+- Categories shows the real totals from the database — History 446, Science
+  445, and the rest — so the published site is talking to Supabase, not
+  falling back to sample data.
+- Rankings shows `jrob` at 7/10 for 667, meaning `daily_leaderboard()` works
+  from the live origin.
+- No console errors on either page.
 
 ---
 
@@ -276,18 +274,23 @@ somewhere that no longer answers.
 
 ---
 
-## 12. Point Supabase at the live site
+## 12. Point Supabase at the live site — done
 
-Authentication → URL Configuration:
+Confirmed on the project:
 
-- **Site URL**: `https://jrobles-27.github.io/TriviaRound/`
-- **Redirect URLs**: keep `http://localhost:8000/**` and add
-  `https://jrobles-27.github.io/TriviaRound/**`
+```
+site_url       https://jrobles-27.github.io/TriviaRound/
+uri_allow_list http://localhost:8000/**,
+               https://jrobles-27.github.io/TriviaRound/**
+```
 
-The Google Cloud redirect URI does not change — it points at Supabase, not at
-your site.
+Both the live site and local development can complete a sign-in. The Google
+Cloud redirect URI did not need to change — it points at Supabase, not at the
+site.
 
-Then sign in on the live site to confirm the round trip works.
+**Still to confirm by hand:** sign in on the live site. Everything that does
+not need an account has been checked there; the OAuth round trip from the
+Pages origin has not, and it is the one thing a real visitor hits first.
 
 ---
 
