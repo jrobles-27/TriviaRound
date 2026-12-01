@@ -20,9 +20,13 @@
 
 import {
   IS_DEMO, startDaily, startRandom, startSprint, nextQuestion, finishSprint,
-  submitAnswer, finishAttempt, reportQuestion,
+  submitAnswer, finishAttempt, reportQuestion, getCategories, getProfile,
+  updateMyProfile,
 } from './api.js';
 import { $, el, clear, mascot, scene } from './ui.js';
+
+/* The question board, kept so a pre-round screen can be swapped back out. */
+const BOARD_HTML = document.querySelector('.qwrap').innerHTML;
 
 const BONUS_SECONDS = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -32,9 +36,12 @@ const SPRINT_FEEDBACK_MS = 650;
 
 const params = new URLSearchParams(location.search);
 const asked = params.get('mode');
-const mode = asked === 'daily' ? 'daily' : asked === 'sprint' ? 'sprint' : 'random';
-/** Random can be pinned to one category, from the Categories page. */
-const category = params.get('category') || null;
+/** No mode at all means the chooser; `free` is the old name for random. */
+const mode = ['daily', 'sprint', 'random'].includes(asked) ? asked
+  : asked === 'free' ? 'random'
+  : null;
+/** Categories chosen for a Random run. Empty means the whole bank. */
+let categories = (params.get('categories') || '').split(',').filter(Boolean);
 
 const state = {
   attemptId: null,
@@ -267,7 +274,10 @@ async function advanceEndless() {
 
   let next;
   try {
-    next = await nextQuestion(state.attemptId, mode === 'random' ? category : null);
+    next = await nextQuestion(
+      state.attemptId,
+      mode === 'random' && categories.length ? categories : null
+    );
   } catch (err) {
     console.error(err);
     closeRound(
@@ -378,6 +388,161 @@ function showSpentDaily(round) {
   document.title = "Today's round is done — Trivia Round";
 }
 
+/* ---------- the screens before a round ---------- */
+
+/** Swap the question board out for a full-width panel. */
+function screen(nodes) {
+  const wrap = document.querySelector('.qwrap');
+  clear(wrap);
+  const sheet = el('section', { class: 'qsheet' });
+  [].concat(nodes).forEach((n) => sheet.append(n));
+  wrap.append(sheet);
+  setMeta(null);
+  clear($('dots'));
+}
+
+/** Put the question board back, ready to render into. */
+function restoreBoard() {
+  const wrap = document.querySelector('.qwrap');
+  wrap.innerHTML = BOARD_HTML;
+  state.over = false;
+  initReport();
+}
+
+const modeCard = (href, name, blurb) =>
+  el('a', { class: 'option', href, style: 'text-decoration:none' }, [
+    el('span', {}, [
+      el('span', { class: 'mode__name', text: name }),
+      el('span', { class: 'mode__meta', text: blurb }),
+    ]),
+  ]);
+
+/** No mode in the URL: ask which. */
+function chooseMode() {
+  document.title = 'Play — Trivia Round';
+  screen([
+    el('p', { class: 'qprompt', style: 'margin-bottom:18px', text: 'What are you playing?' }),
+    el('div', { class: 'options' }, [
+      modeCard('play.html?mode=daily', 'Daily',
+        "Ten questions, the same ten for everyone, once a day"),
+      modeCard('play.html?mode=random', 'Random',
+        'Endless, no clock. Questions you have never seen first'),
+      modeCard('play.html?mode=sprint', 'Sprint',
+        'Sixty seconds. As many as you can'),
+    ]),
+  ]);
+}
+
+/** Sprint: nobody should be mid-blink when a one-minute clock starts. */
+async function sprintIntro() {
+  document.title = 'Sprint — Trivia Round';
+
+  const best = await getProfile().then((p) => p?.sprint_best ?? 0).catch(() => 0);
+
+  const start = el('button', {
+    type: 'button', class: 'btn btn--primary btn--lg btn--block', text: 'Start Sprint',
+  });
+  start.addEventListener('click', () => { start.disabled = true; beginRound(); });
+
+  screen([
+    el('p', { class: 'qprompt', text: 'Sixty seconds' }),
+    el('p', { class: 'why__text', style: 'margin:10px 0 0' },
+      ['Answer as many as you can. Tapping an option commits it straight away — '
+       + 'there is no Lock In — and the next question follows on its own. '
+       + 'Your record counts correct answers, so guessing fast will not beat knowing.']),
+    el('p', { style: 'margin:18px 0 22px;font-size:15px;font-weight:650' },
+      [best ? `Your record: ${best} correct` : 'No record yet. Set one.']),
+    start,
+  ]);
+}
+
+/** Random: pick categories first, with favourites remembered on the profile. */
+async function randomSetup() {
+  document.title = 'Random — Trivia Round';
+
+  const [cats, profile] = await Promise.all([
+    getCategories().catch(() => []),
+    getProfile().catch(() => null),
+  ]);
+
+  const favourites = profile?.favorite_categories ?? [];
+  // A link that named categories wins; otherwise start from saved favourites.
+  let chosen = new Set(categories.length ? categories : favourites);
+
+  const grid = el('div', { class: 'cat-grid', style: 'margin-bottom:16px' });
+  const note = el('span', { class: 'card__meta' });
+
+  const refresh = () => {
+    note.textContent = chosen.size === 0
+      ? `Everything — ${cats.length} categories`
+      : `${chosen.size} of ${cats.length} selected`;
+    [...grid.children].forEach((node) => {
+      const on = chosen.has(node.dataset.slug);
+      node.classList.toggle('chip--on', on);
+      node.setAttribute('aria-pressed', String(on));
+    });
+  };
+
+  cats.forEach((c) => {
+    const tick = el('button', {
+      type: 'button', class: 'chip', 'data-slug': c.slug, 'aria-pressed': 'false',
+      onclick: () => {
+        if (chosen.has(c.slug)) chosen.delete(c.slug);
+        else chosen.add(c.slug);
+        refresh();
+      },
+    }, [
+      el('span', { class: 'chip__dot' }),
+      c.name,
+      el('span', { class: 'chip__count', text: String(c.question_count ?? '') }),
+    ]);
+    grid.append(tick);
+  });
+
+  const all = el('button', { type: 'button', class: 'btn btn--quiet', text: 'Select all' });
+  all.addEventListener('click', () => {
+    chosen = chosen.size === cats.length ? new Set() : new Set(cats.map((c) => c.slug));
+    refresh();
+  });
+
+  const save = el('button', { type: 'button', class: 'btn btn--quiet', text: 'Save as my favourites' });
+  save.addEventListener('click', async () => {
+    save.disabled = true;
+    save.textContent = 'Saving…';
+    try {
+      await updateMyProfile({ favorite_categories: [...chosen] });
+      save.textContent = 'Saved as favourites';
+    } catch (err) {
+      console.error(err);
+      save.textContent = 'Could not save';
+    }
+  });
+
+  const start = el('button', {
+    type: 'button', class: 'btn btn--primary btn--lg btn--block', text: 'Start Random',
+  });
+  start.addEventListener('click', () => {
+    categories = [...chosen];
+    start.disabled = true;
+    beginRound();
+  });
+
+  screen([
+    el('p', { class: 'qprompt', style: 'margin-bottom:6px', text: 'Random' }),
+    el('p', { class: 'why__text', style: 'margin:0 0 16px' },
+      ['Endless, and no clock. You get questions you have never answered before; '
+       + 'once the bank runs out it comes round again, oldest first.']),
+    el('div', { class: 'card__head' }, [
+      el('span', { class: 'card__title', text: 'Categories' }), note,
+    ]),
+    grid,
+    el('div', { style: 'display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px' }, [all, save]),
+    start,
+  ]);
+
+  refresh();
+}
+
 /* ---------- report ---------- */
 
 function initReport() {
@@ -421,14 +586,15 @@ function initReport() {
 
 /* ---------- boot ---------- */
 
-async function main() {
-  initReport();
+/** Actually start the chosen mode and hand over to the question board. */
+async function beginRound() {
+  restoreBoard();
 
   let round;
   try {
     if (mode === 'daily') round = await startDaily();
     else if (mode === 'sprint') round = await startSprint(SPRINT_SECONDS);
-    else round = await startRandom(category);
+    else round = await startRandom(categories.length ? categories : null);
   } catch (err) {
     console.error(err);
 
@@ -486,6 +652,34 @@ async function main() {
   }
 
   renderQuestion();
+}
+
+async function main() {
+  initReport();
+
+  if (mode === null) { chooseMode(); return; }
+
+  // Daily goes straight in — it is ten questions with no clock and no setup.
+  // The other two get a screen first: Sprint because a minute should not
+  // start while you are still reading, Random because the categories are
+  // worth choosing before the first question arrives.
+  if (mode === 'daily') { await beginRound(); return; }
+
+  try {
+    if (mode === 'sprint') await sprintIntro();
+    else await randomSetup();
+  } catch (err) {
+    console.error(err);
+    const needsAccount = err?.code === '28000' || /sign in/i.test(err?.message ?? '');
+    closeRound(needsAccount
+      ? `<div class="state"><div class="state__art">${mascot('idle', { size: 140 })}</div>`
+        + '<strong>Sign in to play</strong>'
+        + 'Rounds are tied to an account so your streak and score are kept.'
+        + '<div style="margin-top:24px"><a class="btn btn--primary" href="index.html">'
+        + 'Back to Home</a></div></div>'
+      : `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
+        + '<strong>Could not set up the round</strong>Try again in a moment.</div>');
+  }
 }
 
 main();

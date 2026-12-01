@@ -53,7 +53,24 @@ export function initials(name) {
   );
 }
 
-/** Signed-out shows "Sign In"; signed-in shows the handle and signs out on click. */
+/**
+ * Avatar markup for a profile row.
+ *
+ * `avatar_url` holds one of three things: an http URL (the Google picture),
+ * `tr:<seed>` for one of the drawn avatars chosen on the profile page, or
+ * nothing at all. Anything that is not an http URL is drawn locally, so a
+ * `tr:` value never reaches an <img src> and renders as a broken image.
+ */
+export function avatarMarkup(avatarUrl, seed, size = 30) {
+  if (avatarUrl && /^https?:\/\//.test(avatarUrl)) {
+    return `<img src="${avatarUrl}" alt="" width="${size}" height="${size}"`
+         + ' style="width:100%;height:100%;border-radius:999px;object-fit:cover">';
+  }
+  const drawn = avatarUrl && avatarUrl.startsWith('tr:') ? avatarUrl.slice(3) : seed;
+  return avatarSVG(drawn || seed || '?', { size });
+}
+
+/** Signed-out shows "Sign In"; signed-in links to the profile page. */
 export async function paintAccount() {
   const pill = $('account');
   if (!pill) return null;
@@ -77,21 +94,17 @@ export async function paintAccount() {
 
   const av = $('avatar');
   if (av) {
-    if (profile?.avatar_url) {
-      const img = el('img', { class: 'avatar', id: 'avatar', src: profile.avatar_url, alt: '' });
-      av.replaceWith(img);
-    } else {
-      av.classList.add('avatar--art');
-      av.textContent = '';
-      av.innerHTML = avatarSVG(profile?.username || name, { size: 30 });
-    }
+    av.classList.add('avatar--art');
+    av.textContent = '';
+    av.innerHTML = avatarMarkup(profile?.avatar_url, profile?.username || name, 30);
   }
 
-  pill.onclick = async (e) => {
-    e.preventDefault();
-    await signOut();
-    location.reload();
-  };
+  // Signed in, the pill is a link to your profile. It used to sign you out on
+  // click, with no warning and no way back — clicking your own name is not a
+  // request to leave. Signing out lives on the profile page, behind a button
+  // that says so.
+  pill.setAttribute('href', 'profile.html');
+  pill.onclick = null;
 
   return profile;
 }

@@ -171,13 +171,25 @@ export const myRank = () => rpc('my_rank');
 
 /* ---------- random and sprint ---------- */
 
-export const startRandom = (categorySlug = null) =>
-  rpc('start_random', { p_category: categorySlug });
+export const startRandom = (categories = null) =>
+  rpc('start_random', { p_categories: categories });
 export const startSprint = (seconds = 60) => rpc('start_sprint', { p_seconds: seconds });
-export const nextQuestion = (attemptId, categorySlug = null) =>
-  rpc('next_question', { p_attempt_id: attemptId, p_category: categorySlug });
+export const nextQuestion = (attemptId, categories = null) =>
+  rpc('next_question', { p_attempt_id: attemptId, p_categories: categories });
 export const finishSprint = (attemptId) => rpc('finish_sprint', { p_attempt_id: attemptId });
 export const myUnseenCount = () => rpc('my_unseen_count');
+
+/* ---------- profile and statistics ---------- */
+
+export const updateMyProfile = (patch) => rpc('update_my_profile', { p: patch });
+export const myProfileStats = () => rpc('my_profile_stats');
+export const siteStats = () => rpc('site_stats');
+
+/* ---------- the four boards ---------- */
+
+export const dailyAllTime = (limit = 25) => rpc('daily_all_time', { p_limit: limit });
+export const randomLeaderboard = (limit = 25) => rpc('random_leaderboard', { p_limit: limit });
+export const sprintLeaderboard = (limit = 25) => rpc('sprint_leaderboard', { p_limit: limit });
 
 /* ---------- match rooms ---------- */
 
