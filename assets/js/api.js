@@ -61,7 +61,7 @@ export async function getProfile() {
   if (!session) return null;
   const { data, error } = await sb
     .from('profiles')
-    .select('id, username, display_name, avatar_url, role')
+    .select('id, username, display_name, avatar_url, role, country, favorite_categories, sprint_best')
     .eq('id', session.user.id)
     .maybeSingle();
   if (error) throw error;
@@ -185,6 +185,23 @@ export const updateMyProfile = (patch) => rpc('update_my_profile', { p: patch })
 export const myProfileStats = () => rpc('my_profile_stats');
 export const siteStats = () => rpc('site_stats');
 
+/* ---------- contribute ---------- */
+
+export const addSuggestion = (kind, title, body) =>
+  rpc('add_suggestion', { p_kind: kind, p_title: title, p_body: body });
+
+export async function mySuggestions() {
+  const sb = await getClient();
+  if (!sb) return [];
+  const { data, error } = await sb
+    .from('suggestions')
+    .select('id, kind, title, body, status, created_at')
+    .order('created_at', { ascending: false })
+    .limit(20);
+  if (error) throw error;
+  return data ?? [];
+}
+
 /* ---------- the four boards ---------- */
 
 export const dailyAllTime = (limit = 25) => rpc('daily_all_time', { p_limit: limit });
@@ -198,10 +215,14 @@ export const listRooms = () => rpc('list_rooms');
 export const sweepRooms = () => rpc('sweep_rooms');
 export const joinRoom = (roomId) => rpc('join_room', { p_room_id: roomId });
 export const leaveRoom = (roomId) => rpc('leave_room', { p_room_id: roomId });
-export const configureRoom = (roomId, questions, seconds) =>
-  rpc('configure_room', { p_room_id: roomId, p_questions: questions, p_seconds: seconds });
+export const configureRoom = (roomId, questions, seconds, categories = []) =>
+  rpc('configure_room', {
+    p_room_id: roomId, p_questions: questions, p_seconds: seconds, p_categories: categories,
+  });
 export const startRoom = (roomId) => rpc('start_room', { p_room_id: roomId });
 export const roomState = (roomId) => rpc('room_state', { p_room_id: roomId });
+/** Null until the question's deadline has passed; the gate is server side. */
+export const roomReveal = (roomId) => rpc('room_reveal', { p_room_id: roomId });
 export const advanceRoom = (roomId, fromIndex) =>
   rpc('advance_room', { p_room_id: roomId, p_from_index: fromIndex });
 export const submitRoomAnswer = (roomId, questionId, choice, ms) =>

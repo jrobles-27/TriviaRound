@@ -375,7 +375,11 @@ function showSpentDaily(round) {
     <div class="state">
       <div class="state__art">${mascot('happy', { size: 140 })}</div>
       <strong>${round.score ?? 0} Points</strong>
-      You answered ${round.answered ?? total} of ${total} today
+      ${round.correct ?? 0} of ${total} correct today${
+        round.correct != null
+          ? ` · ${Math.round((round.correct / Math.max(1, total)) * 100)}% accuracy`
+          : ''
+      }
       <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">
         Everyone gets the same ten, once. The next round opens at midnight in Manila.
       </p>

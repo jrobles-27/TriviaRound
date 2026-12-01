@@ -1,6 +1,6 @@
 ﻿import {
   IS_DEMO, listRooms, sweepRooms, joinRoom, leaveRoom, configureRoom, startRoom,
-  roomState, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
+  roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
 } from './api.js';
 import { $, el, clear, DOTS, paintAccount, showState, showError, avatarSVG } from './ui.js';
 
@@ -172,13 +172,21 @@ async function answer(i) {
   });
 
   try {
-    const res = await submitRoomAnswer(
+    await submitRoomAnswer(
       s.room_id,
       s.question.id,
       i,
       Math.round(performance.now() - live.shownAt)
     );
-    reveal(res, i);
+    // Locked in, and that is all anyone gets to know yet. The answer arrives
+    // from room_reveal() when the clock runs out, at the same moment for
+    // everybody — being quick should not mean finding out first.
+    [...$('q-options').children].forEach((node, n) => {
+      node.classList.toggle('option--picked', n === i);
+    });
+    const tag = $('q-options').children[i]?.querySelector('.option__tag');
+    if (tag) tag.textContent = 'Locked in';
+    $('points-note').textContent = 'Waiting for the clock';
   } catch (err) {
     showError(err);
     [...$('q-options').children].forEach((node) => {
@@ -187,6 +195,28 @@ async function answer(i) {
     });
     live.answeredAt = 0;
   }
+}
+
+/**
+ * Ask the server for the answer. It returns null until the question's
+ * deadline has passed, so this can be called freely — the gate is server
+ * side, not a promise the client makes to itself.
+ */
+async function showRevealIfDue(s) {
+  if (!s || s.status !== 'playing' || !s.question) return;
+  if (live.revealedFor === s.question.id) return;
+
+  let r;
+  try {
+    r = await roomReveal(s.room_id);
+  } catch (err) {
+    console.error(err);
+    return;
+  }
+  if (!r || r.question_id !== s.question.id) return;
+
+  live.revealedFor = s.question.id;
+  reveal(r, live.picked);
 }
 
 function reveal(res, picked) {
@@ -208,7 +238,10 @@ function reveal(res, picked) {
     $('q-why-text').textContent = res.explanation;
     $('q-why').hidden = false;
   }
-  $('points-note').textContent = res.is_correct ? `+${res.points}` : 'No points';
+  // The reveal no longer carries your score — submit_room_answer deliberately
+  // says nothing about whether you were right. The scoreboard shows it.
+  $('points-note').textContent = picked == null ? 'No answer'
+    : picked === res.correct_index ? 'Correct' : 'Wrong';
 }
 
 function paintTimer(s) {
@@ -226,8 +259,15 @@ function paintTimer(s) {
 
 async function maybeAdvance(s, left) {
   if (live.advancing || s.status !== 'playing') return;
-  const everyone = s.players.length > 0 && s.players.every((p) => p.answered);
-  if (left > 0.4 && !everyone) return;
+
+  // Only the clock ends a question. Everyone having answered used to cut it
+  // short, which turned a 15-second question into however long the slowest
+  // player took and dropped the reveal on people mid-read. advance_room()
+  // enforces this too; asking early just wastes a request.
+  if (left > 0.4) {
+    await showRevealIfDue(s);
+    return;
+  }
 
   live.advancing = true;
   try {

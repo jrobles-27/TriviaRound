@@ -29,8 +29,7 @@ function paint(s) {
   $('s-questions').textContent = num(s.questions);
   $('s-players').textContent = num(s.players);
   $('s-categories').textContent = num(s.categories);
-  $('s-countries').textContent = num(s.countries);
-  $('s-rounds').textContent = num(s.rounds_played);
+  $('s-matches').textContent = num(s.matches);
   $('s-accuracy').textContent = s.accuracy == null ? '—' : `${Math.round(s.accuracy)}%`;
 
   const cats = s.by_category ?? [];

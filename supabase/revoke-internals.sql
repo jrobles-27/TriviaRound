@@ -21,13 +21,14 @@
 -- which have their own grants; a function called from another function does
 -- not need its own EXECUTE for the caller.
 
-revoke all on function public.pick_question(uuid, bigint[], text) from public, anon, authenticated;
+revoke all on function public.pick_question(uuid, bigint[], text[]) from public, anon, authenticated;
 revoke all on function public.build_daily_set(date) from public, anon, authenticated;
+revoke all on function public.reset_room(int) from public, anon, authenticated;
 
 select p.proname,
        has_function_privilege('authenticated', p.oid, 'execute') as authenticated,
        has_function_privilege('anon', p.oid, 'execute')          as anon
 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
 where n.nspname = 'public'
-  and p.proname in ('pick_question', 'build_daily_set')
+  and p.proname in ('pick_question', 'build_daily_set', 'reset_room')
 order by p.proname;
