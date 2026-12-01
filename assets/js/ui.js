@@ -90,40 +90,10 @@ export function avatarMarkup(avatarUrl, seed, size = 30) {
   return avatarSVG(drawn || seed || '?', { size });
 }
 
-/**
- * The admin panel had no link on any page: you had to know the URL was
- * admin.html. The link is added here rather than written into twelve navs
- * because only an administrator should see one — and this is the only place
- * that knows who is signed in.
- *
- * It is not what keeps anyone out. Every admin_* function asks the database
- * `is_admin()` and refuses on its own; hiding the link is tidiness, not a
- * lock, and the page itself shows a refusal to anyone else who opens it.
- */
-function addAdminLink() {
-  const end = document.querySelector('.nav__end');
-  if (!end || end.querySelector('[data-admin]')) return;
-
-  // In the end group with the theme toggle rather than among the section
-  // links. Seven labelled links do not fit between 768px and about 865px —
-  // they need 548px of a 451px slot — and below 768 the section links fold
-  // into the hamburger, which is the last place to bury the way in to a
-  // panel nobody could find. This sits beside the account pill at every
-  // width, which is where the things that are yours already live.
-  const here = /(^|\/)admin\.html$/.test(location.pathname);
-  end.prepend(el('a', {
-    class: 'icon-btn',
-    href: 'admin.html',
-    'data-admin': true,
-    title: 'Admin panel',
-    'aria-label': 'Admin panel',
-    'aria-current': here ? 'page' : null,
-    html: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none"'
-        + ' stroke="currentColor" stroke-width="2" stroke-linecap="round"'
-        + ' aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/>'
-        + '<circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>',
-  }));
-}
+/* The admin panel is deliberately not linked from the nav. It is reached by
+   its URL, admin.html, and from the button on the profile page. Nothing is
+   protected by that: every admin_* function asks the database `is_admin()`
+   and refuses on its own. */
 
 /** Signed-out shows "Sign In"; signed-in links to the profile page. */
 export async function paintAccount() {
@@ -153,8 +123,6 @@ export async function paintAccount() {
     av.textContent = '';
     av.innerHTML = avatarMarkup(profile?.avatar_url, profile?.username || name, 30);
   }
-
-  if (profile?.role === 'admin') addAdminLink();
 
   // Signed in, the pill is a link to your profile. It used to sign you out on
   // click, with no warning and no way back — clicking your own name is not a

@@ -161,11 +161,6 @@ a.pill:hover, button.pill:hover { text-decoration: none; }
   cursor: pointer; padding: 0;
 }
 .icon-btn:hover { background: var(--fill-2); color: var(--text); }
-/* The admin link, which is an icon-btn sitting in the nav's end group. It is
-   the only one that can be the page you are on, so it is the only one that
-   needs to say so. */
-.icon-btn[aria-current='page'] { background: var(--fill); color: var(--text); }
-a.icon-btn:hover { text-decoration: none; }
 
 .user-pill {
   display: flex; align-items: center; gap: 8px;
