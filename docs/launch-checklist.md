@@ -4,6 +4,11 @@ Do these in order. Steps 1–9 get the game running on your machine with the
 real question bank behind it; 10–15 put it on the internet. Nothing after
 step 1 is hard to undo.
 
+**Where things stand, 1 December.** Steps 1–5 and 8 are done, and 9 is half
+done. The one thing waiting on you is **step 6: sign in with Google on
+<http://localhost:8000>**. Nothing below it can be checked until a profile
+row exists — not the admin panel, not a single round of the game.
+
 ---
 
 ## 1. Commit the project
@@ -50,7 +55,11 @@ and the two coexist fine — or add the folder to PATH:
 
 ---
 
-## 3. Run the SQL, in this order
+## 3. Run the SQL — done
+
+All six ran against the project; `safe_questions` had a real bug on first
+execution, which is fixed in `schema.sql` and `country.sql`. For the record,
+the order was:
 
 SQL Editor → New query → paste one file, Run, then the next. Order matters;
 later files redefine functions the earlier ones create.
@@ -67,7 +76,17 @@ fix it before the next — they build on each other.
 
 ---
 
-## 4. Turn on Google sign-in
+## 4. Turn on Google sign-in — done
+
+Confirmed on the project: the Google provider is enabled, client ID and
+secret are set, and the redirect allow list holds `http://localhost:8000/**`.
+
+One thing is still at its default and will matter at step 12: **Site URL is
+`http://localhost:3000`**, which is neither your local port nor the live site.
+It is harmless for now, because the app passes its own redirect and that is
+allow-listed, but it wants to become the Pages URL before launch.
+
+What was involved, for the record:
 
 **In Google Cloud Console** (<https://console.cloud.google.com>):
 
@@ -86,99 +105,108 @@ fix it before the next — they build on each other.
 
 ---
 
-## 5. Put the keys in the site
+## 5. Put the keys in the site — done
 
-Supabase → Settings → **Data API** for the URL, Settings → **API Keys** for
-the anon (publishable) key. Then edit `assets/js/config.js`:
+Nothing to do. `assets/js/config.js` already holds the project URL and the
+publishable key; I read them from the Management API and filled them in while
+connecting the database, and it is committed.
+
+For reference, had you done it by hand: Supabase → Settings → **Data API** for
+the URL, Settings → **API Keys** for the publishable key, into
 
 ```js
-export const SUPABASE_URL = 'https://abcdefgh.supabase.co';
-export const SUPABASE_ANON_KEY = 'eyJhbGci...';
+export const SUPABASE_URL = 'https://xlgzvsjubvktwzqyxjpx.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_...';
 ```
 
-The anon key belongs in public source — it identifies the project and grants
-nothing, because every table is behind row-level security. **The
+That key belongs in public source. It names the project and grants nothing on
+its own, because every table is behind row-level security. Supabase issued the
+newer `sb_publishable_` format rather than a legacy JWT; it works with the
+pinned supabase-js, which I checked rather than assumed. **The secret /
 `service_role` key never goes in a file.**
 
 ---
 
-## 6. Run the site locally
+## 6. Run the site locally and sign in — your turn
 
 ```powershell
-python -m http.server 8000
+python tools/serve.py
 ```
 
-Open <http://localhost:8000>. The "Sample data" banner should be gone. Sign in
-with Google once — that creates your profile row, which the next step needs.
+(Not `python -m http.server`. That one sends no cache headers, so the browser
+can hold an old copy of a JS file for hours and your edits appear to do
+nothing. `tools/serve.py` serves the same folder with caching off.)
+
+Open <http://localhost:8000>. The "Sample data" banner should be gone and the
+account pill should read **Sign In**.
+
+**Sign in with Google.** This is the first thing that has not been done for
+you, and it is the gate on everything below — it creates your profile row,
+which step 7 needs, and no round can start without an account, because
+`start_daily()` is granted to signed-in users only.
+
+If the popup fails, the likely cause is a redirect URL mismatch. The allow
+list currently holds `http://localhost:8000/**`, which is right for local
+work.
 
 ---
 
-## 7. Make yourself an admin
+## 7. Make yourself an admin — tell me when you have signed in
 
-SQL Editor, after you have signed in at least once:
+Once your profile row exists, I run:
 
 ```sql
-update public.profiles set role = 'admin' where username = 'your-handle';
+update public.profiles set role = 'admin' where id = '<your user id>';
 ```
 
-Not sure of your handle? `select id, username, display_name from public.profiles;`
+Without it, `admin.html` stays shut — every admin function re-checks
+`is_admin()` inside Postgres, so hiding the page is cosmetic and the real
+barrier is in the database.
 
 ---
 
-## 8. Load the question bank
+## 8. Load the question bank — done
 
-This is the one step that uses the `service_role` key — Supabase → Settings →
-API Keys → `service_role`, revealed. It bypasses every security rule, so paste
-it into the terminal only, never into a file.
+**4,850 live questions are in the database.** 4,825 came from
+`data/data-bank-set1.csv`, on top of the 25 from `seed.sql`; 179 rows were
+skipped as near-identical to an earlier question, and 3 already existed. The
+pairs that were skipped are listed in `data/near-duplicates-set1.csv`.
+
+```
+total 4,850 · Philippines 1,004 · 103 countries · 3,302 with a country
+easy 1,607 · medium 2,283 · hard 960
+```
+
+To load another set later:
 
 ```powershell
-$env:SUPABASE_URL = "https://abcdefgh.supabase.co"
+python tools/import_questions.py data/your-file.csv --dry-run
 ```
 
 ```powershell
-$env:SUPABASE_SERVICE_KEY = "<service_role key>"
+python tools/import_questions.py data/your-file.csv
 ```
 
-Check first — this writes nothing:
-
-```powershell
-python tools/import_questions.py data/data-bank-set1.csv --dry-run
-```
-
-It should report about **4,828 rows ready** out of 5,007, with 179 skipped as
-near-identical to an earlier question. Then load them:
-
-```powershell
-python tools/import_questions.py data/data-bank-set1.csv
-```
-
-Running it twice is harmless — it skips prompts already in the table.
+It picks up the credentials from the environment, skips prompts already in the
+table, and writes a duplicate report with `--dupes-out`.
 
 ---
 
-## 9. Check it worked
+## 9. Check it worked — half done
 
-In the SQL editor:
+Already confirmed: 12 tables with row-level security, 39 functions, the counts
+above, and `safe_questions` returning a correctly shaped round with no
+`correct_index` in the payload. The Categories page shows the real totals.
 
-```sql
-select status, count(*) from public.questions group by status;
-```
+**Left to check, and it needs step 6 first:** play a round at
+<http://localhost:8000/play.html?mode=daily>. You should see a category chip,
+a country chip where the question has one, a real explanation after locking
+in, and a score. Then open `admin.html` and confirm the stats load.
 
-```sql
-select c.name, count(*) from public.questions q
-  join public.categories c on c.id = q.category_id
- group by c.name order by 2 desc;
-```
-
-```sql
-select coalesce(country, '(global)') as country, count(*)
-  from public.questions group by 1 order by 2 desc limit 12;
-```
-
-Then play a round at <http://localhost:8000/play.html?mode=daily>. You should
-see a category chip, a country chip where the question has one, a real
-explanation after locking in, and a score. Check `admin.html` loads its stats
-too.
+One thing to know: today's round was built by `seed.sql` before the import, so
+its ten questions all come from the original 25. Nobody has played it. It can
+be rebuilt from the full bank on request; tomorrow's will use everything
+regardless.
 
 ---
 
