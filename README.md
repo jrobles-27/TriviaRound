@@ -44,6 +44,7 @@ supabase/match-private.sql  Room passwords, two players minimum, 10s countdown
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
+supabase/fix-true-false.sql  One-off: TRUE/FALSE in capitals back to Yes/No
 supabase/revoke-internals.sql  Closes the internal functions to clients
 supabase/cron.sql      Scheduled jobs (pg_cron)
 supabase/push.sql      Push subscriptions, and who gets today's reminder
@@ -74,14 +75,17 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
 
-`fix-fractions.sql` is not in that list. It repairs eleven rows that were
-already imported and does nothing on a fresh database, where the corrected
-CSV is loaded instead. What damaged them was opening a question CSV in a
-spreadsheet and saving it: `5/6` is read as 5 June and written back as
-`05-Jun`, so a maths question offered four dates as its answers. Open these
-files with Data → From Text/CSV and set every column to Text, or edit them
-somewhere that does not guess. `import_questions.py` now warns about any
-option that still looks like a date.
+`fix-fractions.sql` and `fix-true-false.sql` are not in that list. They
+repair rows that were already imported and do nothing on a fresh database,
+where the corrected CSV is loaded instead. What damaged them was opening a
+question CSV in a spreadsheet and saving it: `5/6` is read as 5 June and
+written back as `05-Jun`, so a maths question offered four dates as its
+answers, and `True` is read as a boolean and written back as `TRUE`. Open
+these files with Data → From Text/CSV and set every column to Text, or edit
+them somewhere that does not guess. `import_questions.py` warns about both.
+
+A two-option question is answered **Yes / No**, not True / False — the bank
+is all one way now, and the importer says so when a file is not.
 
 **Why that last one exists.** Postgres grants EXECUTE on a new function to
 PUBLIC, and every role inherits PUBLIC. So `revoke all on function f() from

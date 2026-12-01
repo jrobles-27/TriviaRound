@@ -290,6 +290,16 @@ def main() -> int:
         if len(suspect) > 20:
             print(f"   …and {len(suspect) - 20} more")
 
+    # The same spreadsheet reads True and False as booleans and writes them
+    # back in capitals. This bank answers that shape with Yes and No.
+    shouting = [q["_line"] for q in good
+                if {o.strip() for o in q["options"]} == {"TRUE", "FALSE"}]
+    if shouting:
+        print(f"\n{len(shouting)} rows answer TRUE / FALSE in capitals, which "
+              "is what a spreadsheet does to True and False.")
+        print("   lines: " + ", ".join(str(n) for n in shouting[:25])
+              + (" …" if len(shouting) > 25 else ""))
+
     # Near-identical questions
     skipped_dupes = 0
     pairs = find_duplicates(good, args.duplicate_threshold) if (

@@ -119,7 +119,7 @@ Which gas do plants absorb from the air for photosynthesis?,Nitrogen,Hydrogen,Ox
 What is the SI unit of force?,Newton,Joule,Pascal,Watt,Newton,One newton accelerates a one-kilogram mass at one metre per second squared.,science,,easy,no
 Which organelle is known as the powerhouse of the cell?,Mitochondrion,Nucleus,Golgi apparatus,Ribosome,Mitochondrion,It produces most of the cell's ATP.,science,,easy,no
 Which Philippine volcano erupted violently in June 1991 in Zambales?,Pinatubo,Mayon,Taal,Kanlaon,Pinatubo,The eruption sent ash across the region and was followed by typhoon rains and lahars.,science,Philippines,medium,no
-Is a tomato botanically a fruit?,TRUE,FALSE,,,TRUE,"Botanically a fruit is the ripened ovary of a flower and contains seeds, and a tomato fits that definition.",science,,easy,no
+Is a tomato botanically a fruit?,Yes,No,,,Yes,"Botanically a fruit is the ripened ovary of a flower and contains seeds, and a tomato fits that definition.",science,,easy,no
 What is the capital of Australia?,Perth,Canberra,Melbourne,Sydney,Canberra,It was purpose-built as the capital and sits between Sydney and Melbourne.,geography,Australia,medium,no
 Which strait separates Spain from Morocco at the western end of the Mediterranean?,Strait of Messina,Bosporus,Strait of Gibraltar,Strait of Hormuz,Strait of Gibraltar,It is only about 14 kilometres wide at its narrowest.,geography,,medium,no
 Which Philippine city is nicknamed the Queen City of the South?,Zamboanga City,Iloilo City,Cebu City,Davao City,Cebu City,"Cebu City was the site of Spain's first permanent settlement in the Philippines, founded in 1565.",geography,Philippines,easy,no
@@ -245,10 +245,10 @@ Who is the Filipino boxer who won world titles in eight weight divisions?,Nonito
 "Who won the Philippines' first Olympic gold medal, in weightlifting, at the Tokyo Games?",Carlos Yulo,Hidilyn Diaz,Nesthy Petecio,Eumir Marcial,Hidilyn Diaz,She won the women's 55 kg event at the Games held in 2021.,sport,Philippines,medium,no
 Which sport uses the terms birdie and eagle?,Archery,Golf,Badminton,Cricket,Golf,A birdie is one stroke under par and an eagle is two under.,sport,,easy,no
 What is the Philippine national anthem called?,Bayan Ko,Mabuhay,Pilipinas Kong Mahal,Lupang Hinirang,Lupang Hinirang,Julian Felipe composed the music in 1898.,music,Philippines,easy,no
-"Is the Great Barrier Reef located off the coast of Queensland, Australia?",TRUE,FALSE,,,TRUE,It is a chain of coral reefs and islands running along the Queensland coast in the Coral Sea.,geography,Australia,easy,no
+"Is the Great Barrier Reef located off the coast of Queensland, Australia?",Yes,No,,,Yes,It is a chain of coral reefs and islands running along the Queensland coast in the Coral Sea.,geography,Australia,easy,no
 What is the smallest perfect number?,4,28,6,8,6,"Its proper divisors, 1, 2 and 3, add up to 6. The next perfect number is 28.",mathematics,,medium,no
 Which element has the chemical symbol Fe?,Fluorine,Fermium,Francium,Iron,Iron,The symbol comes from the Latin word ferrum.,science,,easy,no
-Is Luzon located in the southern part of the Philippines?,TRUE,FALSE,,,FALSE,Luzon is the large northern island. Mindanao is the large island in the south.,geography,Philippines,easy,no
+Is Luzon located in the southern part of the Philippines?,Yes,No,,,No,Luzon is the large northern island. Mindanao is the large island in the south.,geography,Philippines,easy,no
 Which programming language did Dennis Ritchie develop at Bell Labs in the early 1970s?,C,Pascal,Fortran,COBOL,C,Ritchie created it while working on the Unix operating system with Ken Thompson.,technology,,medium,no
 "What was the first widely used graphical web browser, released in 1993?",Opera,Mosaic,Netscape Navigator,Internet Explorer,Mosaic,It was developed at the National Center for Supercomputing Applications in Illinois.,technology,United States,hard,no
 What does the computing acronym RAM stand for?,Readable Access Module,Remote Access Mode,Rapid Application Memory,Random Access Memory,Random Access Memory,It holds data the processor is actively using and is lost when power is cut.,technology,,easy,no
@@ -551,25 +551,25 @@ Which 1999 science-fiction film features a hacker named Neo?,Inception,The Matri
 Which Filipino actress was nicknamed the Superstar of Philippine cinema?,Vilma Santos,Sharon Cuneta,Nora Aunor,Susan Roces,Nora Aunor,She began her career as a singer before turning to film.,film-tv,Philippines,easy,no
 Which actress starred in the 2000 Filipino film Anak?,Maricel Soriano,Nora Aunor,Vilma Santos,Dina Bonnevie,Vilma Santos,Rory Quintos directed the film about a mother and her estranged daughter.,film-tv,Philippines,medium,no
 Which Filipino director made the 2015 film Heneral Luna?,Jerrold Tarog,Chito Rono,Brillante Mendoza,Lav Diaz,Jerrold Tarog,The film dramatises the life of General Antonio Luna.,film-tv,Philippines,medium,no
-Is the Pacific the largest of Earth's oceans?,TRUE,FALSE,,,TRUE,It covers about a third of the planet's surface.,geography,,easy,no
-Is the Great Wall of China visible to the naked eye from the Moon?,TRUE,FALSE,,,FALSE,"It is far too narrow to be seen from that distance, and astronauts have confirmed this.",science,,medium,no
-Is a spider an insect?,TRUE,FALSE,,,FALSE,"Spiders are arachnids, with eight legs and two body sections.",science,,easy,no
-Is Sydney the capital of Australia?,TRUE,FALSE,,,FALSE,The capital is Canberra.,geography,Australia,easy,no
-"In peacetime, is the blue stripe on top of the Philippine flag?",TRUE,FALSE,,,TRUE,The flag is flown with red on top only during a state of war.,politics,Philippines,medium,no
-Is the Philippines a founding member of ASEAN?,TRUE,FALSE,,,TRUE,"It joined Indonesia, Malaysia, Singapore and Thailand in signing the 1967 Bangkok Declaration.",politics,Philippines,medium,no
-Did Jose Rizal write the epic poem Florante at Laura?,TRUE,FALSE,,,FALSE,It was written by Francisco Balagtas. Rizal wrote the novels Noli Me Tangere and El Filibusterismo.,literature,Philippines,easy,no
-Is 17 a prime number?,TRUE,FALSE,,,TRUE,It has no divisors other than 1 and 17.,mathematics,,easy,no
-Is the square root of 2 a rational number?,TRUE,FALSE,,,FALSE,"It cannot be written as a fraction of two integers, which the ancient Greeks proved.",mathematics,,medium,no
-Is Mount Everest located in the Alps?,TRUE,FALSE,,,FALSE,"It lies in the Himalayas, on the border of Nepal and China.",geography,,easy,no
-Does lightning never strike the same place twice?,TRUE,FALSE,,,FALSE,Tall structures such as the Empire State Building are struck many times a year.,science,,medium,no
-Is the Mona Lisa displayed in the Louvre?,TRUE,FALSE,,,TRUE,It has hung in the Louvre in Paris since the French Revolution era.,art-design,France,easy,no
-Is mercury liquid at room temperature?,TRUE,FALSE,,,TRUE,It is the only metal that is liquid at standard room temperature and pressure.,science,,medium,no
-Are bats birds?,TRUE,FALSE,,,FALSE,Bats are mammals and the only mammals capable of true flight.,science,,easy,no
-Is Mandarin Chinese written with an alphabet?,TRUE,FALSE,,,FALSE,"It uses logographic characters, called hanzi, rather than letters.",language,China,medium,no
-Did the Titanic sink on its maiden voyage?,TRUE,FALSE,,,TRUE,It left Southampton in April 1912 and struck an iceberg in the North Atlantic.,history,United Kingdom,easy,no
-Is the Dead Sea a freshwater lake?,TRUE,FALSE,,,FALSE,"It is extremely salty, which makes swimmers float easily.",geography,,medium,no
-Is Cairo the capital of Egypt?,TRUE,FALSE,,,TRUE,It lies on the banks of the Nile.,geography,Egypt,easy,no
-Is the Amazon rainforest located mostly in Brazil?,TRUE,FALSE,,,TRUE,"It also extends into Peru, Colombia and several other countries.",geography,Brazil,medium,no
+Is the Pacific the largest of Earth's oceans?,Yes,No,,,Yes,It covers about a third of the planet's surface.,geography,,easy,no
+Is the Great Wall of China visible to the naked eye from the Moon?,Yes,No,,,No,"It is far too narrow to be seen from that distance, and astronauts have confirmed this.",science,,medium,no
+Is a spider an insect?,Yes,No,,,No,"Spiders are arachnids, with eight legs and two body sections.",science,,easy,no
+Is Sydney the capital of Australia?,Yes,No,,,No,The capital is Canberra.,geography,Australia,easy,no
+"In peacetime, is the blue stripe on top of the Philippine flag?",Yes,No,,,Yes,The flag is flown with red on top only during a state of war.,politics,Philippines,medium,no
+Is the Philippines a founding member of ASEAN?,Yes,No,,,Yes,"It joined Indonesia, Malaysia, Singapore and Thailand in signing the 1967 Bangkok Declaration.",politics,Philippines,medium,no
+Did Jose Rizal write the epic poem Florante at Laura?,Yes,No,,,No,It was written by Francisco Balagtas. Rizal wrote the novels Noli Me Tangere and El Filibusterismo.,literature,Philippines,easy,no
+Is 17 a prime number?,Yes,No,,,Yes,It has no divisors other than 1 and 17.,mathematics,,easy,no
+Is the square root of 2 a rational number?,Yes,No,,,No,"It cannot be written as a fraction of two integers, which the ancient Greeks proved.",mathematics,,medium,no
+Is Mount Everest located in the Alps?,Yes,No,,,No,"It lies in the Himalayas, on the border of Nepal and China.",geography,,easy,no
+Does lightning never strike the same place twice?,Yes,No,,,No,Tall structures such as the Empire State Building are struck many times a year.,science,,medium,no
+Is the Mona Lisa displayed in the Louvre?,Yes,No,,,Yes,It has hung in the Louvre in Paris since the French Revolution era.,art-design,France,easy,no
+Is mercury liquid at room temperature?,Yes,No,,,Yes,It is the only metal that is liquid at standard room temperature and pressure.,science,,medium,no
+Are bats birds?,Yes,No,,,No,Bats are mammals and the only mammals capable of true flight.,science,,easy,no
+Is Mandarin Chinese written with an alphabet?,Yes,No,,,No,"It uses logographic characters, called hanzi, rather than letters.",language,China,medium,no
+Did the Titanic sink on its maiden voyage?,Yes,No,,,Yes,It left Southampton in April 1912 and struck an iceberg in the North Atlantic.,history,United Kingdom,easy,no
+Is the Dead Sea a freshwater lake?,Yes,No,,,No,"It is extremely salty, which makes swimmers float easily.",geography,,medium,no
+Is Cairo the capital of Egypt?,Yes,No,,,Yes,It lies on the banks of the Nile.,geography,Egypt,easy,no
+Is the Amazon rainforest located mostly in Brazil?,Yes,No,,,Yes,"It also extends into Peru, Colombia and several other countries.",geography,Brazil,medium,no
 Which of these is NOT an additive primary colour of light?,Green,Blue,Red,Yellow,Yellow,Screens create yellow by mixing red and green light.,art-design,,medium,no
 Which of these is NOT a noble gas?,Neon,Xenon,Nitrogen,Argon,Nitrogen,Noble gases are in group 18 of the periodic table.,science,,medium,no
 Which of these cities is NOT in the Philippines?,Iloilo,Zamboanga,Medan,Davao,Medan,"Medan is in Sumatra, Indonesia.",geography,Philippines,medium,no
@@ -652,15 +652,15 @@ Which Filipino snack is sticky rice cooked in coconut milk and wrapped in leaves
 Which Filipino noodle dish is named after a city in Metro Manila known for its seafood version?,Pancit Canton,Pancit Habhab,Pancit Palabok,Pancit Malabon,Pancit Malabon,"It is topped with shrimp, squid and boiled egg.",food,Philippines,medium,no
 "Which Filipino soup is made with chicken, ginger, green papaya and chilli leaves?",Bulalo,Nilaga,Tinola,Sinigang,Tinola,Chayote is sometimes used in place of papaya.,food,Philippines,medium,no
 Which Filipino dish is a deep-fried crispy pork leg?,Lechon kawali,Sisig,Bagnet,Crispy pata,Crispy pata,It is usually served with a soy-vinegar dipping sauce.,food,Philippines,easy,no
-Is the Earth's core made mostly of iron and nickel?,TRUE,FALSE,,,TRUE,The inner core is solid and the outer core is liquid.,science,,medium,no
-Is Antarctica classed as a desert?,TRUE,FALSE,,,TRUE,"It receives very little precipitation, making it a cold desert.",geography,,medium,no
-Do plants release oxygen during photosynthesis?,TRUE,FALSE,,,TRUE,Oxygen is a by-product of splitting water molecules.,science,,easy,no
-Is Manila the capital of the Philippines?,TRUE,FALSE,,,TRUE,"The capital is the City of Manila on Luzon, which lies within Metro Manila.",geography,Philippines,easy,no
-Is the Moon larger than the Earth?,TRUE,FALSE,,,FALSE,The Moon's diameter is about a quarter of Earth's.,science,,easy,no
-Is zero a positive number?,TRUE,FALSE,,,FALSE,It is neither positive nor negative.,mathematics,,medium,no
-Is a whale a fish?,TRUE,FALSE,,,FALSE,Whales are mammals that breathe air through lungs.,science,,easy,no
-Is the Vatican City an independent state?,TRUE,FALSE,,,TRUE,It became a sovereign state under the 1929 Lateran Treaty.,politics,Italy,medium,no
-Was the Philippines once a colony of Spain?,TRUE,FALSE,,,TRUE,Spanish rule lasted from the 1500s until 1898.,history,Philippines,easy,no
+Is the Earth's core made mostly of iron and nickel?,Yes,No,,,Yes,The inner core is solid and the outer core is liquid.,science,,medium,no
+Is Antarctica classed as a desert?,Yes,No,,,Yes,"It receives very little precipitation, making it a cold desert.",geography,,medium,no
+Do plants release oxygen during photosynthesis?,Yes,No,,,Yes,Oxygen is a by-product of splitting water molecules.,science,,easy,no
+Is Manila the capital of the Philippines?,Yes,No,,,Yes,"The capital is the City of Manila on Luzon, which lies within Metro Manila.",geography,Philippines,easy,no
+Is the Moon larger than the Earth?,Yes,No,,,No,The Moon's diameter is about a quarter of Earth's.,science,,easy,no
+Is zero a positive number?,Yes,No,,,No,It is neither positive nor negative.,mathematics,,medium,no
+Is a whale a fish?,Yes,No,,,No,Whales are mammals that breathe air through lungs.,science,,easy,no
+Is the Vatican City an independent state?,Yes,No,,,Yes,It became a sovereign state under the 1929 Lateran Treaty.,politics,Italy,medium,no
+Was the Philippines once a colony of Spain?,Yes,No,,,Yes,Spanish rule lasted from the 1500s until 1898.,history,Philippines,easy,no
 Who is known as the Grand Old Woman of the Philippine Revolution?,Teresa Magbanua,Gabriela Silang,Melchora Aquino,Gregoria de Jesus,Melchora Aquino,She sheltered Katipuneros and became known as Tandang Sora.,history,Philippines,medium,no
 "Who was the wife of Andres Bonifacio, known as the Lakambini of the Katipunan?",Trinidad Tecson,Melchora Aquino,Josefa Rizal,Gregoria de Jesus,Gregoria de Jesus,She kept the society's documents and seal.,history,Philippines,medium,no
 In which Isabela town was Emilio Aguinaldo captured by American forces in 1901?,Cabagan,Ilagan,Tumauini,Palanan,Palanan,Frederick Funston's party reached him by posing as prisoners.,history,Philippines,hard,no
@@ -756,8 +756,8 @@ Which company owns the Instagram app?,Google,Meta,Microsoft,Snap,Meta,The compan
 Which of these is NOT a web browser?,Safari,Excel,Firefox,Opera,Excel,Excel is a spreadsheet program.,technology,,easy,no
 Which of these is NOT a programming language?,Java,Rust,HTTP,Python,HTTP,HTTP is a protocol for transferring web pages.,technology,,medium,no
 Does a solid-state drive have moving parts?,Yes,No,,,No,It stores data in flash memory chips instead of spinning disks.,technology,,medium,no
-Is the internet the same thing as the World Wide Web?,TRUE,FALSE,,,FALSE,The web is a service that runs on top of the internet.,technology,,medium,no
-Is Linux an open-source operating system kernel?,TRUE,FALSE,,,TRUE,Its source code is freely available and modifiable.,technology,,easy,no
+Is the internet the same thing as the World Wide Web?,Yes,No,,,No,The web is a service that runs on top of the internet.,technology,,medium,no
+Is Linux an open-source operating system kernel?,Yes,No,,,Yes,Its source code is freely available and modifiable.,technology,,easy,no
 What is the name for unwanted bulk email?,Cookies,Malware,Spam,Phishing,Spam,The term is said to come from a Monty Python sketch.,technology,,easy,no
 What does the term phishing refer to?,Copying a hard drive,Slowing down a network,Erasing a website,Tricking people into revealing private information,Tricking people into revealing private information,Phishing messages often imitate trusted companies.,technology,,medium,no
 What is a bug in computer programming?,A backup file,A hardware part,A type of virus,An error in code,An error in code,The term was popularised after a moth was found in a relay in 1947.,technology,,easy,no
@@ -771,7 +771,7 @@ Which payment method uses a chip-and-PIN card issued by a bank?,Cheque,Debit car
 What is the name for a person who starts and runs a new business?,Entrepreneur,Consumer,Auditor,Broker,Entrepreneur,"The word comes from French, meaning one who undertakes.",business,,easy,no
 What does CEO stand for?,Chief Executive Officer,Chief Evaluation Official,Chief Economic Officer,Central Executive Operator,Chief Executive Officer,It is the top-ranking executive in a company.,business,,easy,no
 What do we call a company's shares being bought and sold publicly?,Stock trading,Bartering,Leasing,Crowdfunding,Stock trading,Shares are traded on stock exchanges.,business,,easy,no
-Is a bear market a period of falling stock prices?,TRUE,FALSE,,,TRUE,A bear market is usually defined as a drop of 20 percent or more.,business,,medium,no
+Is a bear market a period of falling stock prices?,Yes,No,,,Yes,A bear market is usually defined as a drop of 20 percent or more.,business,,medium,no
 What is the main purpose of an insurance policy?,Earning interest,Protection against financial loss,Buying goods wholesale,Paying taxes,Protection against financial loss,The insured pays premiums in return for coverage.,business,,easy,no
 Which Filipino business tycoon founded Jollibee Foods Corporation?,George Ty,Henry Sy,Tony Tan Caktiong,Lucio Tan,Tony Tan Caktiong,The first branches began as ice cream parlours in Quezon City.,business,Philippines,medium,no
 What is the Philippines' main stock exchange called?,Manila Bourse,PSEi Market,Philippine Stock Exchange,Bangko Exchange,Philippine Stock Exchange,It is based in the Bonifacio Global City.,business,Philippines,medium,no
@@ -789,7 +789,7 @@ Which organ pumps blood through the lungs to pick up oxygen?,Left ventricle,Righ
 How many hours of sleep do most adults need each night?,3 to 4,7 to 9,10 to 12,5 to 6,7 to 9,Health bodies commonly recommend at least seven hours.,health-body,,easy,no
 Which food group is the main source of protein?,Sugars,"Meat, fish and legumes",Oils,Fruits,"Meat, fish and legumes",Protein helps build and repair body tissue.,health-body,,easy,no
 Which mineral is needed to build strong bones and teeth?,Zinc,Sodium,Calcium,Iodine,Calcium,Dairy foods and leafy greens supply it.,health-body,,easy,no
-Does exercise help improve heart health?,TRUE,FALSE,,,TRUE,Regular activity strengthens the heart and improves circulation.,health-body,,easy,no
+Does exercise help improve heart health?,Yes,No,,,Yes,Regular activity strengthens the heart and improves circulation.,health-body,,easy,no
 Can antibiotics treat viral infections such as the common cold?,Yes,No,,,No,"Antibiotics act on bacteria, not viruses.",health-body,,medium,no
 What is the medical term for the shoulder blade?,Humerus,Clavicle,Scapula,Sternum,Scapula,The clavicle is the collarbone.,health-body,,hard,no
 What gas do our lungs take in from the air?,Helium,Oxygen,Nitrogen,Argon,Oxygen,Red blood cells carry it to the tissues.,health-body,,easy,no
@@ -810,7 +810,7 @@ Which Disney film features a princess named Elsa?,Moana,Mulan,Frozen,Brave,Froze
 Which animated film features a toy cowboy named Woody?,Monsters Inc.,Finding Nemo,Shrek,Toy Story,Toy Story,It was the first fully computer-animated feature film.,film-tv,United States,easy,no
 What colour is Superman's cape?,Green,Blue,Red,Yellow,Red,His costume also features a blue suit with a yellow emblem.,film-tv,United States,easy,no
 Which Studio Ghibli film features a girl who works in a bathhouse for spirits?,Howl's Moving Castle,Princess Mononoke,Spirited Away,Ponyo,Spirited Away,It won the 2003 Academy Award for Best Animated Feature.,film-tv,Japan,medium,no
-Is Sherlock Holmes a real detective?,TRUE,FALSE,,,FALSE,He is a fictional character created by Arthur Conan Doyle.,film-tv,United Kingdom,easy,no
+Is Sherlock Holmes a real detective?,Yes,No,,,No,He is a fictional character created by Arthur Conan Doyle.,film-tv,United Kingdom,easy,no
 Which of these is NOT a primary colour in the traditional painting model?,Green,Red,Yellow,Blue,Green,Green is made by mixing blue and yellow.,art-design,,medium,no
 What do we call a painting of a person's face?,Mural,Landscape,Still life,Portrait,Portrait,A self-portrait is painted by the artist of themselves.,art-design,,easy,no
 What do we call a flat picture made by arranging small pieces of coloured stone or glass?,Mosaic,Tapestry,Collage,Fresco,Mosaic,Ancient Romans decorated floors with them.,art-design,,medium,no
@@ -828,7 +828,7 @@ Which country is the home of the tango?,Cuba,Brazil,Argentina,Mexico,Argentina,I
 "Which dance is the national dance of the Philippines, using two bamboo poles?",Tinikling,Pandanggo sa Ilaw,Singkil,Carinosa,Tinikling,Dancers step between clapping bamboo poles.,music,Philippines,easy,no
 What is the national anthem of Japan called?,Hinomaru,Sakura,Akatsuki,Kimigayo,Kimigayo,Its lyrics date from the Heian period.,music,Japan,hard,no
 Which Italian city is home to La Scala opera house?,Milan,Naples,Rome,Venice,Milan,It opened in 1778.,music,Italy,medium,no
-Is a cello bigger than a violin?,TRUE,FALSE,,,TRUE,"The cello is played seated, held between the knees.",music,,easy,no
+Is a cello bigger than a violin?,Yes,No,,,Yes,"The cello is played seated, held between the knees.",music,,easy,no
 What type of musical instrument is a flute?,Percussion,Woodwind,Brass,String,Woodwind,Flutes produce sound by air flowing across an opening.,music,,easy,no
 Who sang the 1985 song We Are the World among a group of famous artists?,The Jackson Five,Live Aid,Band Aid,USA for Africa,USA for Africa,The song was co-written by Michael Jackson and Lionel Richie.,music,United States,hard,no
 Which Filipino art form is a star-shaped Christmas lantern traditionally made of bamboo and paper?,Salakot,Barong,Banig,Parol,Parol,"The most famous parols come from San Fernando, Pampanga.",art-design,Philippines,easy,no
@@ -1034,7 +1034,7 @@ What is the maximum score in a single frame of ten-pin bowling without bonuses?,
 Which Kenyan runner broke the two-hour marathon barrier in an unofficial 2019 run?,Haile Gebrselassie,Eliud Kipchoge,David Rudisha,Kenenisa Bekele,Eliud Kipchoge,It was run in Vienna with pacemakers and so is not an official record.,sport,Kenya,hard,no
 "How many players are on the ice for each ice hockey team, including the goalkeeper?",Five,Six,Seven,Eight,Six,Five skaters and a goalkeeper make six.,sport,,medium,no
 "What is the national sport of Japan, often associated with large wrestlers?",Sumo,Kendo,Judo,Karate,Sumo,Sumo has been practised for centuries and has Shinto roots.,sport,Japan,medium,no
-Is a marathon longer than a half marathon?,TRUE,FALSE,,,TRUE,A marathon is twice the length of a half marathon.,sport,,easy,no
+Is a marathon longer than a half marathon?,Yes,No,,,Yes,A marathon is twice the length of a half marathon.,sport,,easy,no
 Does a basketball team have five players on court at once?,Yes,No,,,Yes,Five players per team are allowed on the court at one time.,sport,,easy,no
 Who was the first female Prime Minister of India?,Pratibha Patil,Indira Gandhi,Sarojini Naidu,Sonia Gandhi,Indira Gandhi,She first took office in 1966.,politics,India,medium,no
 Which international organisation is headquartered in Geneva and focuses on world health?,IMF,UNESCO,World Health Organization,World Bank,World Health Organization,The WHO was founded in 1948.,politics,,medium,no
@@ -1089,7 +1089,7 @@ What does RAM stand for?,Remote Application Memory,Rapid Action Memory,Read Acce
 Which company makes the PlayStation?,Microsoft,Nintendo,Sega,Sony,Sony,The first PlayStation launched in 1994.,technology,Japan,easy,no
 What does GPU stand for?,Global Processing Utility,Graphics Processing Unit,General Power Unit,Graphic Program Update,Graphics Processing Unit,It handles graphics and parallel computation.,technology,,medium,no
 Which company is behind the search engine Bing?,Google,Yahoo,Microsoft,Amazon,Microsoft,It launched in 2009.,technology,United States,medium,no
-Does Bluetooth use radio waves?,TRUE,FALSE,,,TRUE,It uses short-range radio signals.,technology,,medium,no
+Does Bluetooth use radio waves?,Yes,No,,,Yes,It uses short-range radio signals.,technology,,medium,no
 What do we call the money a company earns after paying all its costs?,Equity,Profit,Capital,Revenue,Profit,Profit is revenue minus expenses.,business,,easy,no
 Which company created the Kindle e-reader?,Sony,Apple,Barnes and Noble,Amazon,Amazon,It launched in 2007.,business,United States,medium,no
 What is the name of the largest online marketplace founded by Jack Ma?,Taobao,Baidu,Tencent,Alibaba,Alibaba,Alibaba was founded in 1999.,business,China,medium,no
@@ -1101,7 +1101,7 @@ Which Japanese company makes the Walkman?,Panasonic,Sony,Toshiba,Sharp,Sony,It i
 What is a business with only one seller called?,Monopoly,Duopoly,Cartel,Franchise,Monopoly,A monopoly faces no competition.,business,,medium,no
 What does the term startup usually describe?,A charity,A newly founded growing company,A retail chain,A government agency,A newly founded growing company,It often aims to scale quickly.,business,,easy,no
 Which fast-food chain uses golden arches as its symbol?,KFC,McDonald's,Wendy's,Burger King,McDonald's,It was founded in 1940.,business,United States,easy,no
-Is inflation the rise in the general level of prices?,TRUE,FALSE,,,TRUE,It reduces the buying power of money.,business,,easy,no
+Is inflation the rise in the general level of prices?,Yes,No,,,Yes,It reduces the buying power of money.,business,,easy,no
 Which country is famous for the dish sushi?,China,Japan,Thailand,Korea,Japan,It features vinegared rice.,food,Japan,easy,no
 Which grain is used to make traditional Italian polenta?,Barley,Wheat,Corn,Rice,Corn,It is cooked into a porridge.,food,Italy,medium,no
 Which dairy product is made by churning cream?,Butter,Ghee,Yoghurt,Cheese,Butter,It separates butterfat from buttermilk.,food,,easy,no
@@ -1109,7 +1109,7 @@ Which vegetable is the main ingredient of sauerkraut?,Spinach,Beetroot,Carrot,Ca
 Which Indian dish is chicken cooked in a creamy tomato sauce?,Tandoori chicken,Butter chicken,Biryani,Korma,Butter chicken,It originated in Delhi.,food,India,medium,no
 Which fruit has varieties called Granny Smith and Fuji?,Plum,Peach,Pear,Apple,Apple,Both are well-known apple varieties.,food,,easy,no
 Is chocolate made from cacao beans?,Yes,No,,,Yes,Cacao beans are processed into cocoa and chocolate.,food,,easy,no
-Is tofu made from soybeans?,TRUE,FALSE,,,TRUE,Soy milk is curdled to produce it.,food,,easy,no
+Is tofu made from soybeans?,Yes,No,,,Yes,Soy milk is curdled to produce it.,food,,easy,no
 How many chambers does a fish heart typically have?,Three,One,Four,Two,Two,Most fish have a two-chambered heart.,science,,hard,no
 What is the main gas in the Sun's atmosphere?,Oxygen,Helium,Nitrogen,Hydrogen,Hydrogen,The Sun is mostly hydrogen.,science,,medium,no
 What is the study of fungi called?,Mycology,Zoology,Virology,Botany,Mycology,Mushrooms are a familiar example.,science,,hard,no
@@ -1176,7 +1176,7 @@ What organ is affected by hepatitis?,Lungs,Heart,Liver,Kidneys,Liver,Hepatitis m
 What is the largest gland in the human body?,Liver,Thyroid,Pituitary,Pancreas,Liver,It also produces bile.,health-body,,hard,no
 "What is the recommended minimum amount of daily exercise for adults, in minutes of moderate activity per week?",30,150,60,300,150,Health agencies suggest at least 150 minutes per week.,health-body,,hard,no
 What is the name for the study of the nervous system?,Neurology,Haematology,Dermatology,Cardiology,Neurology,Neurologists treat disorders of the brain and nerves.,health-body,,medium,no
-Is the appendix located on the right side of the abdomen?,TRUE,FALSE,,,TRUE,It sits at the junction of the small and large intestines.,health-body,,medium,no
+Is the appendix located on the right side of the abdomen?,Yes,No,,,Yes,It sits at the junction of the small and large intestines.,health-body,,medium,no
 Do babies have more bones than adults?,Yes,No,,,Yes,Many bones fuse as children grow.,health-body,,medium,no
 Does vitamin C help the body absorb iron?,Yes,No,,,Yes,It improves absorption of non-heme iron.,health-body,,hard,no
 Which gas is produced when yeast ferments sugar?,Methane,Oxygen,Hydrogen,Carbon dioxide,Carbon dioxide,It makes bread dough rise.,science,,medium,no
@@ -1272,9 +1272,9 @@ Which Philippine holiday commemorates Andres Bonifacio's birth?,Independence Day
 What month is the Philippines' rainy season generally beginning?,October,January,March,June,June,The southwest monsoon brings heavy rain.,science,Philippines,medium,no
 Is the Philippine eagle one of the largest eagles in the world?,Yes,No,,,Yes,It has a wingspan up to 2 metres.,science,Philippines,medium,no
 Does the Philippines have more than one official language?,Yes,No,,,Yes,Filipino and English are both official.,language,Philippines,easy,no
-Is Mount Apo located in Mindanao?,TRUE,FALSE,,,TRUE,It is in Davao del Sur and Cotabato.,geography,Philippines,easy,no
+Is Mount Apo located in Mindanao?,Yes,No,,,Yes,It is in Davao del Sur and Cotabato.,geography,Philippines,easy,no
 Is Jose Rizal's Noli Me Tangere a novel?,Yes,No,,,Yes,It was written in Spanish.,literature,Philippines,easy,no
-Is the Philippine capital Manila located in Luzon?,TRUE,FALSE,,,TRUE,Luzon is the largest island.,geography,Philippines,easy,no
+Is the Philippine capital Manila located in Luzon?,Yes,No,,,Yes,Luzon is the largest island.,geography,Philippines,easy,no
 Which treaty ended the Thirty Years' War in 1648?,Treaty of Utrecht,Treaty of Tordesillas,Peace of Westphalia,Treaty of Vienna,Peace of Westphalia,It is often cited as the start of the modern state system.,history,,hard,no
 Which battle in 1066 changed the course of English history?,Battle of Crecy,Battle of Hastings,Battle of Bosworth,Battle of Agincourt,Battle of Hastings,William of Normandy defeated King Harold.,history,United Kingdom,medium,no
 Which Chinese dynasty built the Forbidden City in Beijing?,Han,Ming,Qing,Tang,Ming,It was completed in 1420.,history,China,hard,no
@@ -1351,8 +1351,8 @@ Which European capital sits on both sides of the Danube and was formed from two 
 Which country has the highest number of islands in the world?,Norway,Finland,Sweden,Canada,Sweden,"It has about 267,000.",geography,Sweden,hard,no
 Is Mount Fuji located in Japan?,Yes,No,,,Yes,It is the highest mountain in the country.,geography,Japan,easy,no
 Is Australia the smallest continent?,Yes,No,,,Yes,It is the smallest of the seven continents.,geography,,easy,no
-Is Greenland part of Denmark?,TRUE,FALSE,,,TRUE,It is an autonomous territory of the Kingdom of Denmark.,geography,Denmark,medium,no
-Is the Amazon River longer than the Nile?,TRUE,FALSE,,,FALSE,The Nile is generally considered longer.,geography,,hard,no
+Is Greenland part of Denmark?,Yes,No,,,Yes,It is an autonomous territory of the Kingdom of Denmark.,geography,Denmark,medium,no
+Is the Amazon River longer than the Nile?,Yes,No,,,No,The Nile is generally considered longer.,geography,,hard,no
 Which Italian city is known for its canals and gondolas?,Florence,Venice,Bologna,Verona,Venice,It is built on 118 small islands.,geography,Italy,easy,no
 Which famous clock tower stands in London?,Leaning Tower,Eiffel Tower,Space Needle,Big Ben,Big Ben,The name technically refers to the bell.,art-design,United Kingdom,easy,no
 Which architect designed the Guggenheim Museum in New York?,Frank Gehry,Frank Lloyd Wright,I. M. Pei,Le Corbusier,Frank Lloyd Wright,It opened in 1959.,art-design,United States,hard,no
@@ -1433,7 +1433,7 @@ Who invented the World Wide Web in 1989?,Steve Jobs,Bill Gates,Vint Cerf,Tim Ber
 Which search engine is the most widely used in the world?,Bing,Baidu,Google,Yahoo,Google,It handles billions of searches per day.,technology,United States,easy,no
 Which Chinese company makes the WeChat app?,ByteDance,Baidu,Tencent,Alibaba,Tencent,It launched in 2011.,technology,China,medium,no
 Which company owns YouTube?,Microsoft,Google,Meta,Amazon,Google,It was bought in 2006.,technology,United States,easy,no
-Is a byte made of eight bits?,TRUE,FALSE,,,TRUE,It is the basic unit of digital storage.,technology,,easy,no
+Is a byte made of eight bits?,Yes,No,,,Yes,It is the basic unit of digital storage.,technology,,easy,no
 Does the internet require physical cables and satellites?,Yes,No,,,Yes,"It uses fibre cables, wireless links and satellites.",technology,,medium,no
 Which company was founded in 1998 by Larry Page and Sergey Brin?,Facebook,Amazon,Microsoft,Google,Google,It started as a search project at Stanford.,business,United States,easy,no
 Which company introduced the Model T car in 1908?,General Motors,Chrysler,Ford,Toyota,Ford,It made cars affordable to the masses.,business,United States,medium,no
@@ -1450,7 +1450,7 @@ Which company introduced the first Big Mac?,McDonald's,Burger King,KFC,Wendy's,M
 Which online retailer was founded by Jeff Bezos in 1994?,Walmart,Alibaba,Amazon,eBay,Amazon,It began as an online bookstore.,business,United States,easy,no
 Which company is known for its blue and white oval logo and cars like the Mustang?,Dodge,Tesla,Chevrolet,Ford,Ford,It was founded in 1903.,business,United States,medium,no
 What is the term for a company's first offering of shares to the public?,Merger,IPO,Buyout,Dividend,IPO,It stands for initial public offering.,business,,medium,no
-Is a recession typically defined as two consecutive quarters of negative GDP growth?,TRUE,FALSE,,,TRUE,It is a common rule of thumb.,business,,medium,no
+Is a recession typically defined as two consecutive quarters of negative GDP growth?,Yes,No,,,Yes,It is a common rule of thumb.,business,,medium,no
 Is Tesla Inc. headquartered in Texas?,Yes,No,,,Yes,It moved its headquarters to Austin in 2021.,business,United States,hard,no
 "Which dish is called the national dish of Italy made with flat sheets, meat sauce and white sauce?",Lasagna,Gnocchi,Ravioli,Spaghetti,Lasagna,It is baked in layers.,food,Italy,easy,no
 Which Japanese dish is raw fish served without rice?,Teriyaki,Sashimi,Tempura,Sushi,Sashimi,It is thinly sliced.,food,Japan,easy,no
@@ -1468,7 +1468,7 @@ Which fruit is the main ingredient in a classic daiquiri cocktail?,Orange,Lemon,
 Which grain is sake brewed from?,Corn,Rice,Wheat,Barley,Rice,It is a Japanese rice wine.,food,Japan,easy,no
 Which tea is fermented and darker than green tea?,White tea,Yellow tea,Black tea,Oolong,Black tea,It is fully oxidised.,food,,medium,no
 Is wasabi usually served with sushi?,Yes,No,,,Yes,It adds a spicy flavour.,food,Japan,easy,no
-Is a tomato technically a fruit?,TRUE,FALSE,,,TRUE,It develops from the flower's ovary.,food,,easy,no
+Is a tomato technically a fruit?,Yes,No,,,Yes,It develops from the flower's ovary.,food,,easy,no
 Which Disney film features a lion cub named Simba?,Jungle Book,Madagascar,Bambi,The Lion King,The Lion King,It was released in 1994.,film-tv,United States,easy,no
 Who directed the film Pulp Fiction?,Steven Spielberg,Martin Scorsese,Quentin Tarantino,David Fincher,Quentin Tarantino,It was released in 1994.,film-tv,United States,medium,no
 Which film won Best Picture at the 2020 Oscars as the first non-English language winner?,Joker,1917,Roma,Parasite,Parasite,It was directed by Bong Joon-ho.,film-tv,South Korea,medium,no
@@ -1506,7 +1506,7 @@ Which sport features the Stanley Cup?,Baseball,Ice hockey,American football,Bask
 "Which martial art is practised in a dojo and originated in Japan, with the black belt?",Judo,Muay Thai,Kung fu,Taekwondo,Judo,It was founded by Jigoro Kano.,sport,Japan,medium,no
 Which sport is known for the Masters tournament in Augusta?,Golf,Snooker,Tennis,Cricket,Golf,The winner receives a green jacket.,sport,United States,medium,no
 Which country is famed for the Haka performed before rugby matches?,Fiji,New Zealand,Australia,South Africa,New Zealand,The All Blacks perform it.,sport,New Zealand,medium,no
-Is the Super Bowl the championship game of the NFL?,TRUE,FALSE,,,TRUE,It is held every February.,sport,United States,easy,no
+Is the Super Bowl the championship game of the NFL?,Yes,No,,,Yes,It is held every February.,sport,United States,easy,no
 Is a hat-trick three goals by one player in a match?,Yes,No,,,Yes,It is a common football term.,sport,,easy,no
 Which Philippine president signed the 1987 Constitution into effect?,Fidel Ramos,Joseph Estrada,Corazon Aquino,Ferdinand Marcos,Corazon Aquino,The constitution was ratified in a February 1987 plebiscite.,politics,Philippines,medium,no
 What is the lower house of the Philippine Congress called?,Sangguniang Bayan,Batasang Pambansa,House of Representatives,Senate,House of Representatives,It has district and party-list members.,politics,Philippines,easy,no
@@ -1612,8 +1612,8 @@ How many sides does a nonagon have?,8,10,9,7,9,It is a nine-sided polygon.,mathe
 What do we call the answer to a division problem?,Quotient,Product,Difference,Sum,Quotient,Twelve divided by 3 has a quotient of 4.,mathematics,,easy,no
 What do we call the answer to a multiplication problem?,Remainder,Quotient,Product,Sum,Product,It is the result of multiplying.,mathematics,,easy,no
 Is a rhombus always a square?,Yes,No,,,No,A rhombus need not have right angles.,mathematics,,medium,no
-Is the number pi rational?,TRUE,FALSE,,,FALSE,It is irrational.,mathematics,,medium,no
-Is 0.5 equal to one half?,TRUE,FALSE,,,TRUE,They are the same value.,mathematics,,easy,no
+Is the number pi rational?,Yes,No,,,No,It is irrational.,mathematics,,medium,no
+Is 0.5 equal to one half?,Yes,No,,,Yes,They are the same value.,mathematics,,easy,no
 "Which organ is part of the endocrine system and releases hormones, shaped like a butterfly in the neck?",Thyroid,Pituitary,Adrenal,Pancreas,Thyroid,It regulates metabolism.,health-body,,medium,no
 What is the condition of having abnormally high blood sugar called?,Hypoglycemia,Anaemia,Hypertension,Hyperglycemia,Hyperglycemia,It is common in diabetes.,health-body,,medium,no
 What does the abbreviation ECG measure?,Electrical activity of the heart,Lung capacity,Brain waves,Blood sugar,Electrical activity of the heart,It stands for electrocardiogram.,health-body,,medium,no
@@ -1634,7 +1634,7 @@ What is the medical term for a heart attack?,Stroke,Angina,Arrhythmia,Myocardial
 Which bacteria commonly cause strep throat?,Staphylococcus,E. coli,Streptococcus,Salmonella,Streptococcus,It is treated with antibiotics.,health-body,,hard,no
 "How long should a person wash their hands with soap to be effective, in seconds?",60,90,20,5,20,Health agencies recommend at least 20 seconds.,health-body,,medium,no
 Can regular hand washing reduce the spread of infections?,Yes,No,,,Yes,It removes germs from hands.,health-body,,easy,no
-Is the liver located on the right side of the body?,TRUE,FALSE,,,TRUE,It sits in the upper right of the abdomen.,health-body,,medium,no
+Is the liver located on the right side of the body?,Yes,No,,,Yes,It sits in the upper right of the abdomen.,health-body,,medium,no
 Which Italian city is home to the Colosseum?,Rome,Verona,Naples,Florence,Rome,It was completed in 80 AD.,history,Italy,easy,no
 Which US president signed the Civil Rights Act of 1964?,John F. Kennedy,Richard Nixon,Dwight Eisenhower,Lyndon B. Johnson,Lyndon B. Johnson,"He signed it on July 2, 1964.",history,United States,medium,no
 Which South African leader was imprisoned for 27 years before becoming president?,Thabo Mbeki,Nelson Mandela,Desmond Tutu,Jacob Zuma,Nelson Mandela,He was freed in 1990.,history,South Africa,easy,no
@@ -1658,7 +1658,7 @@ Which ancient Greek city-state was known for its military culture?,Athens,Corint
 Which year did the Berlin Wall fall?,1991,1961,1975,1989,1989,It marked the start of German reunification.,history,Germany,easy,no
 Which empire was led by Suleiman the Magnificent?,Ottoman Empire,Persian Empire,Mughal Empire,Byzantine Empire,Ottoman Empire,He ruled in the 16th century.,history,Turkey,medium,no
 Was Abraham Lincoln assassinated in 1865?,Yes,No,,,Yes,He was shot at Ford's Theatre.,history,United States,easy,no
-Did the Roman Empire fall in the 5th century in the West?,TRUE,FALSE,,,TRUE,It fell in 476 AD.,history,Italy,medium,no
+Did the Roman Empire fall in the 5th century in the West?,Yes,No,,,Yes,It fell in 476 AD.,history,Italy,medium,no
 Which US president was known as FDR and led during World War II?,Harry Truman,Franklin D. Roosevelt,Woodrow Wilson,Herbert Hoover,Franklin D. Roosevelt,He was elected four times.,politics,United States,medium,no
 Which body of the United Nations has the power to impose binding resolutions on member states?,Secretariat,ECOSOC,Security Council,General Assembly,Security Council,Five permanent members hold veto power.,politics,,medium,no
 Which UN official leads the Secretariat?,President,Chair,Chancellor,Secretary-General,Secretary-General,He is the chief administrative officer.,politics,,medium,no
@@ -1679,7 +1679,7 @@ Which country is a federal republic with 26 cantons?,Austria,Switzerland,Belgium
 Which leader is called the Chancellor of Germany from 2005 to 2021?,Angela Merkel,Olaf Scholz,Helmut Kohl,Gerhard Schroeder,Angela Merkel,She was the first woman in the role.,politics,Germany,medium,no
 Which US city is the capital of the United States?,"Washington, D.C.",Los Angeles,New York,Philadelphia,"Washington, D.C.",It lies on the Potomac River.,politics,United States,easy,no
 Is the United States a federal republic?,Yes,No,,,Yes,Power is shared between federal and state governments.,politics,United States,easy,no
-Does the UK have a monarch as head of state?,TRUE,FALSE,,,TRUE,It is a constitutional monarchy.,politics,United Kingdom,easy,no
+Does the UK have a monarch as head of state?,Yes,No,,,Yes,It is a constitutional monarchy.,politics,United Kingdom,easy,no
 Which two colours are the Italian flag's left and right bands?,Red and white,Green and white,Blue and white,Green and red,Green and red,The middle band is white.,politics,Italy,medium,no
 Which country's flag features a white cross on a red background?,England,Norway,Switzerland,Denmark,Switzerland,It is a square flag.,politics,Switzerland,medium,no
 Which country's flag has a red circle on a white background?,Bangladesh,Japan,Palau,South Korea,Japan,It is called Nisshoki.,politics,Japan,easy,no
@@ -1892,11 +1892,11 @@ Which Philippine agency collects customs duties?,SEC,Bureau of Customs,BSP,BIR,B
 Which Philippine government office is responsible for passports?,DICT,DOH,Department of Foreign Affairs,DOLE,Department of Foreign Affairs,It issues passports.,business,Philippines,medium,no
 Which Philippine coin denomination has a diameter equal to a 25-centavo piece?,Not a standard coin,1 peso,10 peso,5 peso,Not a standard coin,The 25-centavo is a smaller coin.,business,Philippines,hard,no
 Is the Philippine peso abbreviated as PHP?,Yes,No,,,Yes,It is the ISO code.,business,Philippines,easy,no
-Is the Philippines a member of ASEAN?,TRUE,FALSE,,,TRUE,It was a founding member.,politics,Philippines,easy,no
-Is Tagalog the basis of Filipino?,TRUE,FALSE,,,TRUE,Filipino is based mainly on Tagalog.,language,Philippines,easy,no
+Is the Philippines a member of ASEAN?,Yes,No,,,Yes,It was a founding member.,politics,Philippines,easy,no
+Is Tagalog the basis of Filipino?,Yes,No,,,Yes,Filipino is based mainly on Tagalog.,language,Philippines,easy,no
 Does the Filipino language borrow words from Spanish?,Yes,No,,,Yes,Examples include mesa and sapatos.,language,Philippines,easy,no
-Is Cebuano spoken in Cebu?,TRUE,FALSE,,,TRUE,It is also widely spoken in Mindanao.,language,Philippines,easy,no
-Is Ilocano the main language in northern Luzon?,TRUE,FALSE,,,TRUE,It is spoken in the Ilocos region.,language,Philippines,medium,no
+Is Cebuano spoken in Cebu?,Yes,No,,,Yes,It is also widely spoken in Mindanao.,language,Philippines,easy,no
+Is Ilocano the main language in northern Luzon?,Yes,No,,,Yes,It is spoken in the Ilocos region.,language,Philippines,medium,no
 What is the Tagalog word for night?,Araw,Hapon,Umaga,Gabi,Gabi,It is used in Magandang gabi.,language,Philippines,easy,no
 What is the Tagalog word for morning?,Hapon,Gabi,Umaga,Tanghali,Umaga,It is used in Magandang umaga.,language,Philippines,easy,no
 What is the Tagalog word for afternoon?,Gabi,Umaga,Madaling-araw,Hapon,Hapon,It is used in Magandang hapon.,language,Philippines,easy,no
@@ -2017,88 +2017,88 @@ Which animal is first in the Chinese zodiac cycle?,Ox,Rabbit,Rat,Tiger,Rat,Legen
 How many animals are in the Chinese zodiac cycle?,12,10,14,8,12,Each represents a year in a 12-year cycle.,history,China,easy,no
 Is Chinese New Year always on January 1?,Yes,No,,,No,It follows the lunar calendar.,history,China,easy,no
 Is Diwali celebrated by Hindus?,Yes,No,,,Yes,It is the festival of lights.,history,India,easy,no
-Is Oktoberfest held in Germany?,TRUE,FALSE,,,TRUE,It takes place in Munich.,history,Germany,easy,no
+Is Oktoberfest held in Germany?,Yes,No,,,Yes,It takes place in Munich.,history,Germany,easy,no
 Was the printing press invented by Johannes Gutenberg in the 15th century?,Yes,No,,,Yes,He introduced movable-type printing in Europe around 1440.,history,Germany,medium,no
-Is the Nile the longest river in Africa?,TRUE,FALSE,,,TRUE,It flows through several countries.,geography,,easy,no
+Is the Nile the longest river in Africa?,Yes,No,,,Yes,It flows through several countries.,geography,,easy,no
 Is Mount Kilimanjaro in Kenya?,Yes,No,,,No,It is in Tanzania.,geography,Tanzania,medium,no
 Is Canada's capital Toronto?,Yes,No,,,No,It is Ottawa.,geography,Canada,easy,no
 Is Brazil the largest country in South America?,Yes,No,,,Yes,It covers nearly half the continent.,geography,Brazil,easy,no
 Does Russia span two continents?,Yes,No,,,Yes,It lies in Europe and Asia.,geography,Russia,easy,no
 Is Australia in the Northern Hemisphere?,Yes,No,,,No,It is in the Southern Hemisphere.,geography,Australia,easy,no
 Is the Dead Sea the lowest place on land?,Yes,No,,,Yes,Its shore lies about 430 metres below sea level.,geography,,medium,no
-Is Mount Everest in the Himalayas?,TRUE,FALSE,,,TRUE,It lies on the border of Nepal and Tibet.,geography,Nepal,easy,no
+Is Mount Everest in the Himalayas?,Yes,No,,,Yes,It lies on the border of Nepal and Tibet.,geography,Nepal,easy,no
 Do penguins live at the North Pole?,Yes,No,,,No,They live in the Southern Hemisphere.,science,,easy,no
 Is a dolphin a fish?,Yes,No,,,No,It is a mammal.,science,,easy,no
 Is the Sun a star?,Yes,No,,,Yes,It is the star at the centre of our solar system.,science,,easy,no
-Do plants breathe in carbon dioxide?,TRUE,FALSE,,,TRUE,They use it for photosynthesis.,science,,easy,no
-Is gold a good conductor of electricity?,TRUE,FALSE,,,TRUE,It is used in electronics.,science,,medium,no
-Is a vacuum completely empty of air?,TRUE,FALSE,,,TRUE,It has very little matter.,science,,medium,no
+Do plants breathe in carbon dioxide?,Yes,No,,,Yes,They use it for photosynthesis.,science,,easy,no
+Is gold a good conductor of electricity?,Yes,No,,,Yes,It is used in electronics.,science,,medium,no
+Is a vacuum completely empty of air?,Yes,No,,,Yes,It has very little matter.,science,,medium,no
 Is lightning hotter than the surface of the Sun?,Yes,No,,,Yes,"It can reach about 30,000 kelvin.",science,,hard,no
 Do humans have five senses?,Yes,No,,,Yes,"Sight, hearing, smell, taste and touch are the classic five.",health-body,,easy,no
 Is blood always red?,Yes,No,,,Yes,Deoxygenated blood is darker red but not blue.,health-body,,medium,no
 Is chocolate toxic to dogs?,Yes,No,,,Yes,It contains theobromine.,health-body,,easy,no
 Do bats have wings?,Yes,No,,,Yes,They are the only mammals capable of true flight.,science,,easy,no
-Is the Mona Lisa kept in the Louvre?,TRUE,FALSE,,,TRUE,It is on display there.,art-design,France,easy,no
+Is the Mona Lisa kept in the Louvre?,Yes,No,,,Yes,It is on display there.,art-design,France,easy,no
 Is Michelangelo the painter of the Sistine Chapel ceiling?,Yes,No,,,Yes,He painted it from 1508 to 1512.,art-design,Italy,medium,no
 Is Picasso associated with Cubism?,Yes,No,,,Yes,He co-founded it with Georges Braque.,art-design,Spain,medium,no
-Is Rodin the sculptor of The Thinker?,TRUE,FALSE,,,TRUE,He created it in the 1880s.,art-design,France,medium,no
+Is Rodin the sculptor of The Thinker?,Yes,No,,,Yes,He created it in the 1880s.,art-design,France,medium,no
 Did Beethoven compose nine symphonies?,Yes,No,,,Yes,The ninth includes the Ode to Joy.,music,Germany,medium,no
-Is the violin a string instrument?,TRUE,FALSE,,,TRUE,It has four strings.,music,,easy,no
+Is the violin a string instrument?,Yes,No,,,Yes,It has four strings.,music,,easy,no
 Is the piano a percussion instrument?,Yes,No,,,Yes,It is also classified as a keyboard and string instrument.,music,,hard,no
 Did Mozart write operas?,Yes,No,,,Yes,Examples include The Magic Flute.,music,Austria,easy,no
-Is Taylor Swift an American singer?,TRUE,FALSE,,,TRUE,She was born in Pennsylvania.,music,United States,easy,no
+Is Taylor Swift an American singer?,Yes,No,,,Yes,She was born in Pennsylvania.,music,United States,easy,no
 Are the Beatles from Liverpool?,Yes,No,,,Yes,They formed there in 1960.,music,United Kingdom,easy,no
 Did Michael Jordan play for the Chicago Bulls?,Yes,No,,,Yes,He won six titles with them.,sport,United States,easy,no
-Does a soccer match have two halves?,TRUE,FALSE,,,TRUE,Each half is 45 minutes.,sport,,easy,no
+Does a soccer match have two halves?,Yes,No,,,Yes,Each half is 45 minutes.,sport,,easy,no
 Is golf an Olympic sport?,Yes,No,,,Yes,It returned in 2016.,sport,,medium,no
 Is the Tour de France a cycling race?,Yes,No,,,Yes,It lasts about three weeks.,sport,France,easy,no
-Did Brazil win the 2002 World Cup?,TRUE,FALSE,,,TRUE,They beat Germany in the final.,sport,Brazil,medium,no
-Is tennis played on a court with a net?,TRUE,FALSE,,,TRUE,"It can be played on grass, clay or hard courts.",sport,,easy,no
+Did Brazil win the 2002 World Cup?,Yes,No,,,Yes,They beat Germany in the final.,sport,Brazil,medium,no
+Is tennis played on a court with a net?,Yes,No,,,Yes,"It can be played on grass, clay or hard courts.",sport,,easy,no
 Is Netflix a streaming service?,Yes,No,,,Yes,It began as a DVD rental service.,film-tv,United States,easy,no
-Is Toy Story an animated film?,TRUE,FALSE,,,TRUE,It was released in 1995.,film-tv,United States,easy,no
+Is Toy Story an animated film?,Yes,No,,,Yes,It was released in 1995.,film-tv,United States,easy,no
 Was Star Wars released in 1977?,Yes,No,,,Yes,It was directed by George Lucas.,film-tv,United States,medium,no
-Is Avatar directed by James Cameron?,TRUE,FALSE,,,TRUE,It was released in 2009.,film-tv,United States,easy,no
+Is Avatar directed by James Cameron?,Yes,No,,,Yes,It was released in 2009.,film-tv,United States,easy,no
 Is Google owned by Alphabet?,Yes,No,,,Yes,It became a subsidiary in 2015.,business,United States,medium,no
 Is Amazon the largest online retailer in the United States?,Yes,No,,,Yes,It holds the largest share.,business,United States,easy,no
-Is Toyota a Japanese company?,TRUE,FALSE,,,TRUE,It is based in Toyota City.,business,Japan,easy,no
+Is Toyota a Japanese company?,Yes,No,,,Yes,It is based in Toyota City.,business,Japan,easy,no
 Is IKEA founded in Sweden?,Yes,No,,,Yes,It was founded in 1943.,business,Sweden,easy,no
 Is the euro used in Germany?,Yes,No,,,Yes,It replaced the Deutsche Mark in 2002.,business,Germany,easy,no
-Is Python a popular programming language?,TRUE,FALSE,,,TRUE,It is widely used in data science.,technology,,easy,no
+Is Python a popular programming language?,Yes,No,,,Yes,It is widely used in data science.,technology,,easy,no
 Is the first iPhone released in 2007?,Yes,No,,,Yes,Steve Jobs unveiled it that January.,technology,United States,medium,no
 Is HTML a programming language?,Yes,No,,,No,It is a markup language.,technology,,medium,no
-Is Linux open source?,TRUE,FALSE,,,TRUE,Its source code is public.,technology,,easy,no
+Is Linux open source?,Yes,No,,,Yes,Its source code is public.,technology,,easy,no
 Does the word algorithm come from the name of a Persian mathematician?,Yes,No,,,Yes,It derives from al-Khwarizmi.,language,,hard,no
-Is Spanish an official language of the United Nations?,TRUE,FALSE,,,TRUE,"The six are Arabic, Chinese, English, French, Russian and Spanish.",language,,medium,no
+Is Spanish an official language of the United Nations?,Yes,No,,,Yes,"The six are Arabic, Chinese, English, French, Russian and Spanish.",language,,medium,no
 Is Mandarin a tonal language?,Yes,No,,,Yes,It has four main tones.,language,China,medium,no
 Is French an official language in Canada?,Yes,No,,,Yes,Canada is officially bilingual.,language,Canada,easy,no
-Is Portuguese spoken in Mozambique?,TRUE,FALSE,,,TRUE,It is the official language.,language,Mozambique,hard,no
-Is the United Nations headquartered in New York City?,TRUE,FALSE,,,TRUE,It sits on the East River.,politics,United States,easy,no
+Is Portuguese spoken in Mozambique?,Yes,No,,,Yes,It is the official language.,language,Mozambique,hard,no
+Is the United Nations headquartered in New York City?,Yes,No,,,Yes,It sits on the East River.,politics,United States,easy,no
 Is India a republic?,Yes,No,,,Yes,It became one in 1950.,politics,India,easy,no
 Is Japan's emperor the head of state?,Yes,No,,,Yes,His role is ceremonial.,politics,Japan,medium,no
-Is the Philippines a presidential republic?,TRUE,FALSE,,,TRUE,The president is both head of state and government.,politics,Philippines,easy,no
+Is the Philippines a presidential republic?,Yes,No,,,Yes,The president is both head of state and government.,politics,Philippines,easy,no
 Does the President of the Philippines serve one six-year term?,Yes,No,,,Yes,Re-election is not allowed.,politics,Philippines,medium,no
-Is the Philippine Senate composed of 24 members?,TRUE,FALSE,,,TRUE,Twelve are elected every three years.,politics,Philippines,medium,no
-Is Jose Rizal a Philippine national hero?,TRUE,FALSE,,,TRUE,He is the most recognised.,history,Philippines,easy,no
+Is the Philippine Senate composed of 24 members?,Yes,No,,,Yes,Twelve are elected every three years.,politics,Philippines,medium,no
+Is Jose Rizal a Philippine national hero?,Yes,No,,,Yes,He is the most recognised.,history,Philippines,easy,no
 Was Emilio Aguinaldo the first president of the Philippines?,Yes,No,,,Yes,He led the First Republic.,history,Philippines,easy,no
-Did Spain colonise the Philippines for over 300 years?,TRUE,FALSE,,,TRUE,From 1565 to 1898.,history,Philippines,easy,no
+Did Spain colonise the Philippines for over 300 years?,Yes,No,,,Yes,From 1565 to 1898.,history,Philippines,easy,no
 Did Japan occupy the Philippines during World War II?,Yes,No,,,Yes,From 1942 to 1945.,history,Philippines,easy,no
-"Was the Philippines independent on July 4, 1946?",TRUE,FALSE,,,TRUE,It gained independence from the United States.,history,Philippines,medium,no
+"Was the Philippines independent on July 4, 1946?",Yes,No,,,Yes,It gained independence from the United States.,history,Philippines,medium,no
 Is Philippine Independence Day celebrated on July 4?,Yes,No,,,No,It is celebrated on June 12.,history,Philippines,medium,no
 Is Mount Mayon in the Bicol region?,Yes,No,,,Yes,It is in Albay.,geography,Philippines,easy,no
-Is Palawan a province in the Philippines?,TRUE,FALSE,,,TRUE,Its capital is Puerto Princesa.,geography,Philippines,easy,no
+Is Palawan a province in the Philippines?,Yes,No,,,Yes,Its capital is Puerto Princesa.,geography,Philippines,easy,no
 Is Cebu in the Visayas?,Yes,No,,,Yes,It is a major Visayan province.,geography,Philippines,easy,no
-Is Davao in Mindanao?,TRUE,FALSE,,,TRUE,It is the largest city there.,geography,Philippines,easy,no
-Is adobo a Filipino dish?,TRUE,FALSE,,,TRUE,It is often called the unofficial national dish.,food,Philippines,easy,no
+Is Davao in Mindanao?,Yes,No,,,Yes,It is the largest city there.,geography,Philippines,easy,no
+Is adobo a Filipino dish?,Yes,No,,,Yes,It is often called the unofficial national dish.,food,Philippines,easy,no
 Is halo-halo a cold dessert?,Yes,No,,,Yes,Its name means mix-mix.,food,Philippines,easy,no
-Is balut a boiled duck egg with a developed embryo?,TRUE,FALSE,,,TRUE,It is a popular street food.,food,Philippines,medium,no
+Is balut a boiled duck egg with a developed embryo?,Yes,No,,,Yes,It is a popular street food.,food,Philippines,medium,no
 Is lechon roasted pig?,Yes,No,,,Yes,It is a festive dish.,food,Philippines,easy,no
-Is sinigang usually sour?,TRUE,FALSE,,,TRUE,It is soured with tamarind or other fruits.,food,Philippines,easy,no
+Is sinigang usually sour?,Yes,No,,,Yes,It is soured with tamarind or other fruits.,food,Philippines,easy,no
 Is jeepney a form of public transport in the Philippines?,Yes,No,,,Yes,It was made from army jeeps.,technology,Philippines,easy,no
-Is pandesal a bread roll?,TRUE,FALSE,,,TRUE,It is a Filipino breakfast staple.,food,Philippines,easy,no
+Is pandesal a bread roll?,Yes,No,,,Yes,It is a Filipino breakfast staple.,food,Philippines,easy,no
 Is the carabao the national animal of the Philippines?,Yes,No,,,Yes,It is a water buffalo.,science,Philippines,easy,no
-Is the Philippine eagle the national bird?,TRUE,FALSE,,,TRUE,It was declared in 1995.,science,Philippines,medium,no
+Is the Philippine eagle the national bird?,Yes,No,,,Yes,It was declared in 1995.,science,Philippines,medium,no
 Is the sampaguita the national flower of the Philippines?,Yes,No,,,Yes,It was declared in 1934.,science,Philippines,easy,no
-Is Tagalog a Philippine language?,TRUE,FALSE,,,TRUE,It is widely spoken in Luzon.,language,Philippines,easy,no
+Is Tagalog a Philippine language?,Yes,No,,,Yes,It is widely spoken in Luzon.,language,Philippines,easy,no
 Is the Philippines in Southeast Asia?,Yes,No,,,Yes,It is an archipelago nation.,geography,Philippines,easy,no
 Which Greek philosopher wrote The Republic?,Plato,Epicurus,Aristotle,Socrates,Plato,It describes an ideal city-state.,literature,Greece,medium,no
 Which ancient Greek historian is called the Father of History?,Herodotus,Xenophon,Plutarch,Thucydides,Herodotus,He wrote about the Greco-Persian Wars.,history,Greece,hard,no
