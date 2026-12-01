@@ -395,6 +395,14 @@ button.btn--primary:disabled {
 .qwrap { width: 100%; max-width: 660px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
 
 .qsheet { border-radius: var(--r-card); padding: 24px; }
+
+/* The match room's question card. This class lost every one of its rules in
+   the Liquid Glass rewrite — .qcard was replaced by .qsheet on the single
+   player screen, but match.html still used the old name, so the card kept
+   its background and radius from .card and had no padding whatsoever. The
+   question and the answers sat flush against the card edge. */
+.qcard { border-radius: var(--r-card); padding: 24px; }
+.qcard__glow { display: none; }
 .qtags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 13px; }
 .qtag {
   background: var(--fill); color: var(--muted);
@@ -614,7 +622,7 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 
   .split { gap: 12px; }
   .card--pad { padding: 16px; }
-  .qsheet { padding: 18px; }
+  .qsheet, .qcard { padding: 18px; }
   .option { padding: 13px 14px; font-size: 15.5px; }
   .option__tag { font-size: 11px; }
   .timer { width: 38px; height: 38px; }
