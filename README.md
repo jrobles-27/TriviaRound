@@ -44,6 +44,9 @@ docs/question-bank-brief.md  The spec those CSVs are written to
 
 tools/build_pages.py       Generates the indexable pages and sitemap.xml
 tools/import_questions.py  Loads a question CSV into Supabase
+tools/run_sql.py           Runs the SQL files against Supabase
+tools/serve.py             The local dev server, with caching off
+tools/version_assets.py    Stamps one cache-busting version on every page
 ```
 
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
@@ -110,10 +113,32 @@ Two things that look like style but are load-bearing:
   adds only once the page is visible. It starts at opacity 0, so without that
   gate a throttled background tab or a JS failure leaves the page blank.
 
-**Bump `?v=` on the CSS links in every page whenever you change a stylesheet**,
-or browsers will keep serving the old copy. It is currently `v=12`. The JS
-modules are not versioned; GitHub Pages serves them with a ten-minute cache, so
-a change shows up on its own shortly, or immediately on a hard refresh.
+## Releasing a change to assets
+
+**After changing anything under `assets/`, run this and commit the result:**
+
+```powershell
+python tools/version_assets.py --bump
+```
+
+It stamps one version number on every page — the CSS links, the `<script
+src>` entries, and an import map that rewrites every module URL. Currently
+`v=13`.
+
+The import map is the part that matters. ES modules import each other by
+relative path, so `?v=` on the `<script src>` alone would bust `play.js` and
+leave it pulling a cached `api.js`. A half-updated graph fails in stranger
+ways than a wholly stale one — and that is not hypothetical: removing the
+question timer deleted the `#clock` element, a browser holding the previous
+`play.js` ran `$('clock').textContent` against the new markup, and the page
+rendered nothing at all, with no error card, because the code that draws
+error cards had not run either.
+
+The map keys are relative, so the same markup works at `/` locally and at
+`/TriviaRound/` on Pages. Don't hand-edit the generated block.
+
+Locally, `tools/serve.py` sends `no-store` and ignores conditional requests,
+so the dev server never serves a stale file regardless.
 
 ## Artwork
 
