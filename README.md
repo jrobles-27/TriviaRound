@@ -34,6 +34,9 @@ supabase/match.sql     Rooms, live scoreboard, server-held clock
 supabase/content.sql   Archive, category and ranking reads
 supabase/admin.sql     Admin stats, moderation, question import
 supabase/country.sql   The country column, and the functions that carry it
+supabase/modes.sql     Random and Sprint: endless rounds, the sprint clock, records
+supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
+supabase/revoke-internals.sql  Closes the internal functions to clients
 supabase/cron.sql      Scheduled jobs (pg_cron)
 
 data/                  Question-bank CSVs
@@ -44,9 +47,19 @@ tools/import_questions.py  Loads a question CSV into Supabase
 ```
 
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
-`content.sql`, `admin.sql`, `country.sql`, `cron.sql`. Each leans on the ones
-before it, so the order matters. `tools/run_sql.py --all` does the first six
-in one go.
+`content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
+`revoke-internals.sql`, `cron.sql`. Each leans on the ones before it, so the
+order matters, and `revoke-internals.sql` must come after anything that
+creates or replaces a function.
+
+**Why that last one exists.** Postgres grants EXECUTE on a new function to
+PUBLIC, and every role inherits PUBLIC. So `revoke all on function f() from
+anon, authenticated` revokes a grant those roles never had and leaves the
+function wide open — it reads like a lock and is a no-op. Revoke from
+`public`. `create or replace` re-grants to PUBLIC every time, so rerun
+`revoke-internals.sql` after touching those functions, and check with
+`has_function_privilege('authenticated', oid, 'execute')` rather than reading
+the source.
 
 ## The theme
 
