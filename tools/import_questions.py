@@ -144,6 +144,32 @@ def to_question(raw: dict) -> tuple[dict | None, str | None]:
     }, None
 
 
+def fetch_secret_key(ref: str, pat: str) -> str:
+    """The project's service_role / secret key, via the Management API.
+
+    Saves having a second long-lived secret sitting in the environment. It is
+    held in memory for this run only.
+    """
+    url = f"https://api.supabase.com/v1/projects/{ref}/api-keys?reveal=true"
+    req = urllib.request.Request(
+        url, headers={"Authorization": f"Bearer {pat}", "Accept": "application/json"}
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=TIMEOUT) as resp:
+            keys = json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.HTTPError, urllib.error.URLError):
+        return ""
+
+    # Prefer the modern secret key, fall back to the legacy service_role JWT.
+    for wanted in ("secret", "service_role"):
+        for k in keys:
+            if (k.get("type") == wanted) or ((k.get("name") or "").lower() == wanted):
+                found = k.get("api_key") or k.get("secret") or k.get("key")
+                if found:
+                    return found
+    return ""
+
+
 def signature(prompt: str) -> frozenset:
     return frozenset(w for w in re.findall(r"[a-z0-9]+", prompt.lower()) if w not in STOP)
 
@@ -199,10 +225,22 @@ def main() -> int:
                     help="Write every near-duplicate pair to this CSV for review")
     args = ap.parse_args()
 
+    ref = (os.environ.get("SUPABASE_PROJECT_REF") or "").strip()
     base = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
+    if not base and ref:
+        base = f"https://{ref}.supabase.co"
+
     key = os.environ.get("SUPABASE_SERVICE_KEY") or ""
+    if not key and ref and os.environ.get("SUPABASE_PAT"):
+        # No service key set, but a management token can fetch one. It stays in
+        # this process — never printed, never written down.
+        key = fetch_secret_key(ref, os.environ["SUPABASE_PAT"].strip())
+        if key:
+            print("Using the project's secret key, fetched with SUPABASE_PAT.")
+
     if not args.dry_run and (not base or not key):
-        print("Set SUPABASE_URL and SUPABASE_SERVICE_KEY first. See the docstring.", file=sys.stderr)
+        print("Set SUPABASE_URL and SUPABASE_SERVICE_KEY, or SUPABASE_PROJECT_REF and "
+              "SUPABASE_PAT. See the docstring.", file=sys.stderr)
         return 2
     if not args.csv_path.exists():
         print(f"No such file: {args.csv_path}", file=sys.stderr)

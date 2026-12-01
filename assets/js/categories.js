@@ -44,7 +44,8 @@ async function listAll() {
     el('p', {
       class: 'qa__why',
       style: 'margin-top:26px',
-      text: 'Philippines is a tag rather than a category, so a question can be both History and Philippines.',
+      text: 'A question also records the country it is about, where it has one, '
+          + 'so a question can be both History and the Philippines.',
     })
   );
 }
