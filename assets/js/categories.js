@@ -1,4 +1,4 @@
-import { IS_DEMO, getCategories, categoryPage } from './api.js';
+﻿import { IS_DEMO, getCategories, categoryPage } from './api.js';
 import {
   $, el, clear, hueClass, paintAccount, showState, showError, renderQA, categoryIcon,
 } from './ui.js';
@@ -72,7 +72,7 @@ async function showCategory() {
     el('a', { class: 'btn', href: 'categories.html', text: 'All Categories' }),
     el('a', {
       class: 'btn btn--primary',
-      href: `play.html?mode=free&category=${encodeURIComponent(data.slug)}`,
+      href: `play.html?mode=random&category=${encodeURIComponent(data.slug)}`,
       text: 'Play This Category',
     })
   );
@@ -96,7 +96,7 @@ async function showCategory() {
       'Nothing here yet',
       'A question only appears once it has been used in a daily round, '
         + 'so today’s stay unspoiled.',
-      { href: `play.html?mode=free&category=${encodeURIComponent(data.slug)}`, label: 'Play It Anyway' },
+      { href: `play.html?mode=random&category=${encodeURIComponent(data.slug)}`, label: 'Play It Anyway' },
       'no-questions'
     );
   } else {

@@ -169,6 +169,16 @@ export const categoryPage = (slug, limit = 40) => rpc('category_page', { p_slug:
 export const allTimeLeaderboard = (limit = 25) => rpc('all_time_leaderboard', { p_limit: limit });
 export const myRank = () => rpc('my_rank');
 
+/* ---------- random and sprint ---------- */
+
+export const startRandom = (categorySlug = null) =>
+  rpc('start_random', { p_category: categorySlug });
+export const startSprint = (seconds = 60) => rpc('start_sprint', { p_seconds: seconds });
+export const nextQuestion = (attemptId, categorySlug = null) =>
+  rpc('next_question', { p_attempt_id: attemptId, p_category: categorySlug });
+export const finishSprint = (attemptId) => rpc('finish_sprint', { p_attempt_id: attemptId });
+export const myUnseenCount = () => rpc('my_unseen_count');
+
 /* ---------- match rooms ---------- */
 
 export const listRooms = () => rpc('list_rooms');

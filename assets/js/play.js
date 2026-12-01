@@ -1,23 +1,40 @@
-/* The question screen: one sheet, four answers, a row of dots.
-
-   There is no countdown. Nothing ends a question but answering it. Time is
-   still measured and sent, because the speed bonus is worth up to 40 points
-   over the first 30 seconds and nothing after — see submit_answer(). A clock
-   on screen made that a deadline; without one it is just a reward for knowing
-   the answer, and the breakdown after locking in says where the points came
-   from. */
+/* The question screen, for three modes.
+ *
+ *   daily   ten fixed questions, one attempt a day, progress dots, Lock In.
+ *   random  endless. A question you have never answered, then another. The
+ *           pill on the right counts down how much of the bank is new to you.
+ *   sprint  sixty seconds. Tapping an answer commits it and the next question
+ *           arrives on its own; there is no Lock In, because a confirm step
+ *           in a speed round is just a tax.
+ *
+ * Only Sprint has a clock, and the real one is the server's: start_sprint()
+ * writes attempts.ends_at and submit_answer() refuses anything later. What is
+ * drawn here is a readout of that deadline, not the authority for it.
+ *
+ * Daily and Random have no countdown at all. Time is still measured and sent,
+ * because a correct answer is worth 60 plus up to 40 that fades to nothing
+ * over 30 seconds — see submit_answer(). The breakdown after each answer says
+ * where the points came from, so the bonus is visible without a clock turning
+ * it into a deadline.
+ */
 
 import {
-  IS_DEMO, startDaily, startFreePlay, submitAnswer, finishAttempt, reportQuestion,
+  IS_DEMO, startDaily, startRandom, startSprint, nextQuestion, finishSprint,
+  submitAnswer, finishAttempt, reportQuestion,
 } from './api.js';
 import { $, el, clear, mascot, scene } from './ui.js';
 
-/** The window the speed bonus decays over, matching submit_answer(). */
 const BONUS_SECONDS = 30;
 const LETTERS = ['A', 'B', 'C', 'D'];
+const SPRINT_SECONDS = 60;
+/** How long the right/wrong colours stay up before sprint moves on. */
+const SPRINT_FEEDBACK_MS = 650;
 
 const params = new URLSearchParams(location.search);
-const mode = params.get('mode') === 'daily' ? 'daily' : 'free';
+const asked = params.get('mode');
+const mode = asked === 'daily' ? 'daily' : asked === 'sprint' ? 'sprint' : 'random';
+/** Random can be pinned to one category, from the Categories page. */
+const category = params.get('category') || null;
 
 const state = {
   attemptId: null,
@@ -30,26 +47,71 @@ const state = {
   picked: null,
   locked: false,
   startedAt: 0,
+  unseen: null,
+  endsAt: null,     // epoch ms, sprint only
+  clockTick: null,
+  personalBest: 0,
+  over: false,
 };
 
-/* ---------- progress dots ---------- */
+/* ---------- the bar across the top ---------- */
+
+function setMeta(text) {
+  const pill = $('meta');
+  pill.textContent = text ?? '';
+  pill.hidden = !text;
+}
 
 function paintDots() {
   const box = clear($('dots'));
-  const total = state.questions.length || 10;
 
-  for (let i = 0; i < total; i += 1) {
-    let cls = '';
-    if (i < state.index || (i === state.index && state.locked)) {
-      cls = state.results[i] === false ? 'is-no' : 'is-ok';
-    } else if (i === state.index) {
-      cls = 'is-now';
+  if (mode === 'daily') {
+    const total = state.questions.length || 10;
+    for (let i = 0; i < total; i += 1) {
+      let cls = '';
+      if (i < state.index || (i === state.index && state.locked)) {
+        cls = state.results[i] === false ? 'is-no' : 'is-ok';
+      } else if (i === state.index) {
+        cls = 'is-now';
+      }
+      box.append(el('i', { class: cls }));
     }
-    box.append(el('i', { class: cls }));
+    box.setAttribute('aria-label', `Today's round — question ${state.index + 1} of ${total}`);
+    return;
   }
 
-  const label = mode === 'daily' ? "Today's round" : 'Free play';
-  box.setAttribute('aria-label', `${label} — question ${state.index + 1} of ${total}`);
+  // Endless modes have nothing to draw ten dots for.
+  const label = mode === 'sprint'
+    ? `${state.correct} correct`
+    : `Question ${state.index + 1}`;
+  box.append(el('span', { style: 'font-size:13px;font-weight:600;color:var(--muted)', text: label }));
+  box.setAttribute('aria-label', label);
+}
+
+/* ---------- the sprint clock ---------- */
+
+function stopClock() {
+  if (state.clockTick) clearInterval(state.clockTick);
+  state.clockTick = null;
+}
+
+function tickClock() {
+  const left = Math.max(0, state.endsAt - Date.now());
+  const s = Math.ceil(left / 1000);
+  setMeta(`${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`);
+  if (left <= 0 && !state.over) {
+    stopClock();
+    endSprint();
+  }
+}
+
+function startClock(endsAtIso, serverNowIso) {
+  // Trust the gap the server reports, not this machine's clock.
+  const skew = serverNowIso ? Date.now() - Date.parse(serverNowIso) : 0;
+  state.endsAt = Date.parse(endsAtIso) + skew;
+  stopClock();
+  tickClock();
+  state.clockTick = setInterval(tickClock, 200);
 }
 
 /* ---------- a question ---------- */
@@ -59,7 +121,9 @@ function renderQuestion() {
   state.picked = null;
   state.locked = false;
 
-  document.title = `Question ${state.index + 1} — Trivia Round`;
+  document.title = mode === 'sprint'
+    ? 'Sprint — Trivia Round'
+    : `Question ${state.index + 1} — Trivia Round`;
 
   const tags = clear($('q-tags'));
   [q.category, q.country, ...(q.tags ?? [])].filter(Boolean).forEach((t) => {
@@ -81,12 +145,24 @@ function renderQuestion() {
   });
 
   const advance = $('advance');
-  advance.textContent = 'Lock In';
-  advance.disabled = true;
-  advance.onclick = () => lockIn(false);
+  if (mode === 'sprint') {
+    advance.hidden = true;
+  } else {
+    advance.hidden = false;
+    advance.textContent = 'Lock In';
+    advance.disabled = true;
+    advance.onclick = () => lockIn();
+  }
 
   paintDots();
+  if (mode === 'random') setMeta(unseenLabel());
   state.startedAt = performance.now();
+}
+
+function unseenLabel() {
+  if (!state.unseen) return '';
+  const { unseen, live } = state.unseen;
+  return unseen > 0 ? `${unseen.toLocaleString()} new` : `seen all ${live.toLocaleString()}`;
 }
 
 function pick(i) {
@@ -96,7 +172,10 @@ function pick(i) {
     node.classList.toggle('option--picked', n === i);
     node.setAttribute('aria-pressed', String(n === i));
   });
-  $('advance').disabled = false;
+
+  // Sprint commits on the tap. Everything else waits for Lock In.
+  if (mode === 'sprint') lockIn();
+  else $('advance').disabled = false;
 }
 
 async function lockIn() {
@@ -111,6 +190,11 @@ async function lockIn() {
   try {
     result = await submitAnswer(state.attemptId, q.id, choice, ms);
   } catch (err) {
+    // In a sprint this is usually the deadline, which is not an error.
+    if (mode === 'sprint' && /time is up/i.test(err?.message ?? '')) {
+      endSprint();
+      return;
+    }
     console.error(err);
     state.locked = false;
     return;
@@ -123,65 +207,103 @@ async function lockIn() {
     tag.textContent = '';
     if (n === result.correct_index) {
       node.classList.add('option--right');
-      tag.textContent = 'Correct';
+      if (mode !== 'sprint') tag.textContent = 'Correct';
     } else if (n === choice) {
       node.classList.add('option--wrong');
-      tag.textContent = 'Your answer';
+      if (mode !== 'sprint') tag.textContent = 'Your answer';
     }
   });
-
-  if (result.explanation) {
-    $('q-why-text').textContent = result.explanation;
-    $('q-why').hidden = false;
-  }
 
   state.results[state.index] = Boolean(result.is_correct);
   const points = result.points ?? 0;
   if (result.is_correct) {
     state.correct += 1;
     state.score += points;
+    if (state.unseen && state.unseen.unseen > 0) state.unseen.unseen -= 1;
   } else {
     state.missed += 1;
+    if (state.unseen && state.unseen.unseen > 0) state.unseen.unseen -= 1;
+  }
+
+  if (mode === 'sprint') {
+    paintDots();
+    setTimeout(() => { if (!state.over) advanceEndless(); }, SPRINT_FEEDBACK_MS);
+    return;
+  }
+
+  if (result.explanation) {
+    $('q-why-text').textContent = result.explanation;
+    $('q-why').hidden = false;
   }
 
   // Say where the points came from, since there is no clock to infer it from.
   // 60 is the flat part; anything above it was the speed bonus.
-  const gained = $('gained');
-  if (points > 0) {
+  if (points > 0 && mode !== 'random') {
     const bonus = points - 60;
-    gained.textContent = bonus > 0 ? `+${points}  ·  60 + ${bonus} speed` : `+${points}`;
-    gained.title = `Answered in ${(ms / 1000).toFixed(1)}s. The bonus fades to nothing over `
-                 + `${BONUS_SECONDS} seconds.`;
-  } else {
-    gained.textContent = '';
+    setMeta(bonus > 0 ? `+${points} · 60 + ${bonus} speed` : `+${points}`);
+  } else if (mode === 'random') {
+    setMeta(points > 0 ? `+${points} · ${unseenLabel()}` : unseenLabel());
   }
-  gained.hidden = points <= 0;
 
   $('score-line').textContent = `${state.score} points · ${state.correct} correct`;
   paintDots();
 
   const advance = $('advance');
-  const last = state.index === state.questions.length - 1;
+  const last = mode === 'daily' && state.index === state.questions.length - 1;
   advance.textContent = last ? 'Finish Round' : 'Next Question';
   advance.disabled = false;
-  advance.onclick = last ? finish : next;
+  advance.onclick = last ? finishDaily : advanceEndless;
 }
 
-function next() {
-  state.index += 1;
-  $('gained').hidden = true;
+/** Daily walks a fixed array; random and sprint ask the server for one more. */
+async function advanceEndless() {
+  if (state.over) return;
+
+  if (mode === 'daily') {
+    state.index += 1;
+    renderQuestion();
+    return;
+  }
+
+  let next;
+  try {
+    next = await nextQuestion(state.attemptId, mode === 'random' ? category : null);
+  } catch (err) {
+    console.error(err);
+    closeRound(
+      `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
+      + '<strong>Could not fetch the next question</strong>Try again in a moment.</div>'
+    );
+    return;
+  }
+
+  if (next.time_up) {
+    endSprint();
+    return;
+  }
+
+  state.questions.push((next.questions ?? [])[0]);
+  state.index = state.questions.length - 1;
   renderQuestion();
 }
 
-/* ---------- the end of a round ---------- */
+/* ---------- endings ---------- */
 
-/** Replaces the question, the answers and the footer with one result sheet. */
 function closeRound(html) {
+  stopClock();
+  state.over = true;
   const wrap = document.querySelector('.qwrap');
   wrap.innerHTML = `<section class="qsheet">${html}</section>`;
 }
 
-async function finish() {
+function resultButtons() {
+  return `<div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn--primary" href="index.html">Home</a>
+      <a class="btn" href="rankings.html">Rankings</a>
+    </div>`;
+}
+
+async function finishDaily() {
   try {
     await finishAttempt(state.attemptId);
   } catch (err) {
@@ -197,13 +319,63 @@ async function finish() {
       <div class="state__art">${mascot(mood, { size: 140 })}</div>
       <strong>${state.score} Points</strong>
       ${state.correct} of ${total} correct · ${pct}% accuracy
+      ${resultButtons()}
+    </div>`);
+
+  document.title = 'Round complete — Trivia Round';
+  setMeta(null);
+}
+
+async function endSprint() {
+  if (state.over) return;
+  stopClock();
+
+  let out;
+  try {
+    out = await finishSprint(state.attemptId);
+  } catch (err) {
+    console.error(err);
+    out = { correct: state.correct, answered: state.correct + state.missed,
+            personal_best: state.personalBest, is_record: false };
+  }
+
+  const mood = out.is_record ? 'cheer' : out.correct >= 8 ? 'happy' : 'idle';
+
+  closeRound(`
+    <div class="state">
+      <div class="state__art">${mascot(mood, { size: 140 })}</div>
+      <strong>${out.correct} correct in a minute</strong>
+      ${out.answered} answered${out.is_record ? '' : ` · your best is ${out.personal_best}`}
+      ${out.is_record
+        ? '<p style="margin:12px 0 0;font-size:15px;font-weight:650;color:var(--green)">'
+          + 'A new personal record.</p>'
+        : ''}
+      ${resultButtons()}
+    </div>`);
+
+  document.title = 'Sprint over — Trivia Round';
+  setMeta(null);
+}
+
+/** The daily is one attempt a day, which start_daily() already enforces. */
+function showSpentDaily(round) {
+  const total = (round.questions ?? []).length || 10;
+
+  closeRound(`
+    <div class="state">
+      <div class="state__art">${mascot('happy', { size: 140 })}</div>
+      <strong>${round.score ?? 0} Points</strong>
+      You answered ${round.answered ?? total} of ${total} today
+      <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">
+        Everyone gets the same ten, once. The next round opens at midnight in Manila.
+      </p>
       <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a class="btn btn--primary" href="index.html">Home</a>
+        <a class="btn btn--primary" href="play.html?mode=random">Play Random</a>
         <a class="btn" href="rankings.html">Rankings</a>
       </div>
     </div>`);
 
-  document.title = 'Round complete — Trivia Round';
+  document.title = "Today's round is done — Trivia Round";
 }
 
 /* ---------- report ---------- */
@@ -249,71 +421,38 @@ function initReport() {
 
 /* ---------- boot ---------- */
 
-/**
- * The daily is one attempt a day, which the database already enforces —
- * start_daily() hands back the attempt you already have. This is the screen
- * for that, instead of silently replaying a round you cannot score again.
- *
- * It shows the score and how many you answered, which is all start_daily()
- * returns. A per-question review needs an RPC that can send correct_index for
- * your own finished attempt; there isn't one yet.
- */
-function showSpentDaily(round) {
-  const total = (round.questions ?? []).length || 10;
-
-  closeRound(`
-    <div class="state">
-      <div class="state__art">${mascot('happy', { size: 140 })}</div>
-      <strong>${round.score ?? 0} Points</strong>
-      You answered ${round.answered ?? total} of ${total} today
-      <p style="margin:14px 0 0;font-size:14px;color:var(--muted)">
-        Everyone gets the same ten, once. The next round opens at midnight in Manila.
-      </p>
-      <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-        <a class="btn btn--primary" href="play.html?mode=free">Keep Playing</a>
-        <a class="btn" href="rankings.html">Rankings</a>
-      </div>
-    </div>`);
-
-  document.title = "Today's round is done — Trivia Round";
-}
-
 async function main() {
   initReport();
 
   let round;
   try {
-    round = mode === 'daily'
-      ? await startDaily()
-      : await startFreePlay(params.get('category'), 10);
+    if (mode === 'daily') round = await startDaily();
+    else if (mode === 'sprint') round = await startSprint(SPRINT_SECONDS);
+    else round = await startRandom(category);
   } catch (err) {
     console.error(err);
 
-    // 28000 is the signed-out case from start_daily / start_free_play. Telling
-    // someone to "try again in a moment" when they need an account is useless.
+    // 28000 is the signed-out case. Telling someone to "try again in a
+    // moment" when they need an account is useless.
     const needsAccount = err?.code === '28000' || /sign in/i.test(err?.message ?? '');
 
-    if (needsAccount) {
-      closeRound(
-        `<div class="state"><div class="state__art">${mascot('idle', { size: 140 })}</div>`
+    closeRound(needsAccount
+      ? `<div class="state"><div class="state__art">${mascot('idle', { size: 140 })}</div>`
         + '<strong>Sign in to play</strong>'
         + 'Rounds are tied to an account so your streak and score are kept.'
         + '<div style="margin-top:24px"><a class="btn btn--primary" href="index.html">'
         + 'Back to Home</a></div></div>'
-      );
-    } else {
-      closeRound(
-        `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
+      : `<div class="state"><div class="state__art">${mascot('think', { size: 140 })}</div>`
         + `<strong>Could not start the round</strong>${
           IS_DEMO ? 'Add your Supabase keys in assets/js/config.js.' : 'Try again in a moment.'
-        }</div>`
-      );
-    }
+        }</div>`);
     return;
   }
 
   state.attemptId = round.attempt_id;
   state.questions = round.questions ?? [];
+  state.unseen = round.seen ?? null;
+  state.personalBest = round.personal_best ?? 0;
 
   if (!state.questions.length) {
     closeRound(
@@ -323,20 +462,27 @@ async function main() {
     return;
   }
 
-  if (mode === 'daily' && round.finished) {
-    showSpentDaily(round);
-    return;
+  if (mode === 'daily') {
+    if (round.finished) {
+      showSpentDaily(round);
+      return;
+    }
+    // Part-way through: pick up at the first unanswered question rather than
+    // starting over. Answers go in order, so the count is the index.
+    const answered = Math.min(round.answered ?? 0, state.questions.length - 1);
+    state.index = answered;
+    state.score = round.score ?? 0;
+    state.results = new Array(answered).fill(true);
+    if (answered > 0) {
+      $('score-line').textContent = `${state.score} points · resumed at ${answered + 1}`;
+    }
   }
 
-  // Part-way through: pick up at the first unanswered question rather than
-  // starting over. Answers go in order, so the count is the index.
-  const answered = Math.min(round.answered ?? 0, state.questions.length - 1);
-  state.index = answered;
-  state.score = round.score ?? 0;
-  state.correct = 0;
-  state.results = new Array(answered).fill(true);
-  if (answered > 0) {
-    $('score-line').textContent = `${state.score} points · resumed at ${answered + 1}`;
+  if (mode === 'sprint') {
+    $('score-line').textContent = state.personalBest
+      ? `Personal record: ${state.personalBest}`
+      : 'No record yet — set one';
+    startClock(round.ends_at, round.server_now);
   }
 
   renderQuestion();
