@@ -34,6 +34,7 @@ supabase/match.sql     Rooms, live scoreboard, server-held clock
 supabase/content.sql   Archive, category and ranking reads
 supabase/admin.sql     Admin stats, moderation, question import
 supabase/country.sql   The country column, and the functions that carry it
+supabase/cron.sql      Scheduled jobs (pg_cron)
 
 data/                  Question-bank CSVs
 docs/question-bank-brief.md  The spec those CSVs are written to
@@ -42,9 +43,10 @@ tools/build_pages.py       Generates the indexable pages and sitemap.xml
 tools/import_questions.py  Loads a question CSV into Supabase
 ```
 
-Run the six SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
-`content.sql`, `admin.sql`, `country.sql`. The last one depends on the
-others, so the order matters.
+Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
+`content.sql`, `admin.sql`, `country.sql`, `cron.sql`. Each leans on the ones
+before it, so the order matters. `tools/run_sql.py --all` does the first six
+in one go.
 
 ## The theme
 

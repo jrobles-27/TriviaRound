@@ -4,11 +4,15 @@ Do these in order. Steps 1–9 get the game running on your machine with the
 real question bank behind it; 10–15 put it on the internet. Nothing after
 step 1 is hard to undo.
 
-**Where things stand, 1 December.** Steps 1–12 are done. The site is live at
+**Where things stand, 1 December.** Steps 1–13 are done. The site is live at
 <https://jrobles-27.github.io/TriviaRound/>, reading 4,850 questions from
-Supabase, with the leaderboard working. What is left: **sign in once on the
-live site** (step 12), the **cron job** (13), and the **SEO pages** (14–15),
-which cannot produce anything until the game has run a few days.
+Supabase, with the leaderboard working and tomorrow's round already built.
+What is left: **sign in once on the live site**, and the **SEO pages**
+(14–15), which cannot produce anything until the game has run a few days.
+
+One known gap, not a step: **`sweep_rooms()` is never called.** No client
+calls it and no job runs it, so an abandoned match room is never reset and
+stays occupied. It needs either a cron entry or a call from `match.js`.
 
 ---
 
@@ -294,18 +298,25 @@ Pages origin has not, and it is the one thing a real visitor hits first.
 
 ---
 
-## 13. Build tomorrow's round ahead of time
+## 13. Build tomorrow's round ahead of time — done
 
-`build_daily_set()` creates a day's questions on the first request, so nothing
-breaks without this. It just means one unlucky player waits an extra moment at
-midnight.
-
-Supabase → Integrations → Cron → new job, daily at **15:50 UTC** (23:50
-Manila):
+`pg_cron` 1.6.4 is enabled and job 1, `build-tomorrows-round`, is active on
+`50 15 * * *` — 15:50 UTC, which is 23:50 Manila. It runs:
 
 ```sql
 select public.build_daily_set((now() at time zone 'Asia/Manila')::date + 1);
 ```
+
+The job is checked into `supabase/cron.sql`, so a rebuilt project gets it
+back. Running that file twice is safe; it unschedules by name first.
+
+Proved by running the command by hand: **2 December's round exists**, ten
+questions, none of them from the original seed 25 — the first round drawn
+from the full bank.
+
+This was never load-bearing. `build_daily_set()` creates a day's questions on
+first request regardless; the job only means the first player after midnight
+is not the one who waits.
 
 ---
 
