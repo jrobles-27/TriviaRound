@@ -27,6 +27,8 @@ function fillForm(p) {
   $('acct-note').textContent = p.role === 'admin'
     ? 'You are an administrator.'
     : 'Signed in with Google.';
+  // Saying so and giving no way there is the same as not saying it.
+  $('admin-link').hidden = p.role !== 'admin';
 }
 
 /**
