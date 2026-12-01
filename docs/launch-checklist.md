@@ -4,10 +4,9 @@ Do these in order. Steps 1–9 get the game running on your machine with the
 real question bank behind it; 10–15 put it on the internet. Nothing after
 step 1 is hard to undo.
 
-**Where things stand, 1 December.** Steps 1–5 and 8 are done, and 9 is half
-done. The one thing waiting on you is **step 6: sign in with Google on
-<http://localhost:8000>**. Nothing below it can be checked until a profile
-row exists — not the admin panel, not a single round of the game.
+**Where things stand, 1 December.** Steps 1–8 are done. What is left before
+the site goes up is **step 9: play one round and open the admin panel**, then
+10–15 to publish.
 
 ---
 
@@ -151,17 +150,28 @@ work.
 
 ---
 
-## 7. Make yourself an admin — tell me when you have signed in
+## 7. Make yourself an admin — done
 
-Once your profile row exists, I run:
+Signing in created the profile `jrob` / JRob, and it is now `role = 'admin'`.
+`admin.html` should open for you. Every admin function re-checks `is_admin()`
+inside Postgres, so hiding the page was only ever cosmetic; the real barrier
+is that row.
 
-```sql
-update public.profiles set role = 'admin' where id = '<your user id>';
-```
+One consequence worth knowing: as an admin you **can** read the `questions`
+table, answers included, because the policy on it is `is_admin()`. That is
+deliberate — the admin panel needs it — but it means your account is not a
+fair test of whether answers leak. Checked separately with an ordinary
+player's identity:
 
-Without it, `admin.html` stays shut — every admin function re-checks
-`is_admin()` inside Postgres, so hiding the page is cosmetic and the real
-barrier is in the database.
+| | ordinary player | signed-out visitor |
+| --- | --- | --- |
+| questions | 0 | 0 |
+| answers | 0 | — |
+| attempts | 0 | — |
+| categories | 15 | 15 |
+| rooms | 12 | — |
+
+Zero questions readable, which is the whole basis of the anti-cheat design.
 
 ---
 
