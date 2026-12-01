@@ -1,0 +1,193 @@
+kept_line,kept_question,skipped_line,skipped_question,shared_answer,category
+9,Which mountain is the highest peak in the Philippines?,3026,Which is the highest mountain in the Philippines?,Mount Apo,geography
+23,Which Australian city hosted the 1956 Summer Olympics?,3379,Which city hosted the 1956 Summer Olympics?,Melbourne,sport
+24,Which Asian city hosted the 1964 Summer Olympics?,3377,Which city hosted the 1964 Summer Olympics?,Tokyo,sport
+28,Which Spanish city hosted the 1992 Summer Olympics?,3367,Which city hosted the 1992 Summer Olympics?,Barcelona,sport
+40,What is the only even prime number?,2793,Which is the only even prime number?,2,mathematics
+53,Which band released the 1973 album The Dark Side of the Moon?,3291,Which rock band released the album The Dark Side of the Moon?,Pink Floyd,music
+59,Which Filipino director made the 1975 film Maynila: Sa mga Kuko ng Liwanag?,3080,Which Filipino director made Maynila: Sa mga Kuko ng Liwanag?,Lino Brocka,film-tv
+71,What does the abbreviation CPU stand for in computing?,735,What does the abbreviation CPU stand for?,Central Processing Unit,technology
+76,What is the decimal value of the binary number 1010?,2527,What is the decimal value of binary 1010?,10,mathematics
+85,Who wrote the Spanish novel Don Quixote?,1050,Who wrote the novel Don Quixote?,Miguel de Cervantes,literature
+93,How many chambers does a healthy human heart have?,1122,How many chambers does the human heart have?,Four,health-body
+94,Which vitamin can the skin make when exposed to sunlight?,730,Which vitamin does the skin make when exposed to sunlight?,Vitamin D,health-body
+97,Which blood type is called the universal donor for red blood cells?,2709,Which blood type is the universal donor for red cells?,O negative,health-body
+125,Which Philippine city is nicknamed the Queen City of the South?,3037,Which Philippine city is called the Queen City of the South?,Cebu City,geography
+125,Which Philippine city is nicknamed the Queen City of the South?,4502,Which Philippine city is known as the Queen City of the South?,Cebu City,geography
+134,Who was the first president of the First Philippine Republic?,2931,Which Philippine president was the first president of the Republic?,Emilio Aguinaldo,history
+136,In which year did the Berlin Wall fall?,1658,Which year did the Berlin Wall fall?,1989,history
+145,What is the approximate boiling point of water at sea level in degrees Celsius?,3561,What is the boiling point of water at sea level in Celsius?,100,science
+145,What is the approximate boiling point of water at sea level in degrees Celsius?,4934,What is the boiling point of water at sea level in degrees Celsius?,100,science
+147,What is the name of the galaxy that contains our solar system?,4927,Which galaxy contains our solar system?,Milky Way,science
+152,What is the value of pi rounded to two decimal places?,2774,What is the value of pi to two decimal places?,3.14,mathematics
+161,Which Swiss mathematician introduced the notation f(x) for functions?,2850,Which Swiss mathematician introduced the notation f(x)?,Leonhard Euler,mathematics
+170,Which treaty formally ended World War I with Germany in 1919?,4119,Which treaty ended World War I with Germany?,Treaty of Versailles,history
+177,In which year did the RMS Titanic sink?,1299,Which year did the Titanic sink?,1912,history
+194,Who directed the 1994 film Pulp Fiction?,1473,Who directed the film Pulp Fiction?,Quentin Tarantino,film-tv
+194,Who directed the 1994 film Pulp Fiction?,4666,Who directed Pulp Fiction in 1994?,Quentin Tarantino,film-tv
+195,Which Walt Disney animated film features the song Let It Go?,1154,Which Disney animated film features the song Let It Go?,Frozen,film-tv
+199,Who directed the 1997 film Titanic?,4665,Who directed Titanic in 1997?,James Cameron,film-tv
+201,Which fruit is the main ingredient of guacamole?,4828,What is the main ingredient of guacamole?,Avocado,food
+208,"What was the name of the first artificial Earth satellite, launched in 1957?",1309,What is the name of the first artificial satellite launched in 1957?,Sputnik 1,technology
+212,Which Swedish company is known for its flat-pack furniture?,1441,Which Swedish company is known for flat-pack furniture?,IKEA,business
+212,Which Swedish company is known for its flat-pack furniture?,4724,Which Swedish company sells flat-pack furniture?,IKEA,business
+217,Which alphabet is used to write Russian?,4297,Which alphabet is used for Russian?,Cyrillic,language
+230,What is the smallest bone in the human body?,2718,Which is the smallest bone in the human body?,Stapes,health-body
+230,What is the smallest bone in the human body?,4625,What is the smallest bone in the body?,Stapes,health-body
+231,Which organ filters the blood and produces urine?,731,Which organ filters waste from the blood and produces urine?,Kidney,health-body
+231,Which organ filters the blood and produces urine?,2694,Which organ filters blood and produces urine?,Kidney,health-body
+234,Which art movement is Claude Monet most associated with?,4561,Which art movement is Claude Monet associated with?,Impressionism,art-design
+237,Which Spanish architect designed the Sagrada Familia in Barcelona?,4573,Which Spanish architect designed the Sagrada Familia?,Antoni Gaudi,art-design
+244,Who is the Filipino boxer who won world titles in eight weight divisions?,723,Which Filipino boxer won world titles in eight weight divisions?,Manny Pacquiao,sport
+246,Which sport uses the terms birdie and eagle?,3433,"Which sport uses the terms birdie, eagle and bogey?",Golf,sport
+261,What is the main semiconductor material used to make computer chips?,2562,Which element is the main material used to make computer chips?,Silicon,technology
+266,Which economist wrote The Wealth of Nations in 1776?,2596,Which economist wrote The Wealth of Nations?,Adam Smith,business
+276,"Which British economist wrote The General Theory of Employment, Interest and Money in 1936?",2597,"Which economist wrote The General Theory of Employment, Interest and Money?",John Maynard Keynes,business
+283,What is the name of the lower house of the German parliament?,4393,What is the name of the German parliament's lower house?,Bundestag,politics
+314,What is absolute zero on the Celsius scale?,3564,What is absolute zero in Celsius?,-273.15,science
+329,What is the capital of New Zealand?,4402,Which city is the capital of New Zealand?,Wellington,geography
+345,Which script is used to write Hindi?,4299,Which script is used for Hindi?,Devanagari,language
+357,Which Ilocano epic tells the story of the hero Lam-ang?,2991,Which Ilocano epic tells the story of Lam-ang?,Biag ni Lam-ang,literature
+362,Which Russian composer wrote the ballet The Rite of Spring?,3276,Which Russian composer wrote The Rite of Spring?,Igor Stravinsky,music
+371,What is the derivative of x squared with respect to x?,2812,What is the derivative of x squared?,2x,mathematics
+376,What is the sum of the whole numbers from 1 to 10?,2830,What is the sum of the numbers 1 to 10?,55,mathematics
+384,Which 1494 treaty divided newly found lands between Spain and Portugal?,4198,Which treaty divided newly found lands between Spain and Portugal in 1494?,Treaty of Tordesillas,history
+397,Who was the first president of the Commonwealth of the Philippines?,4453,Who was the first president of the Philippines under the Commonwealth?,Manuel L. Quezon,history
+404,Which Filipino actor was nicknamed the King of Comedy?,4703,Which Filipino actor is known as the King of Comedy?,Dolphy,film-tv
+410,Who painted The Birth of Venus?,2467,Which artist painted The Birth of Venus?,Sandro Botticelli,art-design
+431,What is the Philippine national flower?,3667,Which Philippine flower is the national flower?,Sampaguita,science
+432,What is the Philippine national tree?,3666,Which Philippine tree is the national tree?,Narra,science
+450,Which international court sits in The Hague and decides disputes between states?,2962,Which international court sits in The Hague and settles disputes between states?,International Court of Justice,politics
+460,Which author created the detective Sherlock Holmes?,3745,Which author created Sherlock Holmes?,Arthur Conan Doyle,literature
+489,Which fuel is the main component of natural gas?,3615,Which gas is the main component of natural gas?,Methane,science
+500,Which planet is closest to the Sun?,1199,What is the closest planet to the Sun?,Mercury,science
+503,Which Italian city is home to the Uffizi Gallery?,1776,Which Italian city is the home of the Uffizi Gallery?,Florence,art-design
+509,Which pop artist is famous for his Campbell's Soup Cans paintings?,1077,Which American pop artist is famous for his Campbell's Soup Cans?,Andy Warhol,art-design
+516,Which Italian composer wrote the opera La Traviata?,3270,Which Italian composer wrote La Traviata?,Giuseppe Verdi,music
+518,Which genre of music originated in Jamaica in the late 1960s?,1414,Which genre originated in Jamaica in the late 1960s?,Reggae,music
+519,Which French composer wrote the piano piece Clair de Lune?,3273,Which French composer wrote Clair de Lune?,Claude Debussy,music
+521,Which Filipino singer is nicknamed Asia's Songbird?,5002,Which Filipino singer is known as the Asia's Songbird?,Regine Velasquez,music
+538,What is the Filipino word for friend?,3127,Which Filipino word means friend?,Kaibigan,language
+543,What is the figure of speech that compares two things using like or as?,1382,What is a figure of speech comparing two things using like or as?,Simile,language
+551,Which Filipino actress was nicknamed the Superstar of Philippine cinema?,807,Which Filipino actress is known as the Superstar of Philippine cinema?,Nora Aunor,film-tv
+553,Which Filipino director made the 2015 film Heneral Luna?,1239,Which Filipino director made the film Heneral Luna in 2015?,Jerrold Tarog,film-tv
+559,Is the Philippines a founding member of ASEAN?,1895,Is the Philippines a member of ASEAN?,TRUE,politics
+573,Which of these is NOT an additive primary colour of light?,1937,Which of these is NOT a primary colour of light?,Yellow,art-design
+605,In which city is the headquarters of the United Nations?,4385,Where is the headquarters of the United Nations?,New York City,politics
+614,Which German company makes the Beetle car?,4725,Which German company makes the Beetle?,Volkswagen,business
+622,What is the approximate normal human body temperature in degrees Celsius?,4634,What is the normal human body temperature in degrees Celsius?,37,health-body
+626,What is the SI unit of electric current?,4930,What is the unit of electric current?,Ampere,science
+670,Which Philippine city is nicknamed the City of Pines?,4503,Which Philippine city is called the City of Pines?,Baguio,geography
+681,What is the Filipino word for sun?,3136,Which Filipino word means sun?,Araw,language
+690,How long is the term of a member of the Philippine House of Representatives?,2942,What is the term of a Philippine member of the House of Representatives?,Three years,politics
+696,"Which company developed the 4004, the first commercial microprocessor, in 1971?",1421,"Which company developed the first commercial microprocessor, the 4004?",Intel,technology
+699,What is the main language spoken in Brazil?,887,Which language is spoken in Brazil?,Portuguese,language
+724,Which Filipina weightlifter won the first Olympic gold medal for the Philippines in 2021?,3060,Which Filipina weightlifter won the Philippines' first Olympic gold in 2021?,Hidilyn Diaz,sport
+726,What is the name for a number divisible only by 1 and itself?,4906,What is the name of a number divisible only by 1 and itself?,Prime number,mathematics
+728,Which famous Greek mathematician is known for a theorem about right triangles?,4914,Which Greek mathematician is known for the theorem about right triangles?,Pythagoras,mathematics
+731,Which organ filters waste from the blood and produces urine?,2694,Which organ filters blood and produces urine?,Kidney,health-body
+769,What is the term for a general rise in prices over time?,2580,What term describes a general rise in prices over time?,Inflation,business
+769,What is the term for a general rise in prices over time?,4755,What is the term for a rise in general prices over time?,Inflation,business
+780,What is the standard voting age in most countries?,2950,What is the voting age in most countries?,18,politics
+799,Who directed the 1993 film Jurassic Park?,4664,Who directed Jurassic Park in 1993?,Steven Spielberg,film-tv
+804,Who directed the Lord of the Rings film trilogy?,1480,Who directed the Lord of the Rings trilogy?,Peter Jackson,film-tv
+806,Which Filipino TV network is known as the Kapamilya network?,3105,Which Filipino network is called the Kapamilya network?,ABS-CBN,film-tv
+810,Which animated film features a toy cowboy named Woody?,4660,Which film features a toy cowboy named Woody?,Toy Story,film-tv
+848,Which is the fastest land animal?,3644,Which animal is the fastest land animal?,Cheetah,science
+875,What is the capital city of Egypt?,4420,Which city is the capital of Egypt?,Cairo,geography
+879,What is the capital city of Malaysia?,4408,Which city is the capital of Malaysia?,Kuala Lumpur,geography
+880,What is the capital city of Singapore?,4411,Which city is the capital of Singapore?,Singapore,geography
+885,What is the capital city of Greece?,4444,Which city is the capital of Greece?,Athens,geography
+913,Who is the author of the Chronicles of Narnia?,3729,Which author wrote The Chronicles of Narnia?,C. S. Lewis,literature
+925,Which Philippine city is known as the Pearl of the Orient?,4506,Which Philippine city is called the Pearl of the Orient?,Manila,geography
+943,Which Philippine city is known as the Walled City?,3686,Which Philippine walled city is in Manila?,Intramuros,history
+951,Which Philippine festival features smiling masks in Bacolod?,3047,Which festival in Bacolod features smiling masks?,MassKara,history
+998,Which city is home to the Colosseum?,1638,Which Italian city is home to the Colosseum?,Rome,history
+1010,How many faces does a regular tetrahedron have?,2770,How many faces does a tetrahedron have?,4,mathematics
+1019,What is the result of 2 to the power of 5?,4889,What is 2 to the power of 5?,32,mathematics
+1070,Which American singer was known as the King of Rock and Roll?,4995,Which American singer is known as the King of Rock and Roll?,Elvis Presley,music
+1074,Who painted the Sistine Chapel ceiling?,2466,Which artist painted the ceiling of the Sistine Chapel?,Michelangelo,art-design
+1079,Which museum in Paris houses the Mona Lisa?,2482,Which museum houses the Mona Lisa?,The Louvre,art-design
+1087,Which programming language is used to style web pages?,4808,Which programming language is used mostly to style web pages?,CSS,technology
+1108,Which vegetable is the main ingredient of sauerkraut?,4830,What is the main ingredient of sauerkraut?,Cabbage,food
+1118,Which organ of the body produces insulin?,2695,Which organ produces insulin?,Pancreas,health-body
+1119,What is the human body's largest bone?,2717,Which is the largest bone in the human body?,Femur,health-body
+1146,Who was the British Prime Minister during most of World War II?,2916,Which British prime minister led during most of World War II?,Winston Churchill,history
+1165,Which vitamin deficiency causes rickets in children?,2705,Which vitamin deficiency causes rickets?,Vitamin D,health-body
+1174,Which blood type is known as the universal recipient?,2710,Which blood type is the universal recipient?,AB positive,health-body
+1175,What organ is affected by hepatitis?,2734,Which organ is most affected by hepatitis?,Liver,health-body
+1189,Which force keeps planets in orbit around the Sun?,4928,What force keeps the planets in orbit around the Sun?,Gravity,science
+1205,Which Filipino hero is known for his novel Noli Me Tangere?,2988,Which Filipino hero wrote the novel Noli Me Tangere?,Jose Rizal,literature
+1221,What is the Filipino word for thank you?,3111,Which Filipino word means thank you?,Salamat,language
+1242,Which Filipino band sang the 1990s hit Ang Huling El Bimbo?,5004,Which Filipino band sang Ang Huling El Bimbo?,Eraserheads,music
+1283,Which Indian leader led the nonviolent movement for independence from Britain?,2924,Which Indian leader led the nonviolent independence movement?,Mahatma Gandhi,history
+1329,What is the largest bird in the world by weight?,4960,Which is the largest bird in the world?,Ostrich,science
+1356,Which Italian city is known for its canals and gondolas?,4590,Which Italian city has canals and gondolas?,Venice,geography
+1360,Which art movement is associated with Salvador Dali?,2428,Which art movement is Salvador Dali associated with?,Surrealism,art-design
+1402,Which composer wrote Swan Lake?,4994,Which Russian composer wrote Swan Lake?,Pyotr Tchaikovsky,music
+1438,Which company was founded in 1998 by Larry Page and Sergey Brin?,4721,Which company was founded by Larry Page and Sergey Brin in 1998?,Google,business
+1438,Which company was founded in 1998 by Larry Page and Sergey Brin?,2634,Which company was founded by Larry Page and Sergey Brin?,Google,business
+1441,Which Swedish company is known for flat-pack furniture?,4724,Which Swedish company sells flat-pack furniture?,IKEA,business
+1475,Which actor played Forrest Gump?,4675,Who played Forrest Gump?,Tom Hanks,film-tv
+1479,Who directed Jurassic Park?,4664,Who directed Jurassic Park in 1993?,Steven Spielberg,film-tv
+1482,Which TV show features a chemistry teacher turned drug maker named Walter White?,4693,Which TV show features a chemistry teacher turned drug maker?,Breaking Bad,film-tv
+1497,Which country has won the most Olympic gold medals in history?,3464,Which country has won the most Olympic gold medals in swimming?,United States,sport
+1531,What is the largest freshwater lake in the Philippines?,3028,Which is the largest lake in the Philippines?,Laguna de Bay,geography
+1547,Which Philippine city is called the Summer Capital of the Philippines?,3036,Which Philippine city is called the Summer Capital?,Baguio,geography
+1583,What is the value of the square root of 81?,4887,What is the square root of 81?,9,mathematics
+1604,"What is the next number in the pattern 1, 4, 9, 16?",4881,"What is the next number in the sequence 1, 4, 9, 16?",25,mathematics
+1627,Which bone is the longest in the human body?,4624,What is the longest bone in the body?,Femur,health-body
+1680,Which US city is the capital of the United States?,4376,Which city is the capital of the United States?,"Washington, D.C.",politics
+1718,What is the capital of the Czech Republic?,4441,Which city is the capital of the Czech Republic?,Prague,geography
+1797,Which Filipino band is known for the hit Kisapmata?,3092,Which Filipino band is known for Kisapmata?,Rivermaya,music
+1802,Which traditional Filipino instrument is a bamboo jaw harp?,5008,Which Filipino traditional instrument is a bamboo jaw harp?,Kubing,music
+1816,Which Italian composer wrote La Boheme?,3271,Which Italian composer wrote La Boheme and Tosca?,Giacomo Puccini,music
+1825,Which singer released the album 1989 in 2014?,3300,Which singer released the album 1989?,Taylor Swift,music
+1830,Which rock band is known for the album The Dark Side of the Moon?,3291,Which rock band released the album The Dark Side of the Moon?,Pink Floyd,music
+1837,Which director made the film Pan's Labyrinth?,3199,Which director made Pan's Labyrinth?,Guillermo del Toro,film-tv
+1838,Which director made the film Seven Samurai?,3190,Which director made Seven Samurai?,Akira Kurosawa,film-tv
+1847,Which TV show features the Dunder Mifflin paper company?,3237,Which TV series features the Dunder Mifflin paper company?,The Office,film-tv
+1856,Which Pixar film features a robot named WALL-E?,4662,Which film features a robot named WALL-E?,WALL-E,film-tv
+1859,Which Filipino director won the Golden Lion at Venice in 2016 with The Woman Who Left?,3079,Which Filipino director won the Golden Lion at Venice in 2016 for The Woman Who Left?,Lav Diaz,film-tv
+1859,Which Filipino director won the Golden Lion at Venice in 2016 with The Woman Who Left?,4714,Which Filipino director won the Golden Lion at Venice for The Woman Who Left?,Lav Diaz,film-tv
+1872,Which Filipino comedian is known as the King of Comedy?,3712,Which Filipino comedian is called the King of Comedy?,Dolphy,film-tv
+1877,"Which Philippine telecom company is the largest, led by PLDT?",2646,Which Philippine telecom company is led by PLDT?,PLDT,business
+1990,Which Dutch artist painted Sunflowers?,4563,Which artist painted Sunflowers?,Vincent van Gogh,art-design
+2131,Which planet is the hottest in the solar system?,4926,Which is the hottest planet in the solar system?,Venus,science
+2144,What is the molecule that carries genetic information in most organisms?,4949,Which molecule carries genetic information?,DNA,science
+2462,Which artist painted Water Lilies series?,4562,Which artist painted Water Lilies?,Claude Monet,art-design
+2483,Which museum houses the Venus de Milo?,4566,Which museum in Paris houses the Venus de Milo?,The Louvre,art-design
+2531,Which company makes the Windows operating system?,4786,What is the name of the company that makes the Windows operating system?,Microsoft,technology
+2577,What is a payment made to shareholders from profit called?,4773,What is the term for a payment made to shareholders from profit?,Dividend,business
+2580,What term describes a general rise in prices over time?,4755,What is the term for a rise in general prices over time?,Inflation,business
+2581,What term describes a general fall in prices over time?,4756,What is the term for a fall in general prices over time?,Deflation,business
+2633,Which company was founded by Mark Zuckerberg?,4719,Which company was founded by Mark Zuckerberg in 2004?,Facebook,business
+2634,Which company was founded by Larry Page and Sergey Brin?,4721,Which company was founded by Larry Page and Sergey Brin in 1998?,Google,business
+2635,Which company was founded by Bill Gates and Paul Allen?,4717,Which company founded by Bill Gates and Paul Allen began in 1975?,Microsoft,business
+2673,Which currency is used in South Korea?,4736,What is the currency of South Korea?,Won,business
+2675,Which currency is used in South Africa?,4746,What is the currency of South Africa?,Rand,business
+2681,Which currency is used in Saudi Arabia?,4750,What is the currency of Saudi Arabia?,Riyal,business
+2718,Which is the smallest bone in the human body?,4625,What is the smallest bone in the body?,Stapes,health-body
+2842,Who is the Greek mathematician known for The Elements?,4913,Which Greek mathematician wrote the Elements?,Euclid,mathematics
+2844,Which mathematician proved Fermat's Last Theorem in 1994?,4918,Which British mathematician proved Fermat's Last Theorem in 1994?,Andrew Wiles,mathematics
+2915,Which US president was the first to live in the White House?,4147,Which US president was the first to live in the White House in Washington?,John Adams,politics
+2939,How many senators are in the Philippine Senate?,4458,How many senators does the Philippine Senate have?,24,politics
+2946,Which Philippine agency conducts elections?,4466,Which Philippine government agency conducts elections?,Commission on Elections,politics
+2950,What is the voting age in most countries?,4383,What is the minimum voting age in most countries?,18,politics
+3003,Which Filipino general was known as the Boy General?,4481,Which Filipino general is called the Boy General?,Gregorio del Pilar,history
+3037,Which Philippine city is called the Queen City of the South?,4502,Which Philippine city is known as the Queen City of the South?,Cebu City,geography
+3045,Which festival in Baguio celebrates flowers?,4603,Which Baguio festival celebrates flowers?,Panagbenga,history
+3079,Which Filipino director won the Golden Lion at Venice in 2016 for The Woman Who Left?,4714,Which Filipino director won the Golden Lion at Venice for The Woman Who Left?,Lav Diaz,film-tv
+3090,Which Filipino band is known for the song Ang Huling El Bimbo?,5004,Which Filipino band sang Ang Huling El Bimbo?,Eraserheads,music
+3096,Which Filipino composer created the Philippine national anthem Lupang Hinirang's music?,5006,Which Filipino composer wrote the national anthem Lupang Hinirang's music?,Julian Felipe,music
+3100,Which 1982 Filipino film features a miracle in a village?,4706,Which 1982 Filipino film by Ishmael Bernal features a miracle in a village?,Himala,film-tv
+3220,Which actress played Rose in Titanic?,4676,Who played Rose in Titanic?,Kate Winslet,film-tv
+3307,Which Colombian singer released Hips Don't Lie?,5001,Which Colombian singer is known for Hips Don't Lie?,Shakira,music
+3321,Which instrument is the largest in the string family of the orchestra?,4985,Which instrument is the largest of the string family?,Double bass,music
+3561,What is the boiling point of water at sea level in Celsius?,4934,What is the boiling point of water at sea level in degrees Celsius?,100,science
+3597,Which two scientists described the DNA double helix in 1953?,4950,Which scientists described the double helix structure of DNA in 1953?,Watson and Crick,science
+3647,Which animal is the largest land animal?,4961,Which is the largest land animal?,African elephant,science
+3663,Which Philippine animal is known as the national bird?,4968,Which Philippine bird is the national bird?,Philippine eagle,science
+3687,Which Philippine district in Manila is the oldest Chinatown in the world?,4491,Which district of Manila is the oldest Chinatown in the world?,Binondo,art-design
+3951,What is the name for the vitamin found in citrus fruits?,4630,Which vitamin is found in citrus fruits?,Vitamin C,health-body
+4217,Which ancient Greek mathematician proved a theorem about right triangles?,4914,Which Greek mathematician is known for the theorem about right triangles?,Pythagoras,history

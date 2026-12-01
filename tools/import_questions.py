@@ -195,6 +195,8 @@ def main() -> int:
     ap.add_argument("--keep-duplicates", action="store_true",
                     help="Import near-identical questions instead of skipping them")
     ap.add_argument("--duplicate-threshold", type=float, default=0.72)
+    ap.add_argument("--dupes-out", type=Path,
+                    help="Write every near-duplicate pair to this CSV for review")
     args = ap.parse_args()
 
     base = (os.environ.get("SUPABASE_URL") or "").rstrip("/")
@@ -218,6 +220,7 @@ def main() -> int:
         else:
             if args.status:
                 q["status"] = args.status
+            q["_line"] = n  # for the duplicate report; stripped before sending
             good.append(q)
 
     if rejected:
@@ -229,8 +232,22 @@ def main() -> int:
 
     # Near-identical questions
     skipped_dupes = 0
+    pairs = find_duplicates(good, args.duplicate_threshold) if (
+        not args.keep_duplicates or args.dupes_out) else []
+
+    if args.dupes_out:
+        with args.dupes_out.open("w", encoding="utf-8", newline="") as f:
+            w = csv.writer(f)
+            w.writerow(["kept_line", "kept_question", "skipped_line",
+                        "skipped_question", "shared_answer", "category"])
+            for i, j in pairs:
+                w.writerow([good[i]["_line"], good[i]["prompt"],
+                            good[j]["_line"], good[j]["prompt"],
+                            good[i]["options"][good[i]["correct_index"]],
+                            good[i]["category"]])
+        print(f"\nWrote {len(pairs)} near-duplicate pairs to {args.dupes_out}")
+
     if not args.keep_duplicates:
-        pairs = find_duplicates(good, args.duplicate_threshold)
         drop = set()
         for i, j in pairs:
             if i not in drop:
@@ -288,6 +305,7 @@ def main() -> int:
         row = dict(q)
         row["category_id"] = by_slug.get(q["category"]) or by_name[q["category"]]
         row.pop("category")
+        row.pop("_line", None)
         payload_rows.append(row)
 
     print(f"\nImporting {len(payload_rows)} questions in batches of {args.batch}…")
