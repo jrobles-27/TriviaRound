@@ -37,7 +37,7 @@ function roomCard(r) {
   return el('div', { class: 'card card--pad' }, [
     el('div', { class: 'card__head', style: 'margin-bottom:12px' }, [
       el('span', { class: 'card__title', text: `Room ${r.code}` }),
-      el('span', { class: 'card__meta' }),
+      el('span', { class: 'card__meta', text: r.locked ? 'Private' : '' }),
       badge,
     ]),
     el('p', {
@@ -49,7 +49,9 @@ function roomCard(r) {
     el('a', {
       class: 'btn' + (disabled ? '' : ' btn--primary'),
       href: disabled ? '#' : `match.html?room=${r.id}`,
-      text: disabled ? 'Unavailable' : r.players === 0 ? 'Open and Host' : 'Join',
+      text: disabled ? 'Unavailable'
+        : r.players === 0 ? 'Open and Host'
+        : r.locked ? 'Join with Password' : 'Join',
       'aria-disabled': disabled ? 'true' : null,
       onclick: disabled ? (e) => e.preventDefault() : null,
     }),
@@ -106,8 +108,8 @@ async function renderLobby() {
       el('span', { class: 'card__meta', text: free.length ? `${free.length} rooms free` : 'All rooms busy' }),
     ]),
     el('p', { class: 'qa__why', style: 'margin-bottom:14px' },
-      ['You pick the length, the clock and the categories, then share the room '
-       + 'code. Up to ten players.']),
+      ['You pick the length, the clock, the categories and a password if you '
+       + 'want it private. Up to ten players, and two to start.']),
     free.length
       ? el('a', { class: 'btn btn--primary', href: `match.html?room=${free[0].id}`,
                   text: 'Create Room' })
@@ -140,6 +142,47 @@ async function startLobby() {
   await renderLobby();
   live.unsub = await subscribeLobby(() => renderLobby());
   live.poll = setInterval(renderLobby, 6000);
+}
+
+/* ------------------------------------------------------ private rooms */
+
+/**
+ * Ask for a room's password and resolve with what was typed. Rendered where
+ * the lobby was, because that is where the player came from and where the
+ * way out belongs.
+ */
+function askPassword(note) {
+  return new Promise((resolve) => {
+    const input = el('input', {
+      class: 'input', id: 'room-pass', type: 'password', maxlength: '40',
+      autocomplete: 'off', placeholder: 'Room password',
+    });
+    const send = () => resolve(input.value);
+
+    clear($('lobby')).append(
+      el('section', { class: 'card card--pad', style: 'max-width:420px' }, [
+        el('div', { class: 'card__head', style: 'margin-bottom:10px' }, [
+          el('span', { class: 'card__title', text: 'Private Room' }),
+        ]),
+        el('p', { class: 'qa__why', style: 'margin-bottom:14px', text: note }),
+        el('div', { class: 'field' }, [input]),
+        el('div', { style: 'display:flex;gap:10px;flex-wrap:wrap' }, [
+          el('button', { type: 'button', class: 'btn btn--primary', text: 'Join Room',
+                         onclick: send }),
+          el('a', { class: 'btn', href: 'match.html', text: 'Back to Rooms' }),
+        ]),
+      ])
+    );
+
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') send(); });
+    input.focus();
+  });
+}
+
+/** Milliseconds until the round actually begins; 0 once it has. */
+function startsIn(s) {
+  if (!s || s.status !== 'playing' || !s.starts_at) return 0;
+  return Math.max(0, Date.parse(s.starts_at) - Date.now());
 }
 
 /* -------------------------------------------------------------- room */
@@ -333,8 +376,13 @@ async function maybeAdvance(s, left) {
 function render(s) {
   live.state = s;
 
+  // The round is started but not running: the ten seconds between the host
+  // pressing the button and question one.
+  const pre = startsIn(s) > 0;
+
   $('eyebrow').textContent = `Room ${s.code}`;
   $('title').textContent =
+    pre ? 'Get Ready' :
     s.status === 'playing' ? `Question ${s.index + 1} of ${s.total}` :
     s.status === 'finished' ? 'Round Complete' : 'Waiting Room';
 
@@ -350,20 +398,36 @@ function render(s) {
   renderPlayers(s);
 
   // The header clock only belongs there while a question is running.
-  show('head-timer', s.status === 'playing');
-  show('head-side', s.status !== 'playing');
+  show('head-timer', s.status === 'playing' && !pre);
+  show('head-side', s.status !== 'playing' || pre);
 
   show('setup', s.status === 'open' && s.is_host);
   show('waiting', s.status === 'open' && !s.is_host);
-  show('game', s.status === 'playing');
+  show('countdown', pre);
+  show('game', s.status === 'playing' && !pre);
   show('done', s.status === 'finished');
+
+  if (pre) {
+    $('count-note').textContent =
+      `${s.players.length} players · ${s.total} questions · ${s.seconds_per_question}s each`;
+  }
+
+  if (s.status === 'open' && s.is_host) {
+    // A match against nobody is not a match, and start_room() refuses one.
+    // Saying so beats letting the host press the button and read an error.
+    const enough = s.players.length >= 2;
+    $('start').disabled = !enough;
+    $('start-note').textContent = enough
+      ? '' : `Waiting for one more player — share room ${s.code}.`;
+    $('setup-note').textContent = s.locked ? 'You are the host · private' : 'You are the host';
+  }
 
   if (s.status === 'open' && !s.is_host) {
     $('waiting-note').textContent =
       `The host is setting up ${s.question_count} questions at ${s.seconds_per_question} seconds each.`;
   }
 
-  if (s.status === 'playing' && s.index !== live.renderedIndex) {
+  if (s.status === 'playing' && !pre && s.index !== live.renderedIndex) {
     renderQuestion(s);
   }
 
@@ -454,20 +518,28 @@ async function refresh() {
 }
 
 async function startRoomView() {
+  // Join first, with the lobby still showing: a private room asks for its
+  // password there. 28P01 is join_room's way of saying the password is
+  // missing or wrong — anything else is a real failure.
+  let pass = null;
+  for (;;) {
+    try {
+      await joinRoom(roomId, pass);
+      break;
+    } catch (err) {
+      if (err?.code !== '28P01') {
+        showState($('lobby'), 'Could not join', err.message, {
+          href: 'match.html',
+          label: 'Back to Rooms',
+        });
+        return;
+      }
+      pass = await askPassword(err.message);
+    }
+  }
+
   $('lobby').hidden = true;
   $('room').hidden = false;
-
-  try {
-    await joinRoom(roomId);
-  } catch (err) {
-    showState($('lobby'), 'Could not join', err.message, {
-      href: 'match.html',
-      label: 'Back to Rooms',
-    });
-    $('lobby').hidden = false;
-    $('room').hidden = true;
-    return;
-  }
 
   clear($('head-actions')).append(
     el('a', { class: 'btn', href: 'match.html', text: 'All Rooms' })
@@ -510,10 +582,21 @@ async function startRoomView() {
     saveConfig();
   });
 
+  // Only the hash of the password is stored, so there is nothing to read back
+  // into the field. Sending null leaves the room's password alone — which is
+  // what every category toggle does — and '' takes the lock off.
+  let passTouched = false;
+  $('qpass').addEventListener('input', () => { passTouched = true; });
+
   const saveConfig = async () => {
     try {
       await configureRoom(roomId, Number($('qcount').value), Number($('qsecs').value),
-        [...chosenCats]);
+        [...chosenCats], passTouched ? $('qpass').value.trim() : null);
+      if (passTouched) {
+        $('pass-note').textContent = $('qpass').value.trim()
+          ? 'Players need this password to join.'
+          : 'Anyone can join.';
+      }
     } catch (err) {
       console.error(err);
     }
@@ -534,6 +617,7 @@ async function startRoomView() {
 
   $('qcount').addEventListener('change', saveConfig);
   $('qsecs').addEventListener('change', saveConfig);
+  $('qpass').addEventListener('change', saveConfig);
 
   $('leave').addEventListener('click', async () => {
     try {
@@ -549,9 +633,25 @@ async function startRoomView() {
   live.unsub = await subscribeRoom(roomId, () => refresh());
   live.poll = setInterval(refresh, 2500);
   live.tick = setInterval(() => {
-    if (!live.state) return;
-    const left = paintTimer(live.state);
-    maybeAdvance(live.state, left);
+    const s = live.state;
+    if (!s) return;
+
+    const until = startsIn(s);
+    if (until > 0) {
+      $('count-num').textContent = String(Math.ceil(until / 1000));
+      return;
+    }
+
+    // The countdown has just run out. room_state() withheld the question
+    // while it ran, so ask for it now rather than waiting up to 2.5s for the
+    // next poll. Keyed on the timestamp, so this fires once per round.
+    if (s.starts_at && live.pulledFor !== s.starts_at) {
+      live.pulledFor = s.starts_at;
+      refresh();
+      return;
+    }
+
+    maybeAdvance(s, paintTimer(s));
   }, 250);
 }
 

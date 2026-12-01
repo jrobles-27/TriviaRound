@@ -133,6 +133,20 @@ a.pill:hover, button.pill:hover { text-decoration: none; }
 .nav__links a:hover { text-decoration: none; background: var(--fill-2); color: var(--text); }
 .nav__links a[aria-current='page'] { color: var(--text); background: var(--fill); font-weight: 600; }
 
+/* Six tabs need 477px and a 768px window gives the links 403px, so adding
+   Contribute wrapped the bar onto two rows between the phone breakpoint and
+   about 840px. The wordmark is the one thing in the bar that repeats what
+   the page already says, so it is what goes; the mark still links home. */
+@media (min-width: 768px) and (max-width: 900px) {
+  .brand__name { display: none; }
+}
+
+/* Same trade on a phone: the notification bell made the bar 41px too wide at
+   375px, and it wrapped onto a second row of its own. */
+@media (max-width: 430px) {
+  .brand__name { display: none; }
+}
+
 .nav__end { display: flex; align-items: center; gap: 7px; }
 
 /* The menu button only exists on narrow screens; the links are always there
@@ -403,6 +417,17 @@ button.btn--primary:disabled {
    question and the answers sat flush against the card edge. */
 .qcard { border-radius: var(--r-card); padding: 24px; }
 .qcard__glow { display: none; }
+
+/* The ten-second countdown between the host starting the round and question
+   one. Big enough to read across a room, since that is where the other nine
+   players are. */
+.countnum {
+  display: block;
+  font-size: 76px; font-weight: 800; line-height: 1;
+  letter-spacing: -.04em; color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 14px;
+}
 .qtags { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 13px; }
 .qtag {
   background: var(--fill); color: var(--muted);
@@ -536,6 +561,129 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 .prose h2 { font-size: 21px; font-weight: 740; letter-spacing: -0.028em; margin: 28px 0 9px; }
 .prose p { margin: 0 0 13px; font-size: 16px; line-height: 1.62; color: var(--text-soft); }
 .prose ul { margin: 0 0 13px; padding-left: 20px; color: var(--text-soft); font-size: 16px; line-height: 1.68; }
+
+/* ---------- notification bell ---------- */
+
+/* Hangs off .nav__end, which is positioned for it (the nav itself is static
+   on a phone). Opaque, unlike the other glass: the nav's own
+   backdrop-filter stops a nested one from blurring anything, so at glass
+   strength the page title behind reads straight through the panel's text. */
+.nav__end { position: relative; }
+.bellpop {
+  position: absolute; top: calc(100% + 12px); right: 0; z-index: 30;
+  width: min(340px, calc(100vw - 32px));
+  border-radius: var(--r-md);
+  background: #FFFFFF;
+  /* Chrome draws the content behind a backdrop-filtered box faintly through
+     it even when the box is opaque, so the page title ghosted through. */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 4px 0 14px;
+  text-align: left;
+}
+:root[data-theme='dark'] .bellpop { background: #1E1E26; }
+.bellpop--static,
+:root[data-theme='dark'] .bellpop--static {
+  position: static; width: 100%; max-width: 440px; padding-bottom: 6px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+}
+.bellpop__app {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 16px; border-bottom: 1px solid var(--sep);
+  font-size: 14.5px; color: var(--text);
+}
+.bellpop__icon { width: 30px; height: 30px; flex: none; border-radius: 8px; }
+.bellpop__row {
+  display: flex; align-items: center; gap: 11px; padding: 12px 16px 6px;
+  font-size: 14.5px; font-weight: 550; color: var(--text); cursor: pointer;
+}
+.bellpop__row svg { flex: none; color: var(--icon); }
+.bellpop__row span { flex: 1; min-width: 0; }
+.bellpop__note { margin: 4px 16px 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.bellpop__link { display: block; margin: 10px 16px 0; font-size: 13.5px; font-weight: 550; }
+
+/* An iOS-style switch on a real checkbox, so it keeps keyboard and screen
+   reader behaviour for free. */
+.switch {
+  -webkit-appearance: none; appearance: none; margin: 0; flex: none;
+  position: relative; width: 46px; height: 28px; border-radius: 980px;
+  background: var(--fill); cursor: pointer; transition: background 0.18s ease;
+}
+.switch::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 24px; height: 24px; border-radius: 50%; background: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22); transition: transform 0.18s ease;
+}
+.switch:checked { background: var(--green); }
+.switch:checked::after { transform: translateX(18px); }
+.switch:disabled { cursor: default; }
+.switch:disabled:not(:checked) { opacity: 0.5; }
+.bellpop--static .switch:disabled { opacity: 1; }
+
+/* ---------- install guide ---------- */
+
+.install__quote { color: var(--orange); }
+.install__lead { margin: 12px 0 0; max-width: 60ch; font-size: 16.5px; line-height: 1.55; color: var(--text-soft); }
+.install { display: flex; flex-direction: column; gap: 34px; max-width: 780px; padding: 8px 8px 0; }
+
+.istep { display: grid; grid-template-columns: 42px minmax(0, 1fr); column-gap: 16px; row-gap: 6px; }
+.istep > :not(.istep__n) { grid-column: 2; }
+.istep__n {
+  grid-row: 1 / span 3; width: 42px; height: 42px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--glass-strong); box-shadow: var(--glass-edge), var(--glass-shadow);
+  font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text-soft);
+}
+.istep__title { margin: 7px 0 0; font-size: 22px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.2; }
+.istep__text { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--text-soft); }
+.istep__art { margin-top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+
+.mockbar {
+  display: flex; align-items: center; gap: 10px; padding: 16px;
+  border-radius: var(--r-md); width: 100%; max-width: 520px; color: var(--text);
+}
+.mockbar__circle,
+.mockbar__url {
+  height: 50px; display: flex; align-items: center; justify-content: center;
+  border-radius: 980px; background: var(--glass-strong);
+  box-shadow: inset 0 0 0 1px var(--sep);
+}
+.mockbar__circle { width: 50px; flex: none; }
+.mockbar__url { flex: 1; min-width: 0; gap: 12px; padding: 0 16px; }
+.mockbar__url b {
+  flex: 1; min-width: 0; text-align: center; font-size: 15.5px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.mockmenus { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; max-width: 620px; }
+.mockmenu { margin: 0; }
+.mockmenu__sheet { border-radius: var(--r-md); overflow: hidden; }
+.mockmenu__row {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px;
+  font-size: 15.5px; font-weight: 500; color: var(--text);
+}
+.mockmenu__row + .mockmenu__row { border-top: 1px solid var(--sep); }
+.mockmenu__row--on { background: var(--fill); font-weight: 600; }
+.mockmenu figcaption { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.mockmenu--mine figcaption { color: var(--text); }
+.mockmenu--mine figcaption::after { content: ' · your phone'; color: var(--orange); }
+
+.install__fine { margin: 0; font-size: 13.5px; color: var(--muted); max-width: 64ch; line-height: 1.5; }
+
+@media (max-width: 560px) {
+  .mockmenus { grid-template-columns: minmax(0, 1fr); }
+  .istep { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; }
+  .istep__n { width: 36px; height: 36px; font-size: 12.5px; }
+  .istep__title { margin-top: 4px; font-size: 20px; }
+  .mockbar { padding: 10px; gap: 7px; }
+  .mockbar__circle, .mockbar__url { height: 42px; }
+  .mockbar__circle { width: 42px; }
+  .mockbar__url { padding: 0 12px; gap: 8px; }
+  .mockbar__url svg:last-child { display: none; }
+  .mockbar__url b { font-size: 14px; }
+}
 
 /* ---------- footer ---------- */
 

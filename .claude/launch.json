@@ -6,6 +6,12 @@
       "runtimeExecutable": "python",
       "runtimeArgs": ["tools/serve.py", "8000"],
       "port": 8000
+    },
+    {
+      "name": "trivia-round-alt",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["tools/serve.py", "8010"],
+      "port": 8010
     }
   ]
 }

@@ -84,6 +84,11 @@ def layout(*, title, description, canonical, base, body, extra_head="") -> str:
 <meta name="theme-color" content="#0E0D16" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="#F5F4FA" media="(prefers-color-scheme: light)">
 <link rel="icon" href="{base}assets/img/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="{base}manifest.webmanifest">
+<link rel="apple-touch-icon" href="{base}assets/img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Trivia Round">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <script>
   (function () {{
     try {{

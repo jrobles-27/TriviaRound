@@ -98,6 +98,11 @@ function initNav() {
 
 initNav();
 
+/* The service worker and the notification bell. Loaded dynamically and
+   allowed to fail: every page runs this file, and nothing in push.js is worth
+   losing the theme toggle or the menu over. */
+import('./push.js').catch((err) => console.warn('Notifications unavailable:', err));
+
 /* The staggered entrance starts at opacity 0, so it only runs once the page
    is genuinely visible. A background tab throttles animations, and content
    that waits on an animation it never gets would stay invisible. */

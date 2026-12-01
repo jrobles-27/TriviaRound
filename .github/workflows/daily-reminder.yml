@@ -1,0 +1,47 @@
+# Sends the daily-round reminder to phones that turned notifications on.
+#
+# Needs three repository secrets (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_URL          https://<ref>.supabase.co
+#   SUPABASE_SERVICE_KEY  the service_role key
+#   VAPID_PRIVATE_KEY     private_key from tools/vapid_keys.py
+#
+# GitHub runs scheduled jobs late by a few minutes, sometimes more, and turns
+# them off in a public repository after 60 days with no commits. Run it by
+# hand from the Actions tab to test, or to switch it back on.
+
+name: Daily reminder
+
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 08:00 Manila (UTC+8)
+  workflow_dispatch:
+    inputs:
+      everyone:
+        description: "Test: send to every subscriber, ignoring who has played"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pywebpush==2.5.0
+      - name: Send
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+        run: |
+          if [ "${{ inputs.everyone }}" = "true" ]; then
+            python tools/send_push.py --everyone --title "Trivia Round" --body "Notifications are working."
+          else
+            python tools/send_push.py
+          fi

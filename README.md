@@ -37,10 +37,20 @@ supabase/country.sql   The country column, and the functions that carry it
 supabase/modes.sql     Random and Sprint: endless rounds, the sprint clock, records
 supabase/profile.sql   Profile fields, player and site statistics, the four boards
 supabase/match-rules.sql  The match clock decides; host picks categories
+supabase/room-recycle.sql  A finished room goes back in the pool after 2 minutes
+supabase/fix-room-state.sql  room_state() writes a heartbeat, so it cannot be STABLE
+supabase/match-private.sql  Room passwords, two players minimum, 10s countdown
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/revoke-internals.sql  Closes the internal functions to clients
 supabase/cron.sql      Scheduled jobs (pg_cron)
+supabase/push.sql      Push subscriptions, and who gets today's reminder
+
+install.html           How to add the site to a phone's home screen
+manifest.webmanifest   What makes the site installable: name, icons, standalone
+sw.js                  Service worker: shows notifications, opens the tapped page
+assets/js/push.js      Registers sw.js, the nav bell and its notification switch
+.github/workflows/daily-reminder.yml  Sends the reminder at 08:00 Manila
 
 data/                  Question-bank CSVs
 docs/question-bank-brief.md  The spec those CSVs are written to
@@ -48,13 +58,16 @@ docs/question-bank-brief.md  The spec those CSVs are written to
 tools/build_pages.py       Generates the indexable pages and sitemap.xml
 tools/import_questions.py  Loads a question CSV into Supabase
 tools/run_sql.py           Runs the SQL files against Supabase
+tools/send_push.py         Sends the daily reminder (run by GitHub Actions)
+tools/vapid_keys.py        Makes the key pair that signs push notifications
 tools/serve.py             The local dev server, with caching off
 tools/version_assets.py    Stamps one cache-busting version on every page
 ```
 
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
-`profile.sql`, `match-rules.sql`, `contribute.sql`, `revoke-internals.sql`,
+`profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
+`match-private.sql`, `contribute.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
@@ -409,6 +422,50 @@ earlier date.** That rule lives in `published_question_ids()` in the database,
 not in the script, so the generator cannot leak today's answers even by mistake.
 Which is the whole point: the archive gives Google several hundred pages of
 genuine Q&A while the live game stays unspoiled.
+
+## Home screen app and notifications
+
+It is not an app-store app. `manifest.webmanifest` and `sw.js` make the site
+installable, so a phone can add it to the home screen, where it opens full
+screen with no browser bar. `install.html` (footer: Get the App) walks people
+through it.
+
+Notifications are the reason to do that. On iPhone and iPad, web push only
+exists for a site opened from the home screen (iOS 16.4+); in a Safari tab
+there is no push at all, and the bell says so instead of offering a switch
+that cannot work. Android Chrome can do it from a tab too.
+
+**How it fits together.**
+
+- `push.js` adds a bell to the nav. Its switch asks permission, subscribes
+  with the public VAPID key from `config.js`, and saves the subscription
+  through `save_push_subscription()`.
+- `push_subscriptions` has no policies; only the two player functions and
+  the two sender functions touch it.
+- `.github/workflows/daily-reminder.yml` runs `tools/send_push.py` at 08:00
+  Manila. `push_targets()` picks who is subscribed, not reminded today, and has
+  not started today's daily round. Subscriptions the push service reports as
+  gone (404/410) are deleted.
+- `sw.js` shows the notification and opens the daily round when it is tapped.
+  It caches nothing, deliberately: `version_assets.py` already handles
+  caching, and a second copy of the site in a service worker cache is exactly
+  the stale-half-of-the-graph failure that script exists to prevent.
+
+**Setup, once.**
+
+1. Keys: `python tools/vapid_keys.py` writes `~/.triviaround/vapid.json`
+   (outside the repo) and prints the public key, which goes in `config.js` as
+   `VAPID_PUBLIC_KEY`. Already done; do not regenerate, as new keys orphan
+   every existing subscription.
+2. Database: run `supabase/push.sql`.
+3. GitHub: repository → Settings → Secrets and variables → Actions → add
+   `SUPABASE_URL`, `SUPABASE_SERVICE_KEY` and `VAPID_PRIVATE_KEY` (the
+   `private_key` value from `vapid.json`).
+4. Test: Actions → Daily reminder → Run workflow, tick "send to every
+   subscriber".
+
+GitHub turns scheduled workflows off in a public repository after 60 days
+without a commit. Running it by hand switches it back on.
 
 ## Scoring
 

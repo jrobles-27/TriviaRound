@@ -12,4 +12,11 @@ export const SUPABASE_ANON_KEY = 'sb_publishable_qWjHjsP3OYGKttc4QYbqDg_bhgIDjrf
    Works unchanged on localhost and on GitHub Pages. */
 export const REDIRECT_URL = window.location.origin + window.location.pathname;
 
-export const isConfigured = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+/* Push notifications. The public half of the VAPID key pair made by
+   tools/vapid_keys.py — public by design, like the anon key. The private half
+   lives only in the GitHub secret VAPID_PRIVATE_KEY. Changing this key orphans
+   every existing subscription, so make it once. Leave it empty to hide the
+   notification switch entirely. */
+export const VAPID_PUBLIC_KEY = 'BEMffuryrz_na02Y-tcLEdGyYRivY9ebfBBWoDa6-8O4gdxkwTOQ2Mv9MlHpgaoNwBVW9AXmc5NpAXRaeap9utk';
+
+export const isConfigured =Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);

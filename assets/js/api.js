@@ -202,6 +202,19 @@ export async function mySuggestions() {
   return data ?? [];
 }
 
+/* ---------- push notifications ---------- */
+
+/** Stores this device's push subscription against the signed-in player. */
+export const savePushSubscription = (sub) =>
+  rpc('save_push_subscription', {
+    p_endpoint: sub.endpoint,
+    p_p256dh: sub.keys?.p256dh,
+    p_auth: sub.keys?.auth,
+    p_user_agent: navigator.userAgent.slice(0, 300),
+  });
+export const deletePushSubscription = (endpoint) =>
+  rpc('delete_push_subscription', { p_endpoint: endpoint });
+
 /* ---------- the four boards ---------- */
 
 export const dailyAllTime = (limit = 25) => rpc('daily_all_time', { p_limit: limit });
@@ -213,11 +226,18 @@ export const sprintLeaderboard = (limit = 25) => rpc('sprint_leaderboard', { p_l
 export const listRooms = () => rpc('list_rooms');
 /** Resets rooms whose players have all left, or that finished long ago. */
 export const sweepRooms = () => rpc('sweep_rooms');
-export const joinRoom = (roomId) => rpc('join_room', { p_room_id: roomId });
+/** Throws with code 28P01 when the room has a password and this one is wrong. */
+export const joinRoom = (roomId, password = null) =>
+  rpc('join_room', { p_room_id: roomId, p_password: password });
 export const leaveRoom = (roomId) => rpc('leave_room', { p_room_id: roomId });
-export const configureRoom = (roomId, questions, seconds, categories = []) =>
+/**
+ * A null password leaves the room's as it is, so the host can change the
+ * categories without resending it; '' takes the lock off.
+ */
+export const configureRoom = (roomId, questions, seconds, categories = [], password = null) =>
   rpc('configure_room', {
-    p_room_id: roomId, p_questions: questions, p_seconds: seconds, p_categories: categories,
+    p_room_id: roomId, p_questions: questions, p_seconds: seconds,
+    p_categories: categories, p_password: password,
   });
 export const startRoom = (roomId) => rpc('start_room', { p_room_id: roomId });
 export const roomState = (roomId) => rpc('room_state', { p_room_id: roomId });
