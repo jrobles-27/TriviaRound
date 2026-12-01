@@ -53,12 +53,18 @@ a:hover { text-decoration: underline; }
   position: relative;
   z-index: 1;
   max-width: 1180px;
+  /* Full height so the footer can sit at the bottom of the viewport rather
+     than wherever the content happens to stop. */
+  min-height: 100vh;
   margin: 0 auto;
-  padding: 18px 20px 54px;
+  padding: 18px 20px 28px;
   display: flex;
   flex-direction: column;
   gap: 20px;
 }
+
+/* Takes up the slack, pushing the footer down on a short page. */
+.shell > .foot { margin-top: auto; padding-top: 28px; }
 
 /* hue utilities */
 .hue-1 { --hue: var(--h1); --hue-soft: var(--h1-soft); }
@@ -128,6 +134,11 @@ a.pill:hover, button.pill:hover { text-decoration: none; }
 .nav__links a[aria-current='page'] { color: var(--text); background: var(--fill); font-weight: 600; }
 
 .nav__end { display: flex; align-items: center; gap: 7px; }
+
+/* The menu button only exists on narrow screens; the links are always there
+   on desktop, so it stays out of the tab order entirely until it is shown.
+   Needs to outrank .icon-btn's own display, which is declared below this. */
+.nav .nav__toggle { display: none; }
 
 .icon-btn {
   width: 34px; height: 34px; flex: none; border: 0;
@@ -508,7 +519,12 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 
 .errorbar { background: var(--h6-soft); color: var(--text); border-radius: var(--r-md); padding: 13px 17px; font-size: 14px; font-weight: 550; }
 
-.prose { max-width: 660px; }
+/* A 660px column inside a 1140px card reads as a mistake — a narrow ribbon of
+   text with half the card empty beside it. The card is capped to the measure
+   instead, so the two agree and the text gets a usable width. */
+.card--text { max-width: 820px; }
+.prose { max-width: 74ch; }
+.card--text .prose { max-width: none; }
 .prose h2 { font-size: 21px; font-weight: 740; letter-spacing: -0.028em; margin: 28px 0 9px; }
 .prose p { margin: 0 0 13px; font-size: 16px; line-height: 1.62; color: var(--text-soft); }
 .prose ul { margin: 0 0 13px; padding-left: 20px; color: var(--text-soft); font-size: 16px; line-height: 1.68; }
@@ -551,15 +567,39 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 }
 
 @media (max-width: 767px) {
-  .nav { padding: 9px 11px; row-gap: 9px; top: 8px; }
+  /* No floating pill on a phone: it wastes the width and the rounded slab
+     with a scrolling strip of links inside looked like a mistake. The bar
+     sits flat on the colour field and the links move behind a menu. */
+  .nav {
+    position: static;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 4px 2px 2px;
+    row-gap: 10px;
+  }
   .brand { margin-right: auto; }
   .nav__end { order: 2; }
+
+  .nav .nav__toggle { display: inline-flex; order: 1; }
+
   .nav__links {
-    order: 3; flex: 1 1 100%; flex-wrap: nowrap;
-    overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none;
+    order: 3;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px;
+    border-radius: var(--r-md);
+    background: var(--glass-strong);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-edge), var(--glass-shadow);
   }
-  .nav__links::-webkit-scrollbar { display: none; }
-  .nav__links a { white-space: nowrap; }
+  .nav__links[hidden] { display: none !important; }
+  .nav__links a { padding: 11px 14px; border-radius: 12px; font-size: 15px; }
+
   .row2, .row3 { grid-template-columns: minmax(0, 1fr); }
 }
 

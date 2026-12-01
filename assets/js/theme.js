@@ -63,6 +63,41 @@ export function initTheme() {
 
 initTheme();
 
+/* The nav links collapse behind a menu button on narrow screens.
+   `hidden` is the state, so the links stay in the DOM and in the accessibility
+   tree when open, and genuinely vanish when closed. It has to be cleared when
+   the viewport grows, or a menu left closed on a phone would still be closed
+   after a rotate. */
+const NARROW = window.matchMedia('(max-width: 767px)');
+
+function initNav() {
+  const toggle = document.getElementById('nav-toggle');
+  const links = document.getElementById('nav-links');
+  if (!toggle || !links) return;
+
+  const collapse = (narrow) => {
+    links.hidden = narrow;
+    toggle.setAttribute('aria-expanded', 'false');
+  };
+
+  collapse(NARROW.matches);
+  NARROW.addEventListener('change', (e) => collapse(e.matches));
+
+  toggle.addEventListener('click', () => {
+    const open = links.hidden;
+    links.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+
+  // Tapping a link navigates, but closing first avoids a flash of open menu
+  // on pages that load from cache.
+  links.addEventListener('click', (e) => {
+    if (e.target.closest('a') && NARROW.matches) collapse(true);
+  });
+}
+
+initNav();
+
 /* The staggered entrance starts at opacity 0, so it only runs once the page
    is genuinely visible. A background tab throttles animations, and content
    that waits on an animation it never gets would stay invisible. */

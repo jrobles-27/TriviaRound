@@ -30,7 +30,6 @@
     "./assets/js/archive.js": "./assets/js/archive.js?v=13",
     "./assets/js/art.js": "./assets/js/art.js?v=13",
     "./assets/js/avatar.js": "./assets/js/avatar.js?v=13",
-    "./assets/js/categories.js": "./assets/js/categories.js?v=13",
     "./assets/js/config.js": "./assets/js/config.js?v=13",
     "./assets/js/csv.js": "./assets/js/csv.js?v=13",
     "./assets/js/home.js": "./assets/js/home.js?v=13",
@@ -59,13 +58,16 @@
       </span>
       <span class="brand__name">Trivia Round</span>
     </a>
-    <div class="nav__links">
+    <div class="nav__links" id="nav-links">
       <a href="index.html">Home</a>
       <a href="play.html?mode=random">Play</a>
-      <a href="categories.html">Categories</a>
       <a href="rankings.html">Rankings</a>
       <a href="match.html">Match</a>
     </div>
+      <button type="button" class="icon-btn nav__toggle" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     <div class="nav__end">
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
       <a class="user-pill" id="account" href="#signin">

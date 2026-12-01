@@ -31,7 +31,6 @@
     "./assets/js/archive.js": "./assets/js/archive.js?v=13",
     "./assets/js/art.js": "./assets/js/art.js?v=13",
     "./assets/js/avatar.js": "./assets/js/avatar.js?v=13",
-    "./assets/js/categories.js": "./assets/js/categories.js?v=13",
     "./assets/js/config.js": "./assets/js/config.js?v=13",
     "./assets/js/csv.js": "./assets/js/csv.js?v=13",
     "./assets/js/home.js": "./assets/js/home.js?v=13",
@@ -60,13 +59,16 @@
       </span>
       <span class="brand__name">Trivia Round</span>
     </a>
-    <div class="nav__links">
+    <div class="nav__links" id="nav-links">
       <a href="index.html">Home</a>
       <a href="play.html?mode=random">Play</a>
-      <a href="categories.html">Categories</a>
       <a href="rankings.html">Rankings</a>
       <a href="match.html">Match</a>
     </div>
+      <button type="button" class="icon-btn nav__toggle" id="nav-toggle"
+              aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     <div class="nav__end">
       <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch theme"></button>
       <a class="user-pill" id="account" href="#signin">
@@ -83,7 +85,7 @@
     </div>
   </header>
 
-  <section class="card card--pad">
+  <section class="card card--pad card--text">
     <div class="prose">
       <h2>The daily round</h2>
       <p>Ten questions, the same ten for everyone, one attempt. The set is chosen in
@@ -102,10 +104,19 @@
       <p>Finishing a daily round extends your streak. Missing a day ends it. Your
       best streak is kept even after the current one resets.</p>
 
-      <h2>Free play</h2>
-      <p>Random questions with no clock pressure and no limit on attempts. Free play
-      counts towards your overall accuracy and answered total, but not towards the
-      daily leaderboard or your streak.</p>
+      <h2>Random</h2>
+      <p>Endless, with no clock and no limit. It serves questions you have never
+      answered before, and only once you have worked through the whole bank does
+      it come round again, oldest first. Random counts towards your overall
+      accuracy and answered total, but not towards the daily leaderboard or your
+      streak.</p>
+
+      <h2>Sprint</h2>
+      <p>Sixty seconds, as many as you can. Tapping an answer commits it and the
+      next question arrives on its own. Your personal record is the most correct
+      answers you have managed in one minute — correct, not attempted, so
+      guessing at speed will not beat knowing the answers. The clock is kept by
+      the server, not your browser.</p>
 
       <h2>Match rooms</h2>
       <p>Twelve rooms, up to ten players each. The first player into an empty room is
@@ -129,8 +140,7 @@
       <h2>When answers become public</h2>
       <p>A question's answer is published only after that question has appeared in a
       daily round on an earlier date. You can read every past round in the
-      <a href="archive.html">archive</a>, and browse answered questions by
-      <a href="categories.html">category</a>. Today's round is never readable ahead
+      <a href="archive.html">archive</a>. Today's round is never readable ahead
       of time, by anyone.</p>
 
       <h2>Something wrong with a question?</h2>
@@ -142,12 +152,12 @@
 
   <footer class="foot">
     <span>Trivia Round</span>
-    <span style="display:flex;gap:22px;flex-wrap:wrap">
-      <a href="categories.html">Categories</a>
+    <span class="foot__links">
+      <a href="about.html">About</a>
       <a href="archive.html">Daily Archive</a>
       <a href="report.html">Report a Question</a>
-    </span>
-  </footer>
+      <a href="privacy.html">Privacy</a>
+    </span></footer>
 </div>
 
 <script type="module" src="assets/js/theme.js?v=13"></script>

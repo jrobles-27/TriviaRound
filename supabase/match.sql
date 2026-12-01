@@ -241,10 +241,13 @@ $$;
 
 -- ---------------------------------------------------------------- play
 
+-- Volatile, not stable: alongside the reads this stamps the caller's
+-- last_seen, which is what sweep_rooms() uses to tell an abandoned room from
+-- a quiet one. A STABLE function may not write, and declaring it so failed
+-- every join with "UPDATE is not allowed in a non-volatile function".
 create or replace function public.room_state(p_room_id int)
 returns jsonb
 language plpgsql
-stable
 security definer
 set search_path = public, pg_temp
 as $$
