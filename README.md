@@ -42,6 +42,7 @@ supabase/room-recycle.sql  A finished room goes back in the pool after 2 minutes
 supabase/fix-room-state.sql  room_state() writes a heartbeat, so it cannot be STABLE
 supabase/match-private.sql  Room passwords, two players minimum, 10s countdown
 supabase/contribute.sql   Suggestions from players, and the admin queue
+supabase/admin-paging.sql  The question list: pages, category filter, sorting
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
 supabase/fix-true-false.sql  One-off: TRUE/FALSE in capitals back to Yes/No
@@ -70,7 +71,8 @@ tools/version_assets.py    Stamps one cache-busting version on every page
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
-`match-private.sql`, `contribute.sql`, `push.sql`, `revoke-internals.sql`,
+`match-private.sql`, `contribute.sql`, `admin-paging.sql`, `push.sql`,
+`revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.

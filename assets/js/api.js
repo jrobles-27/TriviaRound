@@ -284,8 +284,19 @@ export const adminStats = () => rpc('admin_stats');
 export const adminReports = (status = 'open') => rpc('admin_reports', { p_status: status });
 export const adminSetReportStatus = (id, status) =>
   rpc('admin_set_report_status', { p_id: id, p_status: status });
-export const adminQuestions = (search = null, status = null, limit = 50) =>
-  rpc('admin_questions', { p_search: search, p_status: status, p_limit: limit });
+/**
+ * One page of the admin question list: `{ total, rows }`. The total is of
+ * everything matching the filters, not of the page, so the pager can say how
+ * many pages there are without asking twice.
+ */
+export const adminQuestions = ({
+  search = null, status = null, category = null,
+  limit = 50, offset = 0, sort = 'id', desc = true,
+} = {}) =>
+  rpc('admin_questions', {
+    p_search: search, p_status: status, p_category: category,
+    p_limit: limit, p_offset: offset, p_sort: sort, p_desc: desc,
+  });
 export const adminSetQuestionStatus = (id, status) =>
   rpc('admin_set_question_status', { p_id: id, p_status: status });
 export const adminSaveQuestion = (question) => rpc('admin_save_question', { p: question });

@@ -264,14 +264,50 @@ function draftFromSuggestion(s) {
 
 /* --------------------------------------------------------- questions */
 
+/**
+ * What the question list is currently showing. Kept in one place because
+ * every control has to leave the other five alone: changing the sort must
+ * not drop the category, and changing the category must put you back on
+ * page one — the page you were on means nothing once the set changes.
+ */
+const qView = { sort: 'id', desc: true, page: 1, perPage: 50, total: 0 };
+
+/** Pages, at least one, so "Page 1 of 0" never appears on an empty list. */
+function qPageCount() {
+  return Math.max(1, Math.ceil(qView.total / qView.perPage));
+}
+
 async function loadQuestions() {
-  let rows;
+  qView.page = Math.min(Math.max(1, qView.page), qPageCount());
+
+  let res;
   try {
-    rows = await adminQuestions($('q-search').value.trim() || null, $('q-status').value, 200);
+    res = await adminQuestions({
+      search: $('q-search').value.trim() || null,
+      status: $('q-status').value,
+      category: $('q-category').value,
+      limit: qView.perPage,
+      offset: (qView.page - 1) * qView.perPage,
+      sort: qView.sort,
+      desc: qView.desc,
+    });
   } catch (err) {
     showError(err);
     return;
   }
+
+  const rows = res?.rows ?? [];
+  qView.total = res?.total ?? 0;
+
+  // A filter can shrink the set under the page you were on — searching from
+  // page 40 would otherwise show nothing at all and look broken.
+  if (!rows.length && qView.page > 1) {
+    qView.page = qPageCount();
+    return loadQuestions();
+  }
+
+  paintPager(rows.length);
+  paintSortHeads();
 
   const body = clear($('questions-body'));
   if (!rows.length) {
@@ -314,6 +350,55 @@ async function loadQuestions() {
   });
 }
 
+function paintPager(shown) {
+  const pages = qPageCount();
+  const first = qView.total ? (qView.page - 1) * qView.perPage + 1 : 0;
+
+  $('q-count').textContent = qView.total
+    ? `${qView.total.toLocaleString()} match`
+    : '';
+  $('q-range').textContent = qView.total
+    ? `${first.toLocaleString()}–${(first + shown - 1).toLocaleString()} of ${qView.total.toLocaleString()}`
+    : 'Nothing to show';
+  $('q-pages').textContent = String(pages);
+
+  // Left alone while it has focus: rewriting the box under someone who is
+  // halfway through typing a page number is the one thing a jump box must
+  // not do.
+  if (document.activeElement !== $('q-page')) $('q-page').value = String(qView.page);
+  $('q-page').max = String(pages);
+
+  $('q-prev').disabled = qView.page <= 1;
+  $('q-next').disabled = qView.page >= pages;
+  $('q-pager').hidden = false;
+}
+
+/** Which column the list is sorted by, and which way. */
+function paintSortHeads() {
+  document.querySelectorAll('.sortbtn').forEach((b) => {
+    const on = b.dataset.sort === qView.sort;
+    b.classList.toggle('sortbtn--on', on);
+    b.dataset.dir = on ? (qView.desc ? 'desc' : 'asc') : '';
+    b.setAttribute('aria-sort', on ? (qView.desc ? 'descending' : 'ascending') : 'none');
+  });
+}
+
+/**
+ * Clicking the column you are already sorted by turns it round; clicking a
+ * new one starts it in the order that is useful for that column. Ascending
+ * ids and prompts, descending counts — nobody opens a list of five thousand
+ * questions to see the least answered one first.
+ */
+function sortBy(col) {
+  if (qView.sort === col) qView.desc = !qView.desc;
+  else {
+    qView.sort = col;
+    qView.desc = ['asked', 'accuracy', 'id'].includes(col);
+  }
+  qView.page = 1;
+  loadQuestions();
+}
+
 function editQuestion(q) {
   setPanel('add');
   $('f-id').value = q.id;
@@ -326,6 +411,50 @@ function editQuestion(q) {
   $('f-country').value = q.country ?? '';
   $('f-status').value = q.status;
   $('add-note').textContent = `Editing question ${q.id}`;
+}
+
+function initQuestionControls(cats) {
+  const sel = $('q-category');
+  cats.forEach((c) => sel.append(el('option', { value: c.slug, text: c.name })));
+
+  // Any change to what is being listed puts you back on page one. Page 40 of
+  // the live questions is not page 40 of the drafts.
+  const refilter = () => { qView.page = 1; loadQuestions(); };
+  $('q-status').addEventListener('change', refilter);
+  $('q-category').addEventListener('change', refilter);
+  $('q-search').addEventListener('input', debounce(refilter, 350));
+
+  $('q-per').addEventListener('change', () => {
+    // Keep the first row of the current page in view rather than the page
+    // number, which means something different at a different page size.
+    const first = (qView.page - 1) * qView.perPage;
+    qView.perPage = Number($('q-per').value) || 50;
+    qView.page = Math.floor(first / qView.perPage) + 1;
+    loadQuestions();
+  });
+
+  $('q-prev').addEventListener('click', () => { qView.page -= 1; loadQuestions(); });
+  $('q-next').addEventListener('click', () => { qView.page += 1; loadQuestions(); });
+
+  const jump = () => {
+    const n = Number($('q-page').value);
+    if (!Number.isFinite(n) || n < 1) {
+      $('q-page').value = String(qView.page);
+      return;
+    }
+    qView.page = Math.min(Math.round(n), qPageCount());
+    loadQuestions();
+  };
+  // Enter jumps; leaving the box jumps too, so a typed number that is never
+  // confirmed does not sit there disagreeing with the list.
+  $('q-page').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); jump(); }
+  });
+  $('q-page').addEventListener('blur', jump);
+
+  document.querySelectorAll('.sortbtn').forEach((b) =>
+    b.addEventListener('click', () => sortBy(b.dataset.sort))
+  );
 }
 
 /* --------------------------------------------------------- add / edit */
@@ -352,8 +481,7 @@ function resetForm() {
   $('add-note').textContent = '';
 }
 
-async function initAddForm() {
-  const cats = await getCategories().catch(() => []);
+async function initAddForm(cats) {
   const sel = clear($('f-category'));
   cats.forEach((c) => sel.append(el('option', { value: c.slug, text: c.name })));
 
@@ -540,10 +668,10 @@ async function main() {
   PANELS.forEach((p) => $(`tab-${p}`).addEventListener('click', () => setPanel(p)));
   $('report-filter').addEventListener('change', loadReports);
   $('sug-filter').addEventListener('change', loadSuggestions);
-  $('q-status').addEventListener('change', loadQuestions);
-  $('q-search').addEventListener('input', debounce(loadQuestions, 350));
 
-  await initAddForm();
+  const cats = await getCategories().catch(() => []);
+  initQuestionControls(cats);
+  await initAddForm(cats);
   initImport();
   setPanel('stats');
 

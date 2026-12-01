@@ -418,6 +418,42 @@ button.btn--primary:disabled {
 .qcard { border-radius: var(--r-card); padding: 24px; }
 .qcard__glow { display: none; }
 
+/* A sortable column heading. It has to look like the heading it replaced
+   until you put the pointer on it, so it borrows the th's own type rather
+   than bringing a button's. */
+.sortbtn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit;
+}
+.sortbtn:hover { color: var(--text); }
+.sortbtn--on { color: var(--text); }
+/* The arrow is drawn from the direction, so there is no second thing to keep
+   in step with the state. */
+.sortbtn--on::after { content: '\2191'; font-size: 11px; line-height: 1; }
+.sortbtn--on[data-dir='desc']::after { content: '\2193'; }
+.sortbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* The pager under a long table. */
+.pager {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 16px; padding-top: 14px;
+  border-top: 1px solid var(--sep);
+}
+.pager .btn { height: 36px; padding: 0 16px; font-size: 13.5px; }
+.pager__gap { flex: 1 1 auto; }
+.pager__jump {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 13.5px; color: var(--muted);
+}
+.pager__jump .input { width: 74px; text-align: center; padding: 8px 6px; }
+
+@media (max-width: 767px) {
+  /* The gap pushes the jump box onto its own line on a phone, which is
+     where it reads best anyway. */
+  .pager__gap { flex-basis: 100%; }
+}
+
 /* The avatar picker. Twenty characters and your own photo, shown as faces
    rather than as labelled chips: the picture is the label. The name is on
    each button for anyone reading it by title or by screen reader. */
@@ -789,6 +825,13 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
   .pagehead__eyebrow { margin-bottom: 2px; font-size: 12px; }
   .pagehead .sidenote { flex: 1 1 100%; gap: 8px; }
   .pagehead .actions { flex: none; }
+
+  /* Except the admin tab bar. flex:none is right for the match header's one
+     button and wrong for six tabs: at 520px they are wider than the phone
+     and, unable to shrink, they pushed the whole page sideways. The sixth
+     tab is what tipped it over. They wrap onto two rows instead. */
+  .pagehead .actions--tabs { flex: 1 1 100%; min-width: 0; }
+  .actions--tabs .tabs { flex-wrap: wrap; }
   .pagehead .actions .btn { height: 38px; padding: 0 16px; font-size: 14px; }
 
   .split { gap: 12px; }
