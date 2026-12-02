@@ -441,7 +441,11 @@ function screen(nodes) {
   const wrap = document.querySelector('.qwrap');
   clear(wrap);
   const sheet = el('section', { class: 'qsheet' });
-  [].concat(nodes).forEach((n) => sheet.append(n));
+  // Skipping nullish entries is how el() treats its children, and callers
+  // write `condition ? el(...) : null` expecting the same here. append(null)
+  // does not throw — it writes the text "null" into the page, which is how
+  // the mode chooser came to have a stray "null" under Sprint.
+  [].concat(nodes).forEach((n) => { if (n != null) sheet.append(n); });
   wrap.append(sheet);
   setMeta(null);
   clear($('dots'));
