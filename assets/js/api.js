@@ -331,6 +331,20 @@ export const adminSetQuestionStatus = (id, status) =>
   rpc('admin_set_question_status', { p_id: id, p_status: status });
 export const adminSaveQuestion = (question) => rpc('admin_save_question', { p: question });
 export const adminImportQuestions = (rows) => rpc('admin_import_questions', { p_rows: rows });
+/**
+ * Every category with its live and draft counts. category_counts() is the
+ * public one and counts only live questions; this one shows the drafts,
+ * which is what says whether a new category is ready to appear.
+ */
+export const adminCategories = () => rpc('admin_categories');
+/** `id` null creates. A blank slug is worked out from the name. */
+export const adminSaveCategory = ({ id = null, name, slug = null, sortOrder = null }) =>
+  rpc('admin_save_category', {
+    p_id: id, p_name: name, p_slug: slug, p_sort_order: sortOrder,
+  });
+/** Refuses while the category still holds questions, drafts included. */
+export const adminDeleteCategory = (id) => rpc('admin_delete_category', { p_id: id });
+
 /** What players sent from the Contribute page. `null` or 'all' for everything. */
 export const adminSuggestions = (status = 'new', limit = 200) =>
   rpc('admin_suggestions', { p_status: status, p_limit: limit });

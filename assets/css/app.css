@@ -249,6 +249,9 @@ button.btn--primary:disabled {
   color: var(--muted); font-size: 13.5px; font-weight: 550; height: auto; padding: 6px 2px;
 }
 .btn--quiet:hover { color: var(--text); transform: none; }
+/* An armed delete: the second tap is the one that does it. */
+.btn--danger { color: var(--red); font-weight: 700; }
+.btn--danger:hover { color: var(--red); }
 
 /* ---------- cards ---------- */
 

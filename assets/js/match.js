@@ -681,7 +681,11 @@ async function startRoomView() {
   // The host picks the subjects. Nothing ticked means the whole bank, which
   // is why an empty selection is the default rather than an error.
   const chosenCats = new Set();
-  const cats = await getCategories().catch(() => []);
+  // Only subjects with something live in them. start_room() refuses a round
+  // it cannot fill, and offering a category that guarantees that refusal is
+  // worse than not offering it.
+  const cats = (await getCategories().catch(() => []))
+    .filter((c) => (c.question_count ?? 0) > 0);
   const catBox = clear($('match-cats'));
 
   const refreshCats = () => {

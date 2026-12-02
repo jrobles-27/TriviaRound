@@ -45,6 +45,7 @@ supabase/match-reveal.sql  A 5s answer reveal, held-back scores, who got it righ
 supabase/room-host.sql   The room hands itself on when the host disappears
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/admin-paging.sql  The question list: pages, category filter, sorting
+supabase/admin-categories.sql  Add, rename and remove categories from the panel
 supabase/guest-daily.sql  The daily round without an account
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
@@ -75,7 +76,7 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
 `match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
-`guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
+`admin-categories.sql`, `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
@@ -459,9 +460,31 @@ it joined with — or says so and offers the lobby if it is not.
 re-checks `is_admin()` inside Postgres, so hiding the page is cosmetic and the
 real barrier is in the database.
 
-It has five tabs: site stats with a 14-day chart and the hardest questions,
-the report queue, a question browser with inline status changes, a single-question
-editor, and CSV bulk import.
+It has seven tabs: site stats with a 14-day chart and the hardest questions,
+the report queue, the suggestion queue from the Contribute page, a question
+browser with paging, a category filter and sorting, a single-question editor,
+CSV bulk import, and categories.
+
+**Categories** are rows in a table, and everything that lists them reads that
+table — the Random picker, a match host's subjects, both admin dropdowns, the
+generated category pages — so adding one is all it takes. The panel fills the
+address in from the name (`Space & Astronomy` → `space-astronomy`) and both
+admin dropdowns are repopulated on save, so a new category can be used in Add
+and Import immediately, without a reload.
+
+**It appears for players once it holds a live question.** An empty category in
+the Random picker or a host's subject list is a dead end — `start_random()`
+and `start_room()` would find nothing and raise — so `play.js` and `match.js`
+offer only categories with a live count above zero. The admin panel lists
+every category whatever its count, because that is where an empty one gets
+filled. Its generated page appears on the next `build_pages.py` run.
+
+Renaming is allowed, including the address, because a typo in a category
+created a minute ago should be fixable. Changing the address changes where
+that category's page lives and breaks any saved link, and the panel says so
+before it happens. Deleting is offered only for a category with nothing filed
+under it at all, drafts included; `questions.category_id` is `not null` with
+no cascade, so the alternative is a foreign key error nobody can read.
 
 **CSV import** accepts two header styles. The question-bank format:
 

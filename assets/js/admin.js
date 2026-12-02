@@ -3,12 +3,21 @@
   adminStats, adminReports, adminSetReportStatus,
   adminQuestions, adminSetQuestionStatus, adminSaveQuestion, adminImportQuestions,
   adminSuggestions, adminSetSuggestionStatus,
+  adminCategories, adminSaveCategory, adminDeleteCategory,
 } from './api.js';
 import { $, el, clear, paintAccount, showState, showError, fmtShortDate } from './ui.js';
 import { parseCSVObjects, rowToQuestion, validateQuestion } from './csv.js';
 
-const PANELS = ['stats', 'reports', 'suggestions', 'questions', 'add', 'import'];
+const PANELS = ['stats', 'reports', 'suggestions', 'questions', 'add', 'import',
+                'categories'];
 let pendingImport = null;
+
+/**
+ * Every category, as category_counts() reports them. Held here because three
+ * places read it — the question filter, the Add form and the Categories
+ * table — and adding a category has to reach all of them without a reload.
+ */
+let cats = [];
 
 /** The two things the header line is built from, each loaded separately. */
 let lastStats = null;
@@ -413,10 +422,7 @@ function editQuestion(q) {
   $('add-note').textContent = `Editing question ${q.id}`;
 }
 
-function initQuestionControls(cats) {
-  const sel = $('q-category');
-  cats.forEach((c) => sel.append(el('option', { value: c.slug, text: c.name })));
-
+function initQuestionControls() {
   // Any change to what is being listed puts you back on page one. Page 40 of
   // the live questions is not page 40 of the drafts.
   const refilter = () => { qView.page = 1; loadQuestions(); };
@@ -481,10 +487,7 @@ function resetForm() {
   $('add-note').textContent = '';
 }
 
-async function initAddForm(cats) {
-  const sel = clear($('f-category'));
-  cats.forEach((c) => sel.append(el('option', { value: c.slug, text: c.name })));
-
+async function initAddForm() {
   $('f-reset').addEventListener('click', resetForm);
 
   $('add-form').addEventListener('submit', async (e) => {
@@ -505,6 +508,186 @@ async function initAddForm(cats) {
       showError(err);
     } finally {
       $('f-save').disabled = false;
+    }
+  });
+}
+
+/* --------------------------------------------------------- categories */
+
+/** A preview of what the database will make of the name. It decides. */
+const slugify = (s) =>
+  String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+
+const catForm = { editing: null, slugTouched: false, armed: null };
+
+/**
+ * Fill both category dropdowns from `cats`, keeping what was selected if it
+ * is still there. Called again whenever a category is added or renamed, so
+ * a new one can be used in Add without reloading the page.
+ */
+function paintCategorySelects() {
+  const q = $('q-category');
+  const f = $('f-category');
+  const qWas = q.value || 'all';
+  const fWas = f.value;
+
+  clear(q).append(el('option', { value: 'all', text: 'Every category' }));
+  clear(f);
+  cats.forEach((c) => {
+    q.append(el('option', { value: c.slug, text: c.name }));
+    f.append(el('option', { value: c.slug, text: c.name }));
+  });
+
+  q.value = [...q.options].some((o) => o.value === qWas) ? qWas : 'all';
+  if (fWas && [...f.options].some((o) => o.value === fWas)) f.value = fWas;
+}
+
+async function refreshCategories() {
+  cats = await getCategories().catch(() => cats);
+  paintCategorySelects();
+  await loadCategories();
+}
+
+function resetCategoryForm() {
+  catForm.editing = null;
+  catForm.slugTouched = false;
+  $('cat-form').reset();
+  $('cat-form-title').textContent = 'Add a category';
+  $('c-save').textContent = 'Add Category';
+  $('c-reset').hidden = true;
+  $('c-slug-note').textContent = 'Worked out from the name.';
+  $('cat-note').textContent = '';
+}
+
+function editCategory(c) {
+  catForm.editing = c.id;
+  catForm.slugTouched = true;
+  $('c-name').value = c.name;
+  $('c-slug').value = c.slug;
+  $('c-sort').value = String(c.sort_order);
+  $('cat-form-title').textContent = `Edit ${c.name}`;
+  $('c-save').textContent = 'Save Changes';
+  $('c-reset').hidden = false;
+  // Worth saying out loud: the slug is the address of that category's page.
+  $('c-slug-note').textContent =
+    'Changing this changes the address of its page and breaks saved links.';
+  $('cat-note').textContent = '';
+  $('c-name').focus();
+}
+
+/**
+ * Two taps rather than a confirm box: the first arms the button, the second
+ * does it. Only ever offered for a category with nothing in it.
+ */
+async function removeCategory(c, btn) {
+  if (catForm.armed !== c.id) {
+    catForm.armed = c.id;
+    btn.textContent = 'Really?';
+    btn.classList.add('btn--danger');
+    setTimeout(() => {
+      if (catForm.armed !== c.id) return;
+      catForm.armed = null;
+      btn.textContent = 'Delete';
+      btn.classList.remove('btn--danger');
+    }, 4000);
+    return;
+  }
+
+  catForm.armed = null;
+  btn.disabled = true;
+  try {
+    await adminDeleteCategory(c.id);
+    if (catForm.editing === c.id) resetCategoryForm();
+    $('cat-note').textContent = `Deleted ${c.name}.`;
+    await refreshCategories();
+  } catch (err) {
+    showError(err);
+    btn.disabled = false;
+    btn.textContent = 'Delete';
+    btn.classList.remove('btn--danger');
+  }
+}
+
+function catRow(c) {
+  const del = el('button', {
+    type: 'button',
+    class: 'btn btn--quiet',
+    text: 'Delete',
+    disabled: c.total > 0 ? true : null,
+    title: c.total > 0
+      ? `${c.total} question${c.total === 1 ? '' : 's'} are filed under this`
+      : 'Nothing is filed under this',
+  });
+  del.addEventListener('click', () => removeCategory(c, del));
+
+  return el('tr', {}, [
+    el('td', { text: c.name }),
+    el('td', {}, [el('code', { text: c.slug })]),
+    el('td', { class: 'num', text: String(c.live) }),
+    el('td', { class: 'num', text: String(c.draft) }),
+    el('td', { class: 'num', text: String(c.sort_order) }),
+    el('td', {}, [
+      el('div', { style: 'display:flex;gap:6px;justify-content:flex-end' }, [
+        el('button', {
+          type: 'button', class: 'btn btn--quiet', text: 'Edit',
+          onclick: () => editCategory(c),
+        }),
+        del,
+      ]),
+    ]),
+  ]);
+}
+
+async function loadCategories() {
+  let rows;
+  try {
+    rows = await adminCategories();
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  const body = clear($('cat-rows'));
+  rows.forEach((c) => body.append(catRow(c)));
+
+  const empty = rows.filter((c) => c.live === 0).length;
+  $('cat-count').textContent = `${rows.length} categories`
+    + (empty ? ` · ${empty} with nothing live yet` : '');
+}
+
+function initCategoryForm() {
+  $('c-slug').addEventListener('input', () => { catForm.slugTouched = true; });
+  $('c-name').addEventListener('input', () => {
+    if (!catForm.slugTouched) $('c-slug').value = slugify($('c-name').value);
+  });
+
+  $('c-reset').addEventListener('click', resetCategoryForm);
+
+  $('cat-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = $('c-name').value.trim();
+    const slug = $('c-slug').value.trim() || null;
+    const order = $('c-sort').value.trim();
+    const wasEditing = catForm.editing;
+
+    $('c-save').disabled = true;
+    try {
+      const saved = await adminSaveCategory({
+        id: wasEditing,
+        name,
+        slug,
+        sortOrder: order === '' ? null : Number(order),
+      });
+      resetCategoryForm();
+      $('cat-note').textContent = wasEditing
+        ? `Saved — ${saved.name}`
+        : `Added ${saved.name}. You can file questions under it now.`;
+      await refreshCategories();
+    } catch (err) {
+      showError(err);
+    } finally {
+      $('c-save').disabled = false;
     }
   });
 }
@@ -669,11 +852,19 @@ async function main() {
   $('report-filter').addEventListener('change', loadReports);
   $('sug-filter').addEventListener('change', loadSuggestions);
 
-  const cats = await getCategories().catch(() => []);
-  initQuestionControls(cats);
-  await initAddForm(cats);
+  cats = await getCategories().catch(() => []);
+  initQuestionControls();
+  await initAddForm();
+  initCategoryForm();
+  paintCategorySelects();
   initImport();
   setPanel('stats');
+
+  // The counts go stale as questions are added, so the table is rebuilt each
+  // time the tab is opened rather than once on the way in.
+  $('tab-categories').addEventListener('click', () => {
+    loadCategories().catch((err) => console.error(err));
+  });
 
   // Once, on the way in, so the header says there is something waiting
   // without anyone having to open the tab to find out. It fills the

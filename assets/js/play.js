@@ -514,10 +514,15 @@ async function sprintIntro() {
 async function randomSetup() {
   document.title = 'Random — Trivia Round';
 
-  const [cats, profile] = await Promise.all([
+  const [allCats, profile] = await Promise.all([
     getCategories().catch(() => []),
     getProfile().catch(() => null),
   ]);
+
+  // A category with nothing live in it is a dead end here: picking only that
+  // one leaves start_random() with no questions to hand back. A new category
+  // shows up the moment it has its first live question.
+  const cats = allCats.filter((c) => (c.question_count ?? 0) > 0);
 
   const favourites = profile?.favorite_categories ?? [];
   // A link that named categories wins; otherwise start from saved favourites.
