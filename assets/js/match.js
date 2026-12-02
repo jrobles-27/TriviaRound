@@ -39,6 +39,45 @@ function serverNow() {
   return Date.now() + live.skew;
 }
 
+/** Stop polling. Used when this page is done with the room. */
+function stopLoops() {
+  if (live.unsub) { live.unsub(); live.unsub = null; }
+  clearInterval(live.poll);
+  clearInterval(live.tick);
+  live.poll = null;
+  live.tick = null;
+}
+
+/**
+ * The room no longer has us in it. A room drops anyone who has not reported
+ * in for ninety seconds — see reap_room() — so a tab that was asleep, or a
+ * connection that dropped, comes back to this. Slip back in while the room
+ * is still open; say so plainly once it is not.
+ */
+function handleDropped(s) {
+  live.rejoins = live.rejoins ?? 0;
+
+  if (s.status === 'open' && live.rejoins < 2) {
+    if (live.rejoining) return;
+    live.rejoining = true;
+    live.rejoins += 1;
+    joinRoom(roomId, live.pass)
+      .then(() => refresh())
+      .catch(() => { location.href = 'match.html'; })
+      .finally(() => { live.rejoining = false; });
+    return;
+  }
+
+  stopLoops();
+  $('room').hidden = true;
+  $('lobby').hidden = false;
+  showState($('lobby'), 'You are no longer in this room',
+    s.status === 'playing'
+      ? 'The round carried on without you.'
+      : 'A room lets go of anyone who stops reporting in for ninety seconds.',
+    { href: 'match.html', label: 'Back to Rooms' });
+}
+
 /** True while the answer to the current question is on show. */
 function isRevealing(s) {
   return Boolean(s && s.status === 'playing' && s.reveal_at
@@ -246,6 +285,11 @@ function renderPlayers(s) {
           html: avatarMarkup(p.avatar_url, p.username, 30),
         }),
         el('span', { class: 'player__name', text: p.username + (p.is_me ? ' (you)' : '') }),
+        // Only in the waiting room. Once the round starts the host has no
+        // powers left, and a third badge on the row is just noise.
+        s.status === 'open' && p.is_host
+          ? el('span', { class: 'badge badge--host', text: 'Host' })
+          : null,
         // While the question is live, who has answered. While the answer is
         // up, who got it right.
         revealing ? markFor(p)
@@ -439,6 +483,9 @@ async function maybeAdvance(s) {
 function render(s) {
   live.state = s;
 
+  if (!s.in_room) { handleDropped(s); return; }
+  live.rejoins = 0;
+
   // The round is started but not running: the ten seconds between the host
   // pressing the button and question one.
   const pre = startsIn(s) > 0;
@@ -480,6 +527,12 @@ function render(s) {
       `${s.players.length} players · ${s.total} questions · ${s.seconds_per_question}s each`;
   }
 
+  // Picked up the room because whoever had it went away. Latched, because a
+  // note that only survives one render of a page that redraws every 2.5
+  // seconds is a note nobody reads.
+  if (live.wasHost === false && s.is_host) live.promoted = true;
+  live.wasHost = s.is_host;
+
   if (s.status === 'open' && s.is_host) {
     // A match against nobody is not a match, and start_room() refuses one.
     // Saying so beats letting the host press the button and read an error.
@@ -487,7 +540,10 @@ function render(s) {
     $('start').disabled = !enough;
     $('start-note').textContent = enough
       ? '' : `Waiting for one more player — share room ${s.code}.`;
-    $('setup-note').textContent = s.locked ? 'You are the host · private' : 'You are the host';
+    $('setup-note').textContent =
+      live.promoted ? 'The host left — the room is yours'
+        : s.locked ? 'You are the host · private'
+        : 'You are the host';
   }
 
   if (s.status === 'open' && !s.is_host) {
@@ -611,6 +667,9 @@ async function startRoomView() {
       pass = await askPassword(err.message);
     }
   }
+  // Kept so a player the room let go of can slip back in without being asked
+  // for the password a second time.
+  live.pass = pass;
 
   $('lobby').hidden = true;
   $('room').hidden = false;
@@ -776,10 +835,9 @@ async function main() {
   else await startLobby();
 }
 
-window.addEventListener('beforeunload', () => {
-  if (live.unsub) live.unsub();
-  clearInterval(live.poll);
-  clearInterval(live.tick);
-});
+// Nothing tells the room we are going: an unload handler cannot be relied on
+// to finish a request, and one that fired on a reload would cost the host
+// their room. reap_room() notices on its own, ninety seconds later.
+window.addEventListener('beforeunload', stopLoops);
 
 main();

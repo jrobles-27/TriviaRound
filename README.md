@@ -42,6 +42,7 @@ supabase/room-recycle.sql  A finished room goes back in the pool after 2 minutes
 supabase/fix-room-state.sql  room_state() writes a heartbeat, so it cannot be STABLE
 supabase/match-private.sql  Room passwords, two players minimum, 10s countdown
 supabase/match-reveal.sql  A 5s answer reveal, held-back scores, who got it right
+supabase/room-host.sql   The room hands itself on when the host disappears
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/admin-paging.sql  The question list: pages, category filter, sorting
 supabase/guest-daily.sql  The daily round without an account
@@ -73,7 +74,7 @@ tools/version_assets.py    Stamps one cache-busting version on every page
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
-`match-private.sql`, `match-reveal.sql`, `contribute.sql`, `admin-paging.sql`,
+`match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
 `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
@@ -411,14 +412,46 @@ immediately, which is one half of "it just skipped to the next one"; the other
 half was the client only ever asking for the reveal while the clock still had
 time left, which is exactly when `room_reveal()` returns null.
 
-Rooms free themselves through `sweep_rooms()`, which resets any room whose
-players have all been gone for 90 seconds, or that finished more than 10
-minutes ago. **Nothing calls a function on its own**, which is how this was
-broken for a while: the function existed and no caller did, so an abandoned
-room held its slot forever. Two things call it now — the `sweep-dead-rooms`
-cron job every minute in `supabase/cron.sql`, and `match.js` whenever the
-lobby loads. The cron covers the hours when nobody is looking; the lobby call
-covers the seconds when somebody is.
+**The host is whoever has been there longest and is still reporting in.** If
+they go, the room goes to the next one who arrived, then the next, and the
+last one out closes it. `leave_room()` does that instantly for somebody who
+presses Leave Room — but almost nobody does. They close the tab, the laptop
+sleeps, the train goes into a tunnel, and none of that calls anything.
+
+So leaving is a question the database answers for itself. Every player in a
+room calls `room_state()` every 2.5 seconds, which stamps
+`room_players.last_seen`, and `reap_room()` reads it: drop whoever has gone
+quiet, hand the room to the longest-serving player left, reset it when there
+is nobody. `room_state()` calls it, so the handover happens for the people
+watching rather than waiting on the cron job.
+
+Three things about `reap_room()` that are load-bearing:
+
+- **Ninety seconds, and not less.** A background tab has its timers throttled
+  to about one a minute, so somebody who switches away while waiting for
+  friends is still reporting in, just slowly. A 30-second window would throw
+  them out of the room for looking at something else.
+- **A waiting room drops stale players; a running one does not.** Mid-match
+  that row carries the score, and a reload must not cost anyone their points.
+  A running room with nobody left in it is reset whole instead.
+- **It takes no lock unless it has something to do.** `FOR UPDATE` on the
+  room row is held to the end of the transaction, so taking it on every poll
+  would put each player's `room_state()` behind every other player's. The
+  fast path at the top checks the host and the stale count without locking.
+
+Everything locks `rooms` before `room_players`, in that order. `leave_room()`
+did the opposite, which is a deadlock waiting for two people to leave at once.
+
+`sweep_rooms()` runs `reap_room()` over all twelve and resets any room that
+finished more than two minutes ago. **Nothing calls a function on its own**,
+which is how this was broken for a while: the function existed and no caller
+did, so an abandoned room held its slot forever. Three things call it now —
+`room_state()` on every poll, the `sweep-dead-rooms` cron job every minute in
+`supabase/cron.sql`, and `match.js` whenever the lobby loads.
+
+When a room does let go of someone, `room_state()` returns `in_room: false`
+and the page slips back in if the room is still open — reusing the password
+it joined with — or says so and offers the lobby if it is not.
 
 ## Admin panel
 
