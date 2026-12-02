@@ -105,6 +105,36 @@ export async function startDaily() {
   return data;
 }
 
+/**
+ * Today's daily round for a visitor with no account. Nothing is written down:
+ * no attempt, no answers, no place on any board. Asking for a Google sign-in
+ * before the first question is the most expensive thing on the site, so the
+ * daily round does not ask.
+ */
+export async function guestDaily() {
+  const sb = await getClient();
+  if (!sb) return { ...DEMO.round, guest: true };
+  const { data, error } = await sb.rpc('guest_daily');
+  if (error) throw error;
+  return data;
+}
+
+/**
+ * Grades one answer for a guest. The database will only grade a question that
+ * is in today's daily set, so this is not a way to read the bank.
+ */
+export async function gradeDailyQuestion(questionId, chosenIndex, msTaken) {
+  const sb = await getClient();
+  if (!sb) return demoGrade(questionId, chosenIndex);
+  const { data, error } = await sb.rpc('grade_daily_question', {
+    p_question_id: questionId,
+    p_choice: chosenIndex,
+    p_ms: msTaken,
+  });
+  if (error) throw error;
+  return data;
+}
+
 /** Starts a free-play run. Returns { attempt_id, questions }. */
 export async function startFreePlay(categorySlug = null, limit = 10) {
   const sb = await getClient();

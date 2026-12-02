@@ -21,7 +21,7 @@
 import {
   IS_DEMO, startDaily, startRandom, startSprint, nextQuestion, finishSprint,
   submitAnswer, finishAttempt, reportQuestion, getCategories, getProfile,
-  updateMyProfile,
+  updateMyProfile, guestDaily, gradeDailyQuestion, getSession, signInWithGoogle,
 } from './api.js';
 import { $, el, clear, mascot, scene } from './ui.js';
 
@@ -59,6 +59,8 @@ const state = {
   clockTick: null,
   personalBest: 0,
   over: false,
+  /** Playing the daily round without an account. Nothing is recorded. */
+  guest: false,
 };
 
 /* ---------- the bar across the top ---------- */
@@ -195,7 +197,11 @@ async function lockIn() {
 
   let result;
   try {
-    result = await submitAnswer(state.attemptId, q.id, choice, ms);
+    // A guest round is graded but not stored, so it goes to a different
+    // function — one that will only grade today's ten questions.
+    result = state.guest
+      ? await gradeDailyQuestion(q.id, choice, ms)
+      : await submitAnswer(state.attemptId, q.id, choice, ms);
   } catch (err) {
     // In a sprint this is usually the deadline, which is not an error.
     if (mode === 'sprint' && /time is up/i.test(err?.message ?? '')) {
@@ -313,11 +319,45 @@ function resultButtons() {
     </div>`;
 }
 
+/**
+ * The ask, and only after the round. A guest has just played ten questions,
+ * so there is now something to point at — which is the whole reason the round
+ * did not ask first.
+ */
+function guestInvite() {
+  return `<p style="margin:16px auto 0;max-width:42ch;font-size:14px;color:var(--muted)">
+      Guest rounds are not recorded. Sign in to keep a streak, appear on the
+      daily board, and play Sprint, Random and match rooms.
+    </p>
+    <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="btn btn--primary" id="guest-signin">Sign In with Google</button>
+      <a class="btn" href="rankings.html">Rankings</a>
+    </div>`;
+}
+
+/** closeRound() writes HTML, so the button it wrote is wired up after. */
+function wireGuestInvite() {
+  const btn = $('guest-signin');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    btn.disabled = true;
+    btn.textContent = 'Opening Google…';
+    signInWithGoogle().catch((err) => {
+      console.error(err);
+      btn.disabled = false;
+      btn.textContent = 'Sign In with Google';
+    });
+  });
+}
+
 async function finishDaily() {
-  try {
-    await finishAttempt(state.attemptId);
-  } catch (err) {
-    console.error(err);
+  // A guest has no attempt to close — there was never a row.
+  if (!state.guest) {
+    try {
+      await finishAttempt(state.attemptId);
+    } catch (err) {
+      console.error(err);
+    }
   }
 
   const total = state.questions.length;
@@ -329,8 +369,10 @@ async function finishDaily() {
       <div class="state__art">${mascot(mood, { size: 140 })}</div>
       <strong>${state.score} Points</strong>
       ${state.correct} of ${total} correct · ${pct}% accuracy
-      ${resultButtons()}
+      ${state.guest ? guestInvite() : resultButtons()}
     </div>`);
+
+  if (state.guest) wireGuestInvite();
 
   document.title = 'Round complete — Trivia Round';
   setMeta(null);
@@ -422,18 +464,26 @@ const modeCard = (href, name, blurb) =>
   ]);
 
 /** No mode in the URL: ask which. */
-function chooseMode() {
+function chooseMode(signedIn) {
   document.title = 'Play — Trivia Round';
   screen([
     el('p', { class: 'qprompt', style: 'margin-bottom:18px', text: 'What are you playing?' }),
     el('div', { class: 'options' }, [
       modeCard('play.html?mode=daily', 'Daily',
-        "Ten questions, the same ten for everyone, once a day"),
+        signedIn
+          ? 'Ten questions, the same ten for everyone, once a day'
+          : 'Ten questions, the same ten for everyone. No account needed'),
       modeCard('play.html?mode=random', 'Random',
         'Endless, no clock. Questions you have never seen first'),
       modeCard('play.html?mode=sprint', 'Sprint',
         'Sixty seconds. As many as you can'),
     ]),
+    // Said once, here, rather than letting someone pick a mode and meet a
+    // sign-in wall on the other side of the tap.
+    signedIn ? null : el('p', {
+      style: 'margin:16px 0 0;font-size:14px;color:var(--muted)',
+      text: 'Random and Sprint need an account — they count towards your record.',
+    }),
   ]);
 }
 
@@ -550,6 +600,12 @@ async function randomSetup() {
 /* ---------- report ---------- */
 
 function initReport() {
+  // Reporting a question writes a row against a player, so there is nothing a
+  // guest can do with the button but meet an error. restoreBoard() rebuilds
+  // the board from scratch and calls this again, which is why the hiding
+  // lives here rather than in main().
+  if (state.guest) { $('report-btn').hidden = true; return; }
+
   $('report-btn').addEventListener('click', () => {
     if ($('report-box')) return;
 
@@ -596,7 +652,7 @@ async function beginRound() {
 
   let round;
   try {
-    if (mode === 'daily') round = await startDaily();
+    if (mode === 'daily') round = state.guest ? await guestDaily() : await startDaily();
     else if (mode === 'sprint') round = await startSprint(SPRINT_SECONDS);
     else round = await startRandom(categories.length ? categories : null);
   } catch (err) {
@@ -645,6 +701,9 @@ async function beginRound() {
     state.results = new Array(answered).fill(true);
     if (answered > 0) {
       $('score-line').textContent = `${state.score} points · resumed at ${answered + 1}`;
+    } else if (state.guest) {
+      // Said before the first question rather than sprung at the end.
+      $('score-line').textContent = 'Playing as a guest — this round is not recorded';
     }
   }
 
@@ -659,9 +718,14 @@ async function beginRound() {
 }
 
 async function main() {
+  const signedIn = Boolean(await getSession().catch(() => null));
+  // The daily round is open to anyone. The other two are tied to a record, so
+  // they are not, and start_random()/start_sprint() say so themselves.
+  state.guest = !signedIn && mode === 'daily';
+
   initReport();
 
-  if (mode === null) { chooseMode(); return; }
+  if (mode === null) { chooseMode(signedIn); return; }
 
   // Daily goes straight in — it is ten questions with no clock and no setup.
   // The other two get a screen first: Sprint because a minute should not

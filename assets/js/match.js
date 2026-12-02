@@ -7,6 +7,8 @@ import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, m
 
 const CIRC = 119.38;
 const LETTERS = ['A', 'B', 'C', 'D'];
+/** How long the answer stays up between questions. advance_room() agrees. */
+const REVEAL_SECONDS = 5;
 
 const roomId = Number(new URLSearchParams(location.search).get('room')) || null;
 
@@ -17,10 +19,31 @@ const live = {
   answeredAt: 0,
   shownAt: 0,
   advancing: false,
+  /** server time minus this machine's time, in ms. See serverNow(). */
+  skew: 0,
   unsub: null,
   poll: null,
   tick: null,
 };
+
+/**
+ * Now, as the database would report it.
+ *
+ * Every deadline in a match comes from the server, and comparing those against
+ * Date.now() means trusting whatever the clock on this machine says. A browser
+ * a few seconds fast saw each new question as already expired and asked to
+ * advance immediately; a slow one kept answering after the cut-off and scored
+ * nothing. room_state() carries server_now for exactly this.
+ */
+function serverNow() {
+  return Date.now() + live.skew;
+}
+
+/** True while the answer to the current question is on show. */
+function isRevealing(s) {
+  return Boolean(s && s.status === 'playing' && s.reveal_at
+                 && serverNow() >= Date.parse(s.reveal_at));
+}
 
 /* ------------------------------------------------------------- lobby */
 
@@ -182,7 +205,7 @@ function askPassword(note) {
 /** Milliseconds until the round actually begins; 0 once it has. */
 function startsIn(s) {
   if (!s || s.status !== 'playing' || !s.starts_at) return 0;
-  return Math.max(0, Date.parse(s.starts_at) - Date.now());
+  return Math.max(0, Date.parse(s.starts_at) - serverNow());
 }
 
 /* -------------------------------------------------------------- room */
@@ -192,8 +215,24 @@ function show(id, on) {
   if (node) node.hidden = !on;
 }
 
+/**
+ * Who got the question that is being revealed, as a tick, a cross or a dash.
+ * last_correct is null for everyone until the reveal opens, so there is
+ * nothing here to read early.
+ */
+function markFor(p) {
+  if (p.last_correct === true) {
+    return el('span', { class: 'mark mark--ok', title: 'Correct', text: '✓' });
+  }
+  if (p.last_correct === false) {
+    return el('span', { class: 'mark mark--no', title: 'Wrong', text: '✗' });
+  }
+  return el('span', { class: 'mark mark--none', title: 'No answer', text: '–' });
+}
+
 function renderPlayers(s) {
   const box = clear($('players'));
+  const revealing = isRevealing(s);
   $('player-count').textContent = `${s.players.length} of 10`;
   s.players.forEach((p) => {
     box.append(
@@ -207,9 +246,12 @@ function renderPlayers(s) {
           html: avatarMarkup(p.avatar_url, p.username, 30),
         }),
         el('span', { class: 'player__name', text: p.username + (p.is_me ? ' (you)' : '') }),
-        s.status === 'playing' && p.answered
-          ? el('span', { class: 'badge badge--on', text: 'In' })
-          : null,
+        // While the question is live, who has answered. While the answer is
+        // up, who got it right.
+        revealing ? markFor(p)
+          : s.status === 'playing' && p.answered
+            ? el('span', { class: 'badge badge--on', text: 'In' })
+            : null,
         el('span', { class: 'player__score', text: String(p.score) }),
       ])
     );
@@ -255,9 +297,24 @@ function renderQuestion(s) {
   });
 }
 
+/**
+ * How long this answer took, measured against the server's own deadline
+ * rather than from when the question appeared here. The two differ by however
+ * late the question arrived — up to a whole poll interval on a bad connection
+ * — and that difference was coming straight off the speed bonus.
+ */
+function msTaken(s) {
+  if (!s.deadline) return Math.round(performance.now() - live.shownAt);
+  const left = Date.parse(s.deadline) - serverNow();
+  return Math.max(0, Math.round(s.seconds_per_question * 1000 - left));
+}
+
 async function answer(i) {
   const s = live.state;
   if (!s || s.i_answered || live.answeredAt) return;
+  // The answer is already on screen. Nothing to submit, and the server would
+  // score it nothing anyway.
+  if (isRevealing(s)) return;
 
   live.picked = i;
   live.answeredAt = Date.now();
@@ -268,12 +325,7 @@ async function answer(i) {
   });
 
   try {
-    await submitRoomAnswer(
-      s.room_id,
-      s.question.id,
-      i,
-      Math.round(performance.now() - live.shownAt)
-    );
+    await submitRoomAnswer(s.room_id, s.question.id, i, msTaken(s));
     // Locked in, and that is all anyone gets to know yet. The answer arrives
     // from room_reveal() when the clock runs out, at the same moment for
     // everybody — being quick should not mean finding out first.
@@ -295,8 +347,8 @@ async function answer(i) {
 
 /**
  * Ask the server for the answer. It returns null until the question's
- * deadline has passed, so this can be called freely — the gate is server
- * side, not a promise the client makes to itself.
+ * late-answer cut-off has passed, so this can be called freely — the gate is
+ * server side, not a promise the client makes to itself.
  */
 async function showRevealIfDue(s) {
   if (!s || s.status !== 'playing' || !s.question) return;
@@ -336,34 +388,42 @@ function reveal(res, picked) {
   }
   // The reveal no longer carries your score — submit_room_answer deliberately
   // says nothing about whether you were right. The scoreboard shows it.
-  $('points-note').textContent = picked == null ? 'No answer'
-    : picked === res.correct_index ? 'Correct' : 'Wrong';
+  // picked is null after a reload mid-question too, so i_answered decides
+  // between "you did not answer" and "we no longer know what you picked".
+  $('points-note').textContent = picked != null
+    ? (picked === res.correct_index ? 'Correct' : 'Wrong')
+    : live.state?.i_answered ? 'Answered' : 'No answer';
 }
 
+/** The clock, which counts the question down and then the reveal. */
 function paintTimer(s) {
+  const num = $('timer-num');
+  const arc = $('timer-arc');
+
   if (s.status !== 'playing' || !s.deadline) {
-    $('timer-num').textContent = '—';
-    $('timer-arc').setAttribute('stroke-dashoffset', String(CIRC));
-    return 0;
-  }
-  const total = s.seconds_per_question;
-  const left = Math.max(0, (new Date(s.deadline).getTime() - Date.now()) / 1000);
-  $('timer-num').textContent = String(Math.ceil(left));
-  $('timer-arc').setAttribute('stroke-dashoffset', String(CIRC * (1 - Math.min(1, left / total))));
-  return left;
-}
-
-async function maybeAdvance(s, left) {
-  if (live.advancing || s.status !== 'playing') return;
-
-  // Only the clock ends a question. Everyone having answered used to cut it
-  // short, which turned a 15-second question into however long the slowest
-  // player took and dropped the reveal on people mid-read. advance_room()
-  // enforces this too; asking early just wastes a request.
-  if (left > 0.4) {
-    await showRevealIfDue(s);
+    num.textContent = '—';
+    arc.setAttribute('stroke-dashoffset', String(CIRC));
     return;
   }
+
+  const revealing = isRevealing(s);
+  const until = revealing ? Date.parse(s.next_at) : Date.parse(s.deadline);
+  const total = revealing ? REVEAL_SECONDS : s.seconds_per_question;
+  const left = Math.max(0, (until - serverNow()) / 1000);
+
+  num.textContent = String(Math.ceil(left));
+  arc.setAttribute('stroke-dashoffset', String(CIRC * (1 - Math.min(1, left / total))));
+  // Different colour for the five seconds that belong to the answer.
+  arc.classList.toggle('timer__fill--reveal', revealing);
+}
+
+/**
+ * Move the room on to the next question. Only called once the reveal has had
+ * its five seconds; advance_room() enforces the same rule, so an early call
+ * is a wasted request rather than a short-changed reveal.
+ */
+async function maybeAdvance(s) {
+  if (live.advancing || s.status !== 'playing') return;
 
   live.advancing = true;
   try {
@@ -382,6 +442,7 @@ function render(s) {
   // The round is started but not running: the ten seconds between the host
   // pressing the button and question one.
   const pre = startsIn(s) > 0;
+  const revealing = isRevealing(s);
 
   $('eyebrow').textContent = `Room ${s.code}`;
   $('title').textContent =
@@ -393,10 +454,14 @@ function render(s) {
   $('submeta').textContent = `${s.question_count} questions · ${s.seconds_per_question}s each`;
   $('round-note').textContent = s.status === 'playing' ? `${s.index + 1} / ${s.total}` : '';
   $('progress-line').textContent =
+    revealing ? 'Answer' :
     s.status === 'playing' ? `Question ${s.index + 1}` :
     s.status === 'finished' ? 'Finished' : 'Not started';
   $('progress-sub').textContent =
-    s.status === 'playing' ? `${s.players.filter((p) => p.answered).length} of ${s.players.length} answered` : '';
+    revealing ? `Question ${s.index + 1} of ${s.total}` :
+    s.status === 'playing'
+      ? `${s.players.filter((p) => p.answered).length} of ${s.players.length} answered`
+      : '';
 
   renderPlayers(s);
 
@@ -435,8 +500,11 @@ function render(s) {
   }
 
   if (s.status === 'playing') {
-    $('answered-note').textContent =
-      `${s.players.filter((p) => p.answered).length} of ${s.players.length} answered`;
+    const inNow = s.players.filter((p) => p.answered).length;
+    const right = s.players.filter((p) => p.last_correct === true).length;
+    $('answered-note').textContent = revealing
+      ? `${right} of ${s.players.length} got it`
+      : `${inNow} of ${s.players.length} answered`;
   }
 
   if (s.status === 'finished') {
@@ -504,7 +572,10 @@ async function refresh() {
   live.refreshing = true;
 
   try {
-    render(await roomState(roomId));
+    const s = await roomState(roomId);
+    // Before render: every deadline it draws is compared against this.
+    if (s?.server_now) live.skew = Date.parse(s.server_now) - Date.now();
+    render(s);
     live.misses = 0;
   } catch (err) {
     // A dropped request mid-match does not deserve a red bar; the next poll
@@ -654,7 +725,25 @@ async function startRoomView() {
       return;
     }
 
-    maybeAdvance(s, paintTimer(s));
+    if (s.status !== 'playing') return;
+
+    paintTimer(s);
+    if (!isRevealing(s)) return;
+
+    // The question has just closed. The scores and the tick marks only arrive
+    // with a room_state, so ask for one now instead of waiting out the poll —
+    // otherwise the reveal is up for a second or two before the board agrees
+    // with it. Keyed on reveal_at, so once per question.
+    if (live.closedFor !== s.reveal_at) {
+      live.closedFor = s.reveal_at;
+      showRevealIfDue(s);
+      refresh();
+      return;
+    }
+
+    showRevealIfDue(s);
+
+    if (s.next_at && serverNow() >= Date.parse(s.next_at)) maybeAdvance(s);
   }, 250);
 }
 

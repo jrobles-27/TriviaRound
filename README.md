@@ -41,8 +41,10 @@ supabase/match-rules.sql  The match clock decides; host picks categories
 supabase/room-recycle.sql  A finished room goes back in the pool after 2 minutes
 supabase/fix-room-state.sql  room_state() writes a heartbeat, so it cannot be STABLE
 supabase/match-private.sql  Room passwords, two players minimum, 10s countdown
+supabase/match-reveal.sql  A 5s answer reveal, held-back scores, who got it right
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/admin-paging.sql  The question list: pages, category filter, sorting
+supabase/guest-daily.sql  The daily round without an account
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
 supabase/fix-true-false.sql  One-off: TRUE/FALSE in capitals back to Yes/No
@@ -71,8 +73,8 @@ tools/version_assets.py    Stamps one cache-busting version on every page
 Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
-`match-private.sql`, `contribute.sql`, `admin-paging.sql`, `push.sql`,
-`revoke-internals.sql`,
+`match-private.sql`, `match-reveal.sql`, `contribute.sql`, `admin-paging.sql`,
+`guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
@@ -89,14 +91,29 @@ them somewhere that does not guess. `import_questions.py` warns about both.
 A two-option question is answered **Yes / No**, not True / False — the bank
 is all one way now, and the importer says so when a file is not.
 
-**Why that last one exists.** Postgres grants EXECUTE on a new function to
-PUBLIC, and every role inherits PUBLIC. So `revoke all on function f() from
-anon, authenticated` revokes a grant those roles never had and leaves the
-function wide open — it reads like a lock and is a no-op. Revoke from
-`public`. `create or replace` re-grants to PUBLIC every time, so rerun
-`revoke-internals.sql` after touching those functions, and check with
-`has_function_privilege('authenticated', oid, 'execute')` rather than reading
-the source.
+**Why that last one exists.** A new function here is granted to clients twice
+over, by two different mechanisms, and shutting only one of them leaves the
+function open.
+
+1. Postgres grants EXECUTE on a new function to PUBLIC, and every role
+   inherits PUBLIC. So `revoke all on function f() from anon, authenticated`
+   revokes a grant those roles never had: it reads like a lock and is a no-op.
+2. This project also carries Supabase's default privileges, which grant
+   EXECUTE on new functions in `public` to `anon`, `authenticated` and
+   `service_role` **by name**. A named grant is not a PUBLIC grant, so
+   revoking from `public` does not touch it either.
+
+Revoke from `public` *and* from the roles you mean to exclude.
+`create or replace` re-grants both ways every time, so rerun
+`revoke-internals.sql` after touching those functions. Never read the source
+to decide whether a function is locked — ask the database:
+
+```sql
+select p.proname, p.proacl::text,
+       has_function_privilege('authenticated', p.oid, 'execute')
+from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+where n.nspname = 'public' and p.proname = 'the_function';
+```
 
 ## The theme
 
@@ -309,6 +326,37 @@ Add a `CNAME` file containing the bare domain, point the DNS at GitHub, then
 update the Supabase **Site URL** and **Redirect URLs** to match. The Google
 Cloud redirect URI does not change — it points at Supabase, not at your site.
 
+## Playing without an account
+
+The daily round is open to anyone. A Google sign-in before the first question
+is the most expensive thing on the site — it is a decision, and it comes
+before the visitor has any reason to make one — so the round does not ask, and
+the invitation goes on the results screen instead, where there is something to
+point at.
+
+Two functions in `guest-daily.sql`, both small:
+
+- `guest_daily()` returns today's ten questions. No attempt row, no answers,
+  no streak, no place on any board. Nothing about a guest round is written
+  down, which is both the point and the reason to sign in afterwards.
+- `grade_daily_question()` grades one answer. It refuses any question that is
+  not in today's daily set, so it cannot be used to walk the bank. It is
+  granted to `anon` and revoked from `authenticated`, so a member's own round
+  still goes through `submit_answer()`, which records it and allows one answer
+  per question.
+
+Random and Sprint stay signed-in only: they count towards a record, so they
+need somebody to count for. `play.html` says so on the mode chooser rather
+than letting someone pick a mode and meet a wall on the other side of the tap.
+
+**The trade-off, stated plainly.** Any endpoint that grades an answer for a
+caller with no identity can be asked the same question four times. Someone
+can open a private window, learn today's ten answers, and then sign in and
+score ten out of ten. That was always possible in principle — a member could
+read the answers by playing — but it is now cheap, and the daily board rests
+on people not wanting to. If that stops being true the fix is to serve guests
+a separate ten rather than today's ten.
+
 ## How cheating is prevented
 
 `questions` has no SELECT policy, so no client can read `correct_index`, even
@@ -319,6 +367,8 @@ attempt belongs to you, that the question is part of that round, and that you
 have not already answered it, then writes the score itself. The browser is never
 trusted with a score.
 
+The one deliberate hole is the guest daily round, described above.
+
 ## Match rooms
 
 Twelve rooms exist permanently and are reset rather than created. The first
@@ -326,10 +376,40 @@ player into an empty room becomes host and picks the length (5–20 questions)
 and the clock (5–30 seconds). Up to ten players.
 
 There is no background worker. `advance_room()` is idempotent and takes the
-index it expects to move on from, so every client can safely call it on a timer;
-it only advances when the clock has run out or everyone has answered. The
-deadline is a server timestamp, and `submit_room_answer()` discards an answer
-that arrives late, so a doctored client clock buys nothing.
+index it expects to move on from, so every client can safely call it on a
+timer. It is the clock that ends a question, never everyone having answered —
+the people who answered first are still reading, and the reveal has to land on
+all of them at once.
+
+**A question has three moments**, all of them server timestamps:
+
+| | | |
+|---|---|---|
+| `deadline` | `round_started_at + seconds_per_question` | the clock runs out |
+| `reveal_at` | `deadline + 1s` | the answer opens |
+| `next_at` | `reveal_at + 5s` | the next question |
+
+The second is the one to be careful with. `reveal_at` is deliberately the same
+instant as the late-answer cut-off in `submit_room_answer()`: before, an answer
+arriving in the second after the deadline still scored while `room_reveal()`
+had already opened, so a crafted client could read the answer and then send it.
+One instant, both rules — a question is either answerable or knowable, never
+both. Move one and you must move the other.
+
+**Scores are held back to the reveal.** `submit_room_answer()` adds points to
+`room_players.score` as they are earned, but `room_state()` does not hand that
+column out: it sums `room_answers` over the questions whose reveal has already
+opened. Otherwise the scoreboard jumped the moment somebody answered, which
+told the whole room who was right while the question was still live. Each
+player also carries `last_correct` — true, false, or null for no answer —
+and it is null for everyone until the reveal opens.
+
+`room_state()` also returns `server_now`, and `match.js` compares every
+deadline against that rather than against `Date.now()`. A browser a few
+seconds fast saw each new question as already expired and asked to advance
+immediately, which is one half of "it just skipped to the next one"; the other
+half was the client only ever asking for the reveal while the clock still had
+time left, which is exactly when `room_reveal()` returns null.
 
 Rooms free themselves through `sweep_rooms()`, which resets any room whose
 players have all been gone for 90 seconds, or that finished more than 10

@@ -536,6 +536,8 @@ button.btn--primary:disabled {
 .timer__num { position: absolute; font-size: 13px; font-weight: 750; font-variant-numeric: tabular-nums; }
 .timer__track { stroke: var(--fill); }
 .timer__fill { stroke: var(--blue); transition: stroke-dashoffset 0.3s linear; }
+/* The five seconds that belong to the answer, not to the question. */
+.timer__fill--reveal { stroke: var(--green); }
 
 /* ---------- artwork ---------- */
 
@@ -608,6 +610,19 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 .player--me .avatar--art { background: none; }
 .player__name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player__score { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Who got the question, shown on the scoreboard for the five seconds the
+   answer is up. A dash is nobody's answer, which is not the same as wrong. */
+.mark {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; flex: none; border-radius: 50%;
+  font-size: 12px; font-weight: 800; line-height: 1;
+}
+.mark--ok { background: var(--green); color: #FFFFFF; }
+.mark--no { background: var(--red); color: #FFFFFF; }
+/* Outlined rather than filled: the player on --fill-2 would swallow a
+   --fill-2 circle whole. */
+.mark--none { box-shadow: inset 0 0 0 1.5px var(--sep); color: var(--muted); }
 
 .errorbar { background: var(--h6-soft); color: var(--text); border-radius: var(--r-md); padding: 13px 17px; font-size: 14px; font-weight: 550; }
 
