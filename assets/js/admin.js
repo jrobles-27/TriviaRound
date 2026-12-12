@@ -320,7 +320,7 @@ async function loadQuestions() {
 
   const body = clear($('questions-body'));
   if (!rows.length) {
-    body.append(el('tr', {}, [el('td', { colspan: '8', text: 'No questions match.' })]));
+    body.append(el('tr', {}, [el('td', { colspan: '9', text: 'No questions match.' })]));
     return;
   }
 
@@ -346,6 +346,13 @@ async function loadQuestions() {
         el('td', { class: 'num', text: String(q.asked) }),
         el('td', { class: 'num', text: q.accuracy == null ? '—' : `${q.accuracy}%` }),
         el('td', {}, [select]),
+        el('td', {
+          class: 'num',
+          text: q.edited ? fmtShortDate(new Date(q.updated_at)) : '—',
+          title: q.edited
+            ? `Last edited ${new Date(q.updated_at).toLocaleString()}`
+            : 'Not edited since it was added',
+        }),
         el('td', {}, [
           el('button', {
             class: 'btn',
@@ -395,14 +402,15 @@ function paintSortHeads() {
 /**
  * Clicking the column you are already sorted by turns it round; clicking a
  * new one starts it in the order that is useful for that column. Ascending
- * ids and prompts, descending counts — nobody opens a list of five thousand
- * questions to see the least answered one first.
+ * ids and prompts, descending counts and dates — nobody opens a list of five
+ * thousand questions to see the least answered one, or the one edited
+ * longest ago, first.
  */
 function sortBy(col) {
   if (qView.sort === col) qView.desc = !qView.desc;
   else {
     qView.sort = col;
-    qView.desc = ['asked', 'accuracy', 'id'].includes(col);
+    qView.desc = ['asked', 'accuracy', 'id', 'updated'].includes(col);
   }
   qView.page = 1;
   loadQuestions();

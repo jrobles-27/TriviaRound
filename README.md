@@ -47,6 +47,7 @@ supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/admin-paging.sql  The question list: pages, category filter, sorting
 supabase/admin-categories.sql  Add, rename and remove categories from the panel
 supabase/admin-find.sql    The question search also matches an id
+supabase/question-updated.sql  questions.updated_at, and an Edited column
 supabase/guest-daily.sql  The daily round without an account
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
@@ -77,7 +78,8 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
 `match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
-`admin-categories.sql`, `admin-find.sql`, `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
+`admin-categories.sql`, `admin-find.sql`, `question-updated.sql`,
+`guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
@@ -474,6 +476,26 @@ the row. The id is the only handle an edit cannot change. Saving also leaves a
 **Show it in the list** button next to "Saved as question 6102" — it puts that
 id in the search box, opens both filters to everything and switches to the
 Questions tab, so the row you just saved is the only one on screen.
+
+**The Edited column** sorts by `questions.updated_at`, which a trigger sets on
+every write — four paths reach the table (the editor, the status dropdown, a
+one-off script, an admin writing through the REST API) and the table should not
+depend on all four remembering. Sorting by it puts the questions you last
+corrected at the top, which is the other way back to one.
+
+Before that column existed, the only trace an edit left was the row's physical
+position: a bulk-imported table sits in the heap in id order, an `UPDATE`
+rewrites the row at the end, so an edited row ends up out of line with its id.
+That is how questions 3024 and 5186 were identified as the two edited by hand.
+It is a trick and not an answer — it cannot survive a `VACUUM FULL`, and it
+cannot tell a panel edit from a `fix-*.sql` run.
+
+Existing rows were backfilled from `created_at`, not from the time the column
+was added: the table cannot say when something was edited before it recorded
+it, and marking all 6,543 questions as edited that day would have been worse
+than admitting the gap. So **"edited" means "created, or edited since 12
+December 2026"**, and the two questions corrected before then read as
+untouched until the next time they are saved.
 
 Editing fills the whole form, the source URL and tags included. It has to:
 `admin_save_question` is given the entire question and writes every column, so
