@@ -46,6 +46,7 @@ supabase/room-host.sql   The room hands itself on when the host disappears
 supabase/contribute.sql   Suggestions from players, and the admin queue
 supabase/admin-paging.sql  The question list: pages, category filter, sorting
 supabase/admin-categories.sql  Add, rename and remove categories from the panel
+supabase/admin-find.sql    The question search also matches an id
 supabase/guest-daily.sql  The daily round without an account
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
@@ -76,7 +77,7 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `content.sql`, `admin.sql`, `country.sql`, `modes.sql`, `daily-no-reuse.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
 `match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
-`admin-categories.sql`, `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
+`admin-categories.sql`, `admin-find.sql`, `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.
@@ -464,6 +465,22 @@ It has seven tabs: site stats with a 14-day chart and the hardest questions,
 the report queue, the suggestion queue from the Contribute page, a question
 browser with paging, a category filter and sorting, a single-question editor,
 CSV bulk import, and categories.
+
+**The search box takes an id as well as text.** This matters because of what
+an edit does: correcting a question's wording takes it out of the search that
+found it, and changing its status takes it out of the status filter, so after
+a save the text you searched for is the one thing that no longer leads back to
+the row. The id is the only handle an edit cannot change. Saving also leaves a
+**Show it in the list** button next to "Saved as question 6102" — it puts that
+id in the search box, opens both filters to everything and switches to the
+Questions tab, so the row you just saved is the only one on screen.
+
+Editing fills the whole form, the source URL and tags included. It has to:
+`admin_save_question` is given the entire question and writes every column, so
+a field the form leaves blank is a field the save clears. For the same reason
+the status select carries *retired* — a select handed a value it has no option
+for goes blank, and a blank status saves as `draft`, which would quietly
+unpublish the question being corrected.
 
 **Categories** are rows in a table, and everything that lists them reads that
 table — the Random picker, a match host's subjects, both admin dropdowns, the

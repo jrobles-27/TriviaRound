@@ -408,6 +408,26 @@ function sortBy(col) {
   loadQuestions();
 }
 
+/**
+ * Put a question in the list and nothing else: its id in the search box, every
+ * filter wide open, page one. The id is the only handle an edit cannot change
+ * — correcting the wording takes a question out of the search that found it,
+ * and changing the status takes it out of the status filter — so this is what
+ * "show me the one I just saved" has to be built on.
+ */
+function showInList(id) {
+  $('q-search').value = String(id);
+  $('q-status').value = 'all';
+  $('q-category').value = 'all';
+  qView.page = 1;
+  setPanel('questions');
+}
+
+/**
+ * Load a question into the Add form. Every field the form writes back has to
+ * be filled here, including the ones further down the page: readForm() sends
+ * the whole question, so a field left blank here is a field cleared on save.
+ */
 function editQuestion(q) {
   setPanel('add');
   $('f-id').value = q.id;
@@ -418,7 +438,15 @@ function editQuestion(q) {
   $('f-difficulty').value = q.difficulty;
   $('f-explanation').value = q.explanation ?? '';
   $('f-country').value = q.country ?? '';
+  $('f-source').value = q.source_url ?? '';
+  $('f-tags').value = (q.tags ?? []).join(', ');
   $('f-status').value = q.status;
+  // A select handed a value it has no option for goes blank, and a blank
+  // status saves as draft — which would quietly unpublish the question.
+  if ($('f-status').value !== q.status) {
+    $('f-status').append(el('option', { value: q.status, text: q.status }));
+    $('f-status').value = q.status;
+  }
   $('add-note').textContent = `Editing question ${q.id}`;
 }
 
@@ -501,9 +529,19 @@ async function initAddForm() {
     $('f-save').disabled = true;
     try {
       const id = await adminSaveQuestion(q);
-      $('add-note').textContent = `Saved as question ${id}`;
       resetForm();
-      $('add-note').textContent = `Saved as question ${id}`;
+      // resetForm() clears the note, so the note is written after it. The
+      // button is the point: a saved question used to be a number on screen
+      // and nothing to click, and the list could not look that number up.
+      clear($('add-note')).append(
+        el('span', { text: `Saved as question ${id} · ` }),
+        el('button', {
+          type: 'button',
+          class: 'linkbtn',
+          text: 'Show it in the list',
+          onclick: () => showInList(id),
+        })
+      );
     } catch (err) {
       showError(err);
     } finally {

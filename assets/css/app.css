@@ -437,6 +437,16 @@ button.btn--primary:disabled {
 .sortbtn--on[data-dir='desc']::after { content: '\2193'; }
 .sortbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
+/* A button that sits inside a line of text — the one after "Saved as question
+   6102". A .btn there would outweigh the sentence it belongs to, so this takes
+   the surrounding type and says it is a control with colour alone. */
+.linkbtn {
+  border: 0; background: transparent; padding: 0; cursor: pointer;
+  font: inherit; color: var(--blue); font-weight: 600;
+}
+.linkbtn:hover { text-decoration: underline; }
+.linkbtn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
 /* The pager under a long table. */
 .pager {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
