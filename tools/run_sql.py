@@ -18,6 +18,7 @@ Usage:
     python tools/run_sql.py --all
     python tools/run_sql.py supabase/country.sql
     python tools/run_sql.py --sql "select count(*) from public.questions;"
+    python tools/run_sql.py audit.sql --csv out.csv
 
 A personal access token can reach every project on the account, so generate
 one for this, use it, and revoke it when the setup is done.
@@ -26,6 +27,7 @@ one for this, use it, and revoke it when the setup is done.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import os
 import sys
@@ -74,6 +76,32 @@ def run_sql(ref: str, token: str, sql: str):
         return False, f"could not reach the Management API: {err.reason}"
 
 
+def write_csv(path: Path, rows: list) -> None:
+    """Rows as the API returned them, flattened enough for a spreadsheet.
+
+    A jsonb or array column arrives as a Python list or dict; csv would write
+    its repr, which is not what anyone opening the file wants to read. Lists
+    of scalars become `a | b | c` and anything else becomes JSON.
+    """
+    def flat(v):
+        if v is None:
+            return ""
+        if isinstance(v, list) and all(not isinstance(x, (list, dict)) for x in v):
+            return " | ".join("" if x is None else str(x) for x in v)
+        if isinstance(v, (list, dict)):
+            return json.dumps(v, ensure_ascii=False)
+        return v
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # utf-8-sig: Excel reads a plain UTF-8 CSV as the system codepage and
+    # turns every accented character into noise.
+    with path.open("w", newline="", encoding="utf-8-sig") as fh:
+        w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+        w.writeheader()
+        for row in rows:
+            w.writerow({k: flat(v) for k, v in row.items()})
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="Run SQL against the Supabase project.")
     ap.add_argument("files", nargs="*", type=Path)
@@ -81,6 +109,8 @@ def main() -> int:
     ap.add_argument("--sql", help="Run one statement given on the command line")
     ap.add_argument("--list", action="store_true", help="Show the file order and stop")
     ap.add_argument("--dry-run", action="store_true", help="Say what would run, send nothing")
+    ap.add_argument("--csv", type=Path, metavar="PATH",
+                    help="Write the last statement's rows to a CSV instead of printing them")
     args = ap.parse_args()
 
     if args.list:
@@ -135,10 +165,14 @@ def main() -> int:
             return 1
         if isinstance(result, list) and result:
             print(f"ok ({len(result)} row{'s' if len(result) != 1 else ''})")
-            for row in result[:20]:
-                print(f"     {row}")
-            if len(result) > 20:
-                print(f"     …and {len(result) - 20} more")
+            if args.csv:
+                write_csv(args.csv, result)
+                print(f"     wrote {args.csv}")
+            else:
+                for row in result[:20]:
+                    print(f"     {row}")
+                if len(result) > 20:
+                    print(f"     ...and {len(result) - 20} more")
         else:
             print("ok")
 

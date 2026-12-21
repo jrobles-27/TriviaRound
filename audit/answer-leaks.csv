@@ -1,0 +1,530 @@
+﻿rarest,leak_words,id,category,prompt,answer,options
+1,malong,1789,Art & Design,"Which Filipino term refers to the tubular skirt worn by Muslim Filipinos, the malong?",Malong,Saya | Malong | Tapis | Patadyong
+1,gogh,2479,Art & Design,Which museum is in Amsterdam and houses Van Gogh's works?,Van Gogh Museum,Van Gogh Museum | Mauritshuis | Rijksmuseum | Stedelijk Museum
+1,miniskirt,2497,Art & Design,Which fashion trend was a miniskirt popularised by Mary Quant?,Miniskirt,Poodle skirt | Bell-bottoms | Flapper dress | Miniskirt
+1,angora,2503,Art & Design,Which fabric comes from Angora rabbits?,Angora wool,Angora wool | Alpaca | Cashmere | Mohair
+1,salesman,6949,Art & Design,"Which Arthur Miller play follows salesman Willy Loman, whose American dream falls apart?",Death of a Salesman,Death of a Salesman | A View from the Bridge | All My Sons | The Crucible
+1,didi,5621,Business,"Which Chinese ride-hailing company, formerly known as Didi Dache, dominates the Chinese market?",Didi,Uber | Didi | Grab | Gojek
+1,lamborghini,7009,Business,"Which Italian company, founded by Ferruccio Lamborghini in 1963, started by making tractors before turning to supercars?",Lamborghini,Maserati | Pagani | Lamborghini | Ferrari
+1,columbo,3181,Film & TV,Which TV series features a detective named Columbo?,Columbo,Poirot | Kojak | Monk | Columbo
+1,downton,3188,Film & TV,Which TV series features the Crawley family at Downton?,Downton Abbey,Bridgerton | Victoria | The Crown | Downton Abbey
+1,naruto,3192,Film & TV,Which Japanese anime features a ninja named Naruto?,Naruto,Bleach | One Piece | Naruto | Fairy Tail
+1,moonlight,4567,Film & TV,Which film won the Oscar for Best Picture for 2016 after the Moonlight mix-up?,Moonlight,Moonlight | Fences | La La Land | Arrival
+1,encantadia,5508,Film & TV,Which Filipino fantasy TV series from 2005 featured Marian Rivera and Richard Gutierrez in Encantadia?,Encantadia,Mulawin | Darna | Voltes V | Encantadia
+1,hamlin | mcgill,6406,Film & TV,"Which law firm, led by Chuck McGill and Howard Hamlin, do Jimmy and Kim fight against in Better Call Saul?","Hamlin, Hamlin and McGill","Davis and Main | Hamlin, Hamlin and McGill | Sandpiper | Schweikart and Cokely"
+1,schrute,6410,Film & TV,Dwight Schrute in The Office US runs a side business on his family's beet farm called what?,Schrute Farms,Schrute Farms | Beet Acres | Farm Dunder | Dwight's Barn
+1,tavern,6459,Film & TV,"Which tavern, owned by a grumpy bartender, is Homer Simpson's favourite drinking spot in The Simpsons?",Moe's Tavern,The Drunken Clam | Cheers | MacLaren's Pub | Moe's Tavern
+1,cafe,6466,Film & TV,"Which cafe do Jerry, George, Elaine and Kramer often meet in Seinfeld?",Monk's Cafe,Paddy's Pub | Cheers | Central Perk | Monk's Cafe
+1,ralph,6877,Film & TV,"Which 2012 Disney animated film features Ralph, a villain from an arcade game who wants to be a hero?",Wreck-It Ralph,Tron | Wreck-It Ralph | Big Hero 6 | Bolt
+1,andor,6884,Film & TV,"Which Star Wars series, which premiered in 2022, stars Diego Luna as the rebel spy Cassian Andor?",Andor,The Mandalorian | Ahsoka | Andor | Obi-Wan Kenobi
+1,fawlty,7662,Film & TV,"Which British comedy series, written by John Cleese and Connie Booth, is set in a seaside hotel run by Basil Fawlty?",Fawlty Towers,Fawlty Towers | Yes Minister | Blackadder | Only Fools and Horses
+1,goblin,7673,Film & TV,Which Korean TV drama of 2016 features a immortal goblin who needs a human bride to end his curse?,Goblin,My Love from the Star | Hotel del Luna | Descendants of the Sun | Goblin
+1,oprah | winfrey,7676,Film & TV,"Which American TV talk show host, known for the Oprah Winfrey Show, became the first Black woman billionaire?",Oprah Winfrey,Tyra Banks | Whoopi Goldberg | Oprah Winfrey | Ellen DeGeneres
+1,casablanca,8196,Film & TV,Which 1942 film starring Humphrey Bogart and Ingrid Bergman is set in Casablanca?,Casablanca,Key Largo | To Have and Have Not | Casablanca | The Maltese Falcon
+1,soursop,1266,Food,Which fruit is also known as soursop in English and guyabano in Filipino?,Soursop,Papaya | Jackfruit | Custard apple | Soursop
+1,pandan,1564,Food,Which Filipino cold dessert is a salad of young coconut and pandan?,Buko pandan,Taho | Halo-halo | Buko pandan | Mais con yelo
+1,toblerone,2293,Food,Which Swiss chocolate brand makes the Toblerone bar?,Toblerone,Lindt | Sprungli | Toblerone | Cailler
+1,chicken | waffles,2355,Food,Which American southern dish is fried chicken and waffles?,Chicken and waffles,Grits | Gumbo | Chicken and waffles | Jambalaya
+1,nutmeg,2400,Food,Which spice is made from the seed of the nutmeg tree and also yields mace?,Nutmeg,Coriander | Cardamom | Nutmeg | Cumin
+1,coriander,2401,Food,Which herb is called coriander in the UK and cilantro in the US?,Coriander,Basil | Dill | Parsley | Coriander
+1,agave,2411,Food,Which sweetener is made from the sap of the agave plant?,Agave syrup,Maple syrup | Honey | Agave syrup | Molasses
+1,stevia,2412,Food,Which sweetener comes from the stevia plant?,Stevia,Sucralose | Stevia | Saccharin | Aspartame
+1,vanilla,2415,Food,Which bean pods are the source of vanilla flavour?,Vanilla orchid,Vanilla orchid | Coffee | Cacao | Carob
+1,mami,5485,Food,"Which Filipino noodle soup, topped with fried garlic and calamansi, is called mami?",Mami,Sotanghon soup | Lomi | Batchoy | Mami
+1,isaw,5489,Food,"Which Filipino street food, skewered chicken intestines grilled in a sweet sauce, is called isaw?",Isaw,Isaw | Betamax | Kwek-kwek | Fish ball
+1,congo,495,Geography,Which African river flows through the Democratic Republic of the Congo and shares its name with a country?,Congo River,Congo River | Niger River | Zambezi River | Limpopo River
+1,bhutan,2192,Geography,"Which country is home to the Himalayan kingdom Bhutan, known for Gross National Happiness?",Bhutan,Nepal | Bhutan | Tibet | Sikkim
+1,surigao,4444,Geography,What is the capital of Surigao del Norte?,Surigao City,Siargao | Del Carmen | Dapa | Surigao City
+1,juanico,4995,Geography,Which strait separates the islands of Samar and Leyte from Luzon and is crossed by the San Juanico Bridge?,San Juanico Strait,San Juanico Strait | Surigao Strait | San Bernardino Strait | Mindoro Strait
+1,ottawa,7414,Geography,"Which city is the capital of Canada, located in Ontario along the Ottawa River?",Ottawa,Toronto | Montreal | Ottawa | Vancouver
+1,guanajuato,8057,Geography,"Which Mexican city, a colonial town in the state of Guanajuato, is known for its colorful hillside houses and mummies museum?",Guanajuato,Puebla | Merida | Guanajuato | Oaxaca
+1,umami,5280,Health & Body,"Which of the four basic tastes is detected by receptors for glutamate and called umami, from the Japanese for savoury?",Umami,Sour | Salty | Bitter | Umami
+1,ampalaya,5710,Health & Body,"Which Filipino vegetable, bitter gourd, is used to help control blood sugar and is called ampalaya?",Ampalaya,Talong | Ampalaya | Kalabasa | Sitaw
+1,alexandria,1303,History,Which ancient wonder stood in Alexandria and guided ships?,Lighthouse of Alexandria,Temple of Artemis | Hanging Gardens | Lighthouse of Alexandria | Colossus of Rhodes
+1,rhodes,1988,History,Which ancient wonder was a statue of the sun god at Rhodes?,Colossus of Rhodes,Colossus of Rhodes | Lighthouse of Alexandria | Temple of Artemis | Statue of Zeus
+1,aksum,3998,History,Which ancient kingdom was ruled from Aksum?,Kingdom of Aksum,Songhai Empire | Kingdom of Mali | Kingdom of Kush | Kingdom of Aksum
+1,airlift | berlin,4051,History,Which airlift in 1948-49 supplied West Berlin?,Berlin Airlift,Operation Overlord | Truman Doctrine | Marshall Plan | Berlin Airlift
+1,1812,4123,History,Which war from 1812 to 1815 was fought between the US and Britain?,War of 1812,War of 1812 | Revolutionary War | Civil War | Mexican-American War
+1,khafre,7959,History,Which Egyptian pharaoh is associated with the Great Sphinx and pyramid of Khafre at Giza?,Khafre,Khafre | Khufu | Menkaure | Djoser
+1,indus | valley,7962,History,Which ancient civilisation built the cities of Mohenjo-daro and Harappa in the Indus Valley?,Indus Valley Civilization,Mesopotamian civilization | Indus Valley Civilization | Mycenaean civilization | Minoan civilization
+1,nazca,7966,History,"Which ancient Andean civilisation created the Nazca Lines, giant geoglyphs in the Peruvian desert?",Nazca culture,Nazca culture | Moche | Inca | Chavin
+1,evacuation,7974,History,"Which 1940 evacuation saw over 330,000 Allied troops rescued from beaches in France?",Dunkirk evacuation,Dunkirk evacuation | Operation Market Garden | Battle of Britain | D-Day
+1,mesa,736,Language,Which Spanish word did the Tagalog word mesa come from?,Mesa,Cuarto | Puerta | Mesa | Silla
+1,affect,5760,Language,"Often confused with its counterpart, which word means to have a negative effect on something, as in the phrase the storm will affect crops?",Affect,Effect | Affect | Infect | Afflict
+1,grimm,1073,Literature,Who wrote the fairy tale collection known as Grimm's Fairy Tales?,Jacob and Wilhelm Grimm,Aesop | Jacob and Wilhelm Grimm | Hans Christian Andersen | Charles Perrault
+1,charlotte,2221,Literature,Which children's novel by E. B. White features a spider named Charlotte?,Charlotte's Web,The Trumpet of the Swan | Charlotte's Web | Babe | Stuart Little
+1,gilgamesh,3802,Literature,Which epic poem features the hero Gilgamesh?,Epic of Gilgamesh,The Odyssey | The Iliad | Beowulf | Epic of Gilgamesh
+1,edda,3808,Literature,Which Norse collection of myths is called the Poetic Edda or Prose Edda?,Edda,Kalevala | Edda | Beowulf | Nibelungenlied
+1,roland,3811,Literature,Which French epic features Roland?,Song of Roland,Beowulf | El Cid | Nibelungenlied | Song of Roland
+1,malala,7453,Literature,"Which Malala Yousafzai memoir, written with Christina Lamb, recounts her fight for girls' education in Pakistan?",I Am Malala,Educated | I Am Malala | The Diary of a Young Girl | Becoming
+1,darangen,7459,Literature,"Which Filipino epic, from the Maranao people of Mindanao, is known as the Darangen?",Darangen,Tuwaang | Hudhud | Ibalon | Darangen
+1,quadratic,2856,Mathematics,Which formula gives the roots of a quadratic equation?,Quadratic formula,Euler's formula | Heron's formula | Quadratic formula | Binomial formula
+1,bossa | nova,1421,Music,Which Brazilian music style is known for the bossa nova rhythm?,Bossa nova,Bossa nova | Samba | Tango | Salsa
+1,aegis,3053,Music,Which Philippine musical features the songs of Aegis?,Rak of Aegis,Ang Larawan | Himala | Katy! | Rak of Aegis
+1,moulin | rouge,3233,Music,Which musical is set in a Parisian cabaret called the Moulin Rouge?,Moulin Rouge!,Moulin Rouge! | Chicago | Cabaret | Gigi
+1,zeppelin,3234,Music,Which rock band released the album Led Zeppelin IV?,Led Zeppelin,Black Sabbath | The Who | Led Zeppelin | Deep Purple
+1,pamulinawen,3630,Music,Which Filipino folk song is Ilocano and about a lady called Pamulinawen?,Pamulinawen,Dandansoy | Pamulinawen | Manang Biday | Pilipinas Kong Mahal
+1,mamamoo,6734,Music,"Which four-member girl group from MAMAMOO's agency RBW is known for powerful vocals and the hit Hip, released in 2019?",MAMAMOO,Apink | MAMAMOO | Oh My Girl | Brave Girls
+1,bamboo | pinas,7598,Music,"Which famous Philippine bamboo organ, in the Las Pinas church, is the only one of its kind in the world?",Las Pinas Bamboo Organ,Baclayon Organ | Las Pinas Bamboo Organ | Manila Cathedral Organ | San Agustin Pipe Organ
+1,iglesias,7615,Music,"Which Spanish singer, known for Bailamos and Hero, is the son of Julio Iglesias?",Enrique Iglesias,Luis Fonsi | Enrique Iglesias | Marc Anthony | Ricky Martin
+1,data | privacy,2911,Politics,Which Philippine law protects personal data and privacy?,Data Privacy Act of 2012,Cybercrime Prevention Act | Anti-Wiretapping Act | Freedom of Information Act | Data Privacy Act of 2012
+1,windsor,5263,Politics,Which British royal house has ruled since 1917 and changed its name from Saxe-Coburg and Gotha to Windsor?,House of Windsor,House of Tudor | House of Hanover | House of Stuart | House of Windsor
+1,dictatorship,5350,Politics,"Which type of government, in which a single person holds absolute power without legal limits, is called a dictatorship?",Dictatorship,Democracy | Dictatorship | Republic | Federation
+1,filibuster,5650,Politics,"Which tactic, in which a legislator speaks for a very long time to delay or block a vote, is called a filibuster?",Filibuster,Recess | Cloture | Filibuster | Veto
+1,health | reproductive,5655,Politics,"Which Philippine law, passed in 2012, provides a legal framework for reproductive health services, including family planning?",Reproductive Health Law,Reproductive Health Law | Anti-Violence Against Women Act | Magna Carta of Women | Safe Spaces Act
+1,ombudsman,5657,Politics,"Which constitutional body of the Philippines, headed by an Ombudsman, investigates complaints against public officials?",Office of the Ombudsman,Civil Service Commission | Commission on Audit | Office of the Ombudsman | Sandiganbayan
+1,wansapanataym,5905,Pop Culture,Which long-running fantasy anthology on ABS-CBN features stories of children and magic from the Wansapanataym?,Wansapanataym,Wansapanataym | Goin' Bulilit | Tropang Trumpo | Batibot
+1,sparkle,5961,Pop Culture,"Which GMA artist management arm, now named Sparkle, handles stars like Alden Richards and Barbie Forteza?",Sparkle GMA Artist Center,Sparkle GMA Artist Center | Star Magic | MJM Productions | Viva Artists
+1,voltes,5970,Pop Culture,Which GMA live-action series of 2023 is a remake of the anime Voltes V and starred Miguel Tanfelix and Radson Flores?,Voltes V: Legacy,Black Rider | Encantadia Chronicles: Sang'gre | Mulawin vs. Ravena | Voltes V: Legacy
+1,mango | peach,5978,Pop Culture,"Which Jollibee dessert, a fried turnover filled with sweet mango and peach, is among the most popular items on its menu?",Peach Mango Pie,Peach Mango Pie | Jolly Spaghetti | Burger Steak | Halo-halo Supreme
+1,inasal,5980,Pop Culture,"Which Filipino fast food chain, known for its chicken inasal and unlimited rice, was bought by Jollibee Foods Corporation in 2010?",Mang Inasal,Chowking | Greenwich | Mang Inasal | Max's
+1,panahon | tamang,6027,Pop Culture,"Which Eat Bulaga special, Tamang Panahon, on October 24, 2015, drew the show's highest rating of 50.8 percent?",Tamang Panahon,Bulaga Pa More | Tamang Panahon | Kalyeserye | Pinoy Henyo
+1,buhay | habang | susunod,6181,Pop Culture,"Which Ben&Ben song, from the 2023 film Rewind, is called Sa Susunod na Habang Buhay?",Sa Susunod na Habang Buhay,Kathang Isip | Leaves | Sa Susunod na Habang Buhay | Maybe the Night
+1,korina | morning,6247,Pop Culture,"Which Kris Aquino-hosted morning show, with co-host Korina Sanchez, ran from 2002 to 2004?",Morning Girls with Kris and Korina,Morning Girls with Kris and Korina | Kris TV | Game KNB? | Today with Kris Aquino
+1,hawking,3511,Science and Engineering,Which physicist proposed Hawking radiation?,Stephen Hawking,Carl Sagan | Stephen Hawking | Roger Penrose | Kip Thorne
+1,magnitude,3553,Science and Engineering,"Which scale measures earthquake magnitude, now widely used?",Moment magnitude scale,Saffir-Simpson scale | Moment magnitude scale | Mohs scale | Beaufort scale
+1,narra,5017,Science and Engineering,"Which Philippine tree, the national tree, produces hard reddish wood used for furniture and is called narra?",Narra,Molave | Acacia | Narra | Mahogany
+1,bosch | haber,7100,Science and Engineering,"Which process, developed by Fritz Haber and Carl Bosch, produces ammonia from nitrogen and hydrogen over an iron catalyst?",Haber-Bosch process,Haber-Bosch process | Ostwald process | Solvay process | Contact process
+1,gear,7170,Science and Engineering,Which type of gear arrangement lets a small gear drive a large gear to increase torque while reducing speed?,Gear reduction,Idler | Gear reduction | Direct drive | Overdrive
+1,komodo,7490,Science and Engineering,"Which lizard, found on Indonesian islands including Komodo, is the heaviest living lizard?",Komodo dragon,Iguana | Gila monster | Komodo dragon | Monitor lizard
+1,collider | large,7739,Science and Engineering,Which large particle accelerator near Geneva is the world's most powerful collider?,Large Hadron Collider,Tevatron | Large Hadron Collider | RHIC | LEP
+1,capoeira,3389,Sport,Which martial art originated in Brazil and uses capoeira-like moves with music?,Capoeira,Karate | Aikido | Judo | Capoeira
+1,indianapolis,3425,Sport,Which race is held on the Brickyard in Indianapolis?,Indianapolis 500,Indianapolis 500 | Le Mans | Daytona 500 | Monaco Grand Prix
+1,barangay | ginebra,5494,Sport,"Which Philippine basketball team, nicknamed Barangay Ginebra, is famous for its fan base in the PBA?",Barangay Ginebra San Miguel,Purefoods | Barangay Ginebra San Miguel | TNT Tropang Giga | Alaska Aces
+1,premier | volleyball,5496,Sport,Which Philippine league is the premier professional volleyball league for women?,Premier Volleyball League,Premier Volleyball League | Shakey's Super League | UAAP | NCAA
+1,ironman,5800,Sport,"Completed in three disciplines, swimming, cycling and running, which endurance event is held in Kona, Hawaii, as the Ironman World Championship?",Ironman Triathlon,Ultramarathon | Ironman Triathlon | Decathlon | Pentathlon
+1,morse,3928,Technology,Which inventor developed the Morse code and telegraph in the US?,Samuel Morse,Thomas Edison | Alexander Bell | Guglielmo Marconi | Samuel Morse
+1,taipei,3941,Technology,Which skyscraper in Taipei was once the tallest in the world?,Taipei 101,Petronas Towers | Shanghai Tower | Burj Khalifa | Taipei 101
+1,hedgehog | sonic,3977,Technology,Which game series features a hedgehog named Sonic?,Sonic the Hedgehog,Sonic the Hedgehog | Crash Bandicoot | Mario | Spyro
+1,raspberry,4691,Technology,Which company designed the Raspberry Pi computer?,Raspberry Pi Foundation,Dell | Intel | Apple | Raspberry Pi Foundation
+1,turing,5818,Technology,"Proposed by Alan Turing in 1950 as a way of judging whether a machine can exhibit human-like conversation, which test is named after him?",Turing test,Voight-Kampff test | Bechdel test | Rorschach test | Turing test
+1,eniac,5819,Technology,"Built in 1946 at the University of Pennsylvania and weighing about 27 tonnes, which early electronic general-purpose computer was known as ENIAC?",ENIAC,Mark I | UNIVAC | Colossus | ENIAC
+1,benz,7523,Technology,"Which German company produced the first practical automobile, the Motorwagen, patented by Karl Benz in 1886?",Benz and Cie,Daimler | Opel | NSU | Benz and Cie
+1,terminal,7536,Technology,"Which New York landmark, a railway terminal opened in 1913, is known for its vast concourse and ceiling mural of constellations?",Grand Central Terminal,Ellis Island | Penn Station | Union Station | Grand Central Terminal
+1,fiat,7541,Technology,"Which Italian automaker, founded in Turin in 1899, is known for the Fiat 500 and owned by Stellantis?",Fiat,Maserati | Alfa Romeo | Fiat | Lancia
+1,batangas | calapan,8128,Technology,Which Philippine ferry route links Batangas and Calapan in Mindoro?,Batangas-Calapan,Batangas-Calapan | Cebu-Bohol | Iloilo-Bacolod | Manila-Cebu
+1,auto,8136,Technology,Which Indian three-wheeled taxi is called an auto-rickshaw?,Auto-rickshaw,Tempo | Tonga | Cycle-rickshaw | Auto-rickshaw
+1,maglev | shanghai,8143,Technology,"Which Chinese maglev line, opened in 2004, links Pudong Airport with Shanghai?",Shanghai Maglev,Guangzhou Metro | Beijing Subway | Shanghai Maglev | Hong Kong MTR
+2,chanel,1778,Art & Design,Which designer founded the House of Chanel?,Coco Chanel,Coco Chanel | Gianni Versace | Christian Dior | Yves Saint Laurent
+2,johnston,2435,Art & Design,Which typeface was designed for the London Underground by Edward Johnston?,Johnston,Helvetica | Gill Sans | Futura | Johnston
+2,eames,2489,Art & Design,Which couple designed the Eames Lounge Chair?,Charles and Ray Eames,Charles and Ray Eames | George and Kitty Nelson | Eero and Lily Saarinen | Alvar and Aino Aalto
+2,bilbao | museum,5741,Art & Design,"Opened in 1997 and designed by Frank Gehry, which museum clad in titanium sparked the Bilbao effect of art-led urban regeneration?",Guggenheim Museum Bilbao,Centre Pompidou | Museo Soumaya | Tate Modern | Guggenheim Museum Bilbao
+2,eames,7835,Art & Design,"Which design icon, a molded plastic chair by Charles and Ray Eames, is displayed in MoMA?",Eames Lounge Chair,Wassily chair | Barcelona chair | Panton chair | Eames Lounge Chair
+2,johnston,7837,Art & Design,"Which British designer created the Tube map's iconic typeface, Johnston?",Edward Johnston,Harry Beck | Edward Johnston | Max Miedinger | Eric Gill
+2,tata,293,Business,Which Indian conglomerate was founded by Jamsetji Tata in 1868?,Tata Group,Reliance | Mahindra Group | Aditya Birla Group | Tata Group
+2,pldt,1876,Business,"Which Philippine telecom company is the largest, led by PLDT?",PLDT,Globe | Smart | DITO | PLDT
+2,customs,1890,Business,Which Philippine agency collects customs duties?,Bureau of Customs,SEC | Bureau of Customs | BSP | BIR
+2,honda,2626,Business,Which company was founded by Soichiro Honda?,Honda,Toyota | Honda | Nissan | Suzuki
+2,marketing,2642,Business,"Which marketing concept includes product, price, place and promotion?",Marketing mix,Value chain | Marketing mix | Porter's model | SWOT
+2,tata,4607,Business,Which Indian conglomerate makes Tata Motors vehicles?,Tata Group,Mahindra | Adani | Reliance | Tata Group
+2,chanel,5135,Business,"Which French fashion house, founded by a designer in the early 1910s, is known for the little black dress and Chanel No. 5?",Chanel,Dior | Louis Vuitton | Chanel | Hermes
+2,carnegie,5361,Business,Which Scottish-born industrialist built the Carnegie Steel Company and then gave away most of his fortune to libraries and education?,Andrew Carnegie,John D. Rockefeller | Andrew Carnegie | J. P. Morgan | Cornelius Vanderbilt
+2,matsushita,7889,Business,"Which Japanese company, founded by Konosuke Matsushita in 1918, was known by the brand name National before changing to Panasonic?",Matsushita Electric,Hitachi | Sony | Toshiba | Matsushita Electric
+2,heist,1849,Film & TV,Which Spanish series features heist masks of Salvador Dali?,Money Heist,Elite | Money Heist | Narcos | Dark
+2,marilyn,3169,Film & TV,Which actress played Marilyn in Some Like It Hot?,Marilyn Monroe,Grace Kelly | Marilyn Monroe | Audrey Hepburn | Elizabeth Taylor
+2,voyager,3180,Film & TV,Which TV series features the Starship Voyager?,Star Trek: Voyager,Star Trek: Enterprise | Star Trek: Discovery | Babylon 5 | Star Trek: Voyager
+2,pokemon,3196,Film & TV,Which Japanese anime features Pokemon and Ash Ketchum?,Pokemon,Beyblade | Pokemon | Digimon | Yu-Gi-Oh
+2,jessica | soho,3634,Film & TV,Which Filipino TV show is a long-running news magazine on GMA hosted by Jessica Soho?,"Kapuso Mo, Jessica Soho","Rated K | Imbestigador | Kapuso Mo, Jessica Soho | The Probe Team"
+2,nemo,4551,Film & TV,Which film features a clownfish named Nemo?,Finding Nemo,Soul | Shark Tale | Moana | Finding Nemo
+2,heist,4582,Film & TV,Which Spanish Netflix show features a heist in the Royal Mint?,Money Heist,Narcos | Money Heist | Dark | Elite
+2,shawshank,4922,Film & TV,Which 1994 film follows a man named Andy Dufresne wrongly imprisoned at Shawshank State Penitentiary?,The Shawshank Redemption,The Green Mile | Papillon | The Shawshank Redemption | Cool Hand Luke
+2,shawshank,7641,Film & TV,Which 1994 film features Andy Dufresne and Red in a prison called Shawshank?,The Shawshank Redemption,American History X | The Shawshank Redemption | The Green Mile | Cool Hand Luke
+2,pumpkin,2354,Food,Which American dessert is a pie filled with pumpkin?,Pumpkin pie,Pecan pie | Pumpkin pie | Apple pie | Key lime pie
+2,spaghetti,7792,Food,Which Filipino sweet and savory spaghetti sauce includes banana ketchup and sliced hotdogs?,Filipino-style spaghetti,Filipino-style spaghetti | Palabok | Pancit | Lasagna
+2,kuwait,1728,Geography,What is the capital of Kuwait?,Kuwait City,Jahra | Hawalli | Kuwait City | Salmiya
+2,panama,8056,Geography,Which Central American country is home to the Panama Canal?,Panama,Guatemala | Nicaragua | Panama | Costa Rica
+2,basilica,963,History,Which Philippine basilica houses the oldest Christian relic in the country?,Basilica del Santo Nino,Manila Cathedral | Quiapo Church | Basilica del Santo Nino | Baclayon Church
+2,galleons,2973,History,Which galleons connected Manila and Acapulco?,Manila galleons,Manila galleons | Trade clippers | Armada ships | Dutch East Indiamen
+2,bombing,4044,History,Which bombing in 1945 destroyed Hiroshima?,Atomic bombing,Naval shelling | Atomic bombing | Firebombing | Chemical attack
+2,monroe,4073,History,Which US president declared the Monroe Doctrine?,James Monroe,John Quincy Adams | James Monroe | Thomas Jefferson | Andrew Jackson
+2,1857,5056,History,Which 1857 uprising against the British East India Company began among soldiers at Meerut in northern India?,Indian Rebellion of 1857,Opium War | Boxer Rebellion | Indian Rebellion of 1857 | Taiping Rebellion
+2,kawit,5796,History,"Gaining its independence from Spain in 1898, which Philippine town of Kawit in Cavite is where Aguinaldo declared independence?",Kawit,Imus | Kawit | Noveleta | Bacoor
+2,stanford | university,7075,History,"Which California university, founded in 1885 by Leland and Jane Stanford, sits near Palo Alto?",Stanford University,Stanford University | UCLA | Caltech | UC Berkeley
+2,boer,7938,History,Which 1899-1902 conflict in South Africa saw Britain fight two Boer republics?,Second Boer War,Opium War | Second Boer War | Crimean War | Zulu War
+2,clark | expedition | lewis,7988,History,"Which 1803-1806 expedition, led by Meriwether Lewis and William Clark, explored the American West?",Lewis and Clark Expedition,Oregon Trail | Pony Express | Donner Party | Lewis and Clark Expedition
+2,maori,4214,Language,Which language is spoken by the Maori people of New Zealand?,Te reo Maori,Samoan | Fijian | Te reo Maori | Hawaiian
+2,mano,5763,Language,"Used widely in Filipino to mean a greeting of respect to elders by touching their hand to your forehead, which gesture is called mano po?",Mano po,Bayanihan | Kilig | Mano po | Tampo
+2,safari,7854,Language,Which Swahili word means journey and is commonly used to describe a safari?,Safari,Hakuna | Jambo | Safari | Mzungu
+2,hangul,7866,Language,"Which Korean alphabet, created in the 15th century by King Sejong, is celebrated on Hangul Day?",Hangul,Kana | Hanja | Devanagari | Hangul
+2,makiling,1574,Literature,Which legendary Philippine mountain spirit is a fairy-like woman who protects Mount Makiling?,Maria Makiling,Malakas | Maria Makiling | Mariang Sinukuan | Mayari
+2,hamlet,2233,Literature,Which Shakespeare play features a prince named Hamlet?,Hamlet,Othello | Hamlet | King Lear | Macbeth
+2,dracula,7448,Literature,"Which Bram Stoker novel, published in 1897, introduced the vampire Count Dracula?",Dracula,Carmilla | Dracula | Interview with the Vampire | The Vampyre
+2,wonderful,5828,Music,"Played by Louis Armstrong as a signature piece, which 1967 song by Bob Thiele and George David Weiss celebrates a wonderful world?",What a Wonderful World,Stardust | Mack the Knife | What a Wonderful World | Summertime
+2,makiling,8286,Mythology and religion,"Which Philippine mountain goddess, said to live on Mount Makiling, is known as a benevolent spirit who helps farmers?",Maria Makiling,Anitun Tabu | Mayari | Haliya | Maria Makiling
+2,plan,2937,Politics,Which 1948 plan provided US aid to rebuild Western Europe?,Marshall Plan,Monroe Doctrine | Atlantic Charter | Marshall Plan | Truman Doctrine
+2,bagets,5885,Pop Culture,"Which 1984 teen film starring Aga Muhlach, Herbert Bautista and William Martinez gave the term bagets to Filipino pop culture?",Bagets,Gimik | Ang Tanging Ina | Sana Maulit Muli | Bagets
+2,mulawin,5897,Pop Culture,Which 2004 GMA fantasy series features bird-people called Mulawin and starred Richard Gutierrez and Angel Locsin?,Mulawin,Majika | Etheria | Encantadia | Mulawin
+2,jessica | soho,5917,Pop Culture,Which GMA news magazine program is hosted by Jessica Soho and known for human-interest stories and food features?,"Kapuso Mo, Jessica Soho","Kapuso Mo, Jessica Soho | Imbestigador | Rated K | Wish Ko Lang"
+2,manzano,6120,Pop Culture,"Which TV host and actor, the son of Vilma Santos and Edu Manzano, is known for hosting Minute to Win It and Rain or Shine?",Luis Manzano,Piolo Pascual | Luis Manzano | Robi Domingo | Billy Crawford
+2,montes,6206,Pop Culture,"Which actress, once credited as Mara Montes, was a Goin' Bulilit alumna?",Julia Montes,Kathryn Bernardo | Liza Soberano | Julia Montes | Julia Barretto
+2,spaghetti,6207,Pop Culture,"Which Jollibee product is a sweet Filipino-style spaghetti with beef sauce, hot dog and ham?",Jolly Spaghetti,Jolly Spaghetti | Yumburger | Peach Mango Pie | Chickenjoy
+2,moore,7155,Science and Engineering,"Which observation, made by Gordon Moore in 1965, predicted that the number of transistors on a chip would double roughly every two years?",Moore's law,Moore's law | Metcalfe's law | Amdahl's law | Murphy's law
+2,lithium,7175,Science and Engineering,"Which kind of battery, widely used in phones and electric cars, relies on the movement of lithium ions between electrodes?",Lithium-ion battery,Alkaline battery | Lithium-ion battery | Nickel-cadmium battery | Lead-acid battery
+2,joule,7736,Science and Engineering,Which scientific unit of energy is named after James Prescott Joule?,Joule,Watt | Pascal | Newton | Joule
+2,tesla,8085,Science and Engineering,Which Serbian-American inventor developed alternating current systems and the Tesla coil?,Nikola Tesla,Thomas Edison | Nikola Tesla | George Westinghouse | Guglielmo Marconi
+2,monaco,2268,Sport,Which country hosts the Formula One Monaco Grand Prix?,Monaco,Monaco | Spain | Italy | France
+2,melbourne,3347,Sport,Which cricket ground in Melbourne holds one of the largest crowds in the sport?,Melbourne Cricket Ground,Melbourne Cricket Ground | The Gabba | Adelaide Oval | Sydney Cricket Ground
+2,arabia | saudi,5196,Sport,"Which country hosts the annual Dakar Rally, historically held in Africa and now held in Saudi Arabia?",Saudi Arabia,Saudi Arabia | Namibia | Morocco | Egypt
+2,circuit | monaco,7571,Sport,Which Formula One circuit in Monaco is famous for its tight street layout and winding the harbour?,Circuit de Monaco,Circuit de Monaco | Monza | Silverstone | Spa-Francorchamps
+2,hubble,5823,Technology,"Launched in 1990 and fixed during a 1993 servicing mission, which orbiting observatory is named after Edwin Hubble?",Hubble Space Telescope,Hubble Space Telescope | Spitzer Space Telescope | Kepler Space Telescope | Chandra X-ray Observatory
+3,sydney,1768,Art & Design,Which city has the Sydney Opera House?,Sydney,Brisbane | Melbourne | Perth | Sydney
+3,coin,1892,Business,Which Philippine coin denomination has a diameter equal to a 25-centavo piece?,Not a standard coin,Not a standard coin | 1 peso | 10 peso | 5 peso
+3,lean | startup,2614,Business,Which book by Eric Ries popularised lean startup?,The Lean Startup,Good to Great | The Lean Startup | Blue Ocean Strategy | Zero to One
+3,globe | telecom,4612,Business,Which Philippine telecom company uses the name Globe?,Globe Telecom,PLDT | Smart Communications | Globe Telecom | DITO
+3,creek | schitt,6530,Film & TV,"Which show, created by Eugene Levy and Dan Levy, follows a wealthy family who lose their fortune and move to a small town called Schitt's Creek?",Schitt's Creek,Arrested Development | Modern Family | Schitt's Creek | The Righteous Gemstones
+3,finger,6628,Film & TV,"Which 2007 YouTube video, showing two English brothers where one bites the other's finger, became one of the platform's most-watched early clips?",Charlie Bit My Finger,Evolution of Dance | Charlie Bit My Finger | David After Dentist | Leave Britney Alone
+3,dame | notre,6852,Film & TV,"Which 1996 Disney film is based on a Victor Hugo novel and follows Quasimodo, the bell-ringer of Notre Dame Cathedral in Paris?",The Hunchback of Notre Dame,The Hunchback of Notre Dame | Les Miserables | Oliver Twist | Beauty and the Beast
+3,raven,6888,Film & TV,Which teenage sitcom on Disney Channel features Raven-Symone as a girl who has psychic visions of the future?,That's So Raven,Lizzie McGuire | Hannah Montana | Jessie | That's So Raven
+3,kane,8195,Film & TV,Which Orson Welles film from 1941 follows the life of newspaper magnate Charles Foster Kane?,Citizen Kane,The Magnificent Ambersons | Citizen Kane | The Third Man | Touch of Evil
+3,miso,5548,Food,Which fermented soy bean paste is a staple of Japanese cooking and is the main ingredient of miso soup?,Miso,Tofu | Natto | Miso | Tempeh
+3,margherita,6935,Food,"Which Italian queen gave her name to the Margherita pizza, whose colours resemble the national flag?",Queen Margherita of Savoy,Queen Isabella | Queen Margherita of Savoy | Queen Victoria | Queen Elizabeth
+3,taal,362,Geography,"Which lake surrounds Volcano Island, the site of Taal Volcano?",Taal Lake,Taal Lake | Laguna de Bay | Lake Sebu | Lake Lanao
+3,sorsogon,4439,Geography,"What is the capital of Albay's neighbor, Sorsogon province?",Sorsogon City,Sorsogon City | Bulan | Irosin | Legazpi
+3,forbidden,7003,Geography,"Which sprawling palace complex in Beijing, home to emperors of the Ming and Qing dynasties, is known as the Forbidden City?",Forbidden City,Summer Palace | Tiananmen | Temple of Heaven | Forbidden City
+3,smallpox,5543,Health & Body,"Which vaccine, developed by Edward Jenner in 1796, was the first ever created and protected against smallpox?",Smallpox vaccine,Smallpox vaccine | Polio vaccine | Rabies vaccine | BCG vaccine
+3,bataan,472,History,What name is given to the 1942 forced march of prisoners of war on Bataan?,Bataan Death March,Trail of Tears | Long March | Burma Railway | Bataan Death March
+3,attacks,4063,History,Which event on 11 September 2001 involved attacks on the United States?,9/11 attacks,Gulf of Tonkin incident | Oklahoma City bombing | 9/11 attacks | Pearl Harbor
+3,bataan | march,5347,History,Which Japanese military operation of 1942 forced American and Filipino troops to march about 100 kilometres in Bataan?,Bataan Death March,Battle of Leyte Gulf | Siege of Manila | Bataan Death March | Battle of Corregidor
+3,mark | question,913,Language,Which punctuation mark ends a question?,Question mark,Colon | Question mark | Comma | Period
+3,basque,4219,Language,"Which language is not related to any other language family, spoken in the Basque country?",Basque,Catalan | Galician | Occitan | Basque
+3,basque,7862,Language,Which language is spoken by the Basque people and is unrelated to any other known language?,Basque,Galician | Basque | Catalan | Occitan
+3,frankenstein,2201,Literature,Which novel by Mary Shelley features Victor Frankenstein?,Frankenstein,The Strange Case of Dr Jekyll and Mr Hyde | Frankenstein | Dracula | The Invisible Man
+3,othello,2234,Literature,Which Shakespeare play features a Moor named Othello?,Othello,The Tempest | Othello | Hamlet | Macbeth
+3,macbeth,2235,Literature,Which Shakespeare play features the witches who prophesy to Macbeth?,Macbeth,Julius Caesar | Macbeth | King Lear | Hamlet
+3,farm,5780,Literature,"Offered as a satire of totalitarianism in 1945 using farm animals, which novella by George Orwell has the line all animals are equal but some are more equal than others?",Animal Farm,The Trial | Brave New World | Animal Farm | Lord of the Flies
+3,gatsby,7449,Literature,Which F. Scott Fitzgerald novel follows Jay Gatsby and his obsession with Daisy Buchanan in 1920s Long Island?,The Great Gatsby,Tender Is the Night | The Beautiful and Damned | This Side of Paradise | The Great Gatsby
+3,balagtas | francisco,7458,Literature,"Which Filipino poet's 1938 long poem Florante at Laura, by Francisco Balagtas, is considered a masterpiece of Tagalog literature?",Francisco Balagtas,Francisco Balagtas | Lope K. Santos | Jose Garcia Villa | Amado V. Hernandez
+3,othello,7477,Literature,Which Shakespeare play centres on a Venetian general named Othello and his scheming ensign Iago?,Othello,Antony and Cleopatra | Othello | Coriolanus | Julius Caesar
+3,nutcracker,3288,Music,Which ballet is about a young girl and a nutcracker doll?,The Nutcracker,Coppelia | Giselle | Swan Lake | The Nutcracker
+3,bangsamoro,1243,Politics,Which Philippine law created the Bangsamoro Autonomous Region in Muslim Mindanao?,Bangsamoro Organic Law,Bangsamoro Organic Law | Sulu Law | Muslim Code | Mindanao Act
+3,barangay,4370,Politics,Who heads a Philippine barangay?,Punong barangay,Governor | Councilor | Punong barangay | Mayor
+3,graft,5656,Politics,"Which Philippine law, enacted in 1960, penalises acts of graft and corruption committed by public officials?",Anti-Graft and Corrupt Practices Act,Plunder Law | Code of Conduct for Public Officials | Anti-Graft and Corrupt Practices Act | Ombudsman Act
+3,goin,5906,Pop Culture,Which long-running kids' comedy show on ABS-CBN features child actors in skits and was called Goin' what?,Goin' Bulilit,Tropang Trumpo | Wansapanataym | Goin' Bulilit | Batibot
+3,wish,6106,Pop Culture,"Which Manila radio station is known for its Wish Bus, a mobile stage for live performances by guests?",Wish 107.5,Wish 107.5 | Love Radio 90.7 | Barangay LS 97.1 | Magic 89.9
+3,mara,6162,Pop Culture,Which 2010 remake gave Kathryn Bernardo her breakthrough role as Mara David?,Mara Clara,Marimar | Super Inggo | Pangako Sa'Yo | Mara Clara
+3,goin,6205,Pop Culture,Which 1980s sitcom was the origin of the children's show Goin' Bulilit?,Goin' Bananas,"Home Along Da Riles | Goin' Bananas | Okay Ka, Fairy Ko! | John en Marsha"
+3,institute | research,5047,Science and Engineering,"Which research institute in Los Banos, Laguna, is known for developing high-yield rice varieties for farmers across Asia?",International Rice Research Institute,Bureau of Plant Industry | International Rice Research Institute | PhilRice | SEARCA
+3,tortoise,7489,Science and Engineering,"Which reptile, native to the Galapagos Islands, can live over 100 years and is the largest living tortoise species?",Giant tortoise,Green iguana | Komodo dragon | Giant tortoise | Leatherback turtle
+3,smart,4692,Technology,Which Philippine mobile network uses the name Smart?,Smart Communications,Globe | DITO | Smart Communications | Sun
+4,eiffel,4473,Art & Design,Which French engineer built the Eiffel Tower's iron structure?,Gustave Eiffel,Haussmann | Gustave Eiffel | Le Corbusier | Viollet-le-Duc
+4,card,789,Business,Which payment method uses a chip-and-PIN card issued by a bank?,Debit card,Cheque | Debit card | Voucher | Money order
+4,minimum,2613,Business,Which term describes the minimum a product needs to be tested with users?,Minimum viable product,Prototype | Proof of concept | Market-ready product | Minimum viable product
+4,advantage,2638,Business,Which business term describes a company's unique advantage over rivals?,Competitive advantage,Competitive advantage | Goodwill | Market share | Overhead
+4,taiwan,2678,Business,Which currency is used in Taiwan?,New Taiwan dollar,Won | Yuan | New Taiwan dollar | Yen
+4,poirot,3182,Film & TV,Which TV series features Hercule Poirot?,Agatha Christie's Poirot,Midsomer Murders | Miss Marple | Sherlock | Agatha Christie's Poirot
+4,award | famas,3645,Film & TV,Which Philippine award is the equivalent of the Oscars given by FAMAS?,FAMAS Award,Gawad Urian | FAMAS Award | Star Awards | Luna Awards
+4,jungle,6829,Film & TV,"Which 1967 Disney film features the song The Bare Necessities, sung by a laid-back bear to a boy raised by wolves in the jungle?",The Jungle Book,The Lion King | The Jungle Book | Tarzan | Robin Hood
+4,schindler,7640,Film & TV,"Which 1993 Steven Spielberg film depicts Oskar Schindler saving Jews during the Holocaust, shot largely in black and white?",Schindler's List,Schindler's List | Life Is Beautiful | The Pianist | Saving Private Ryan
+4,gladiator,7644,Film & TV,Which 2000 film features Russell Crowe as a Roman general who becomes a gladiator and seeks revenge?,Gladiator,Ben-Hur | Gladiator | Spartacus | Troy
+4,schindler,8197,Film & TV,Which 1993 Steven Spielberg film is a black-and-white drama about Oskar Schindler?,Schindler's List,Saving Private Ryan | Lincoln | Schindler's List | Munich
+4,tofu,2316,Food,Which Chinese dish is spicy tofu with minced meat from Sichuan?,Mapo tofu,Peking duck | Chow mein | Mapo tofu | Dim sum
+4,reefs,5790,Geography,"Visited by many divers and located in the Sulu Sea, which Philippine marine park is a UNESCO World Heritage Site protecting coral reefs and sharks?",Tubbataha Reefs,Tubbataha Reefs | Apo Reef | Moalboal | Anilao
+4,elizabeth,7000,Geography,"Which London clock tower, completed in 1859, is officially named Elizabeth Tower and houses a bell known as Big Ben?",Elizabeth Tower,Clock Tower of Westminster | Victoria Tower | St Stephen's Tower | Elizabeth Tower
+4,acapulco,418,History,What was the trade route between Manila and Acapulco from 1565 to 1815 called?,Manila-Acapulco galleon trade,Silk Road | Triangular trade | Spice Road | Manila-Acapulco galleon trade
+4,washington,4864,History,"Which 1963 civil rights gathering in Washington, D.C. was where Martin Luther King Jr. delivered his I Have a Dream speech?",March on Washington,Selma to Montgomery March | Montgomery Bus Boycott | Freedom Summer | March on Washington
+4,cape,7973,History,"Which sea route, opened in 1498 by Vasco da Gama, linked Europe to India around the Cape of Good Hope?",Cape Route,Northwest Passage | Silk Road | Cape Route | Suez Route
+4,pancit,737,Language,"Which Chinese-origin word do Filipinos use for a kind of noodle, as in pancit?",Pancit,Lugaw | Kanin | Pancit | Ulam
+4,charge,2226,Literature,Which poem by Alfred Tennyson features a charge into a valley of death?,The Charge of the Light Brigade,In Memoriam | The Lady of Shalott | Ulysses | The Charge of the Light Brigade
+4,waiting,5779,Literature,"Written as a stage play in 1953 about two men waiting for someone who never comes, which absurdist drama is by Samuel Beckett?",Waiting for Godot,Waiting for Godot | Endgame | The Bald Soprano | Rhinoceros
+4,pascal,2824,Mathematics,Which mathematician is known for Pascal's triangle in the West?,Blaise Pascal,Pierre Fermat | Leonhard Euler | Rene Descartes | Blaise Pascal
+4,swan,3289,Music,Which ballet features a swan princess named Odette?,Swan Lake,Sleeping Beauty | Giselle | Swan Lake | The Nutcracker
+4,elections,308,Politics,Which Philippine constitutional body conducts and supervises elections?,Commission on Elections,Commission on Audit | Civil Service Commission | Ombudsman | Commission on Elections
+4,elections,2913,Politics,Which Philippine agency conducts elections?,Commission on Elections,Department of Interior and Local Government | Ombudsman | Commission on Elections | Civil Service Commission
+4,lily,6119,Pop Culture,"Which matriarch, called Mother Lily, led Regal Films and was known for her horror and drama productions?",Lily Monteverde,Susan Roces | Charo Santos | Vilma Santos | Lily Monteverde
+4,typhoon,3565,Science and Engineering,Which tropical storm in the northwest Pacific is called a typhoon?,Typhoon,Hurricane | Cyclone | Monsoon | Typhoon
+4,hurricane,3566,Science and Engineering,Which tropical storm in the Atlantic is called a hurricane?,Hurricane,Tornado | Cyclone | Hurricane | Typhoon
+4,carabao,5189,Science and Engineering,"Which Filipino cultural icon is the carabao, a water buffalo, that serves as the national animal?",Carabao,Tarsier | Tamaraw | Carabao | Philippine eagle
+4,eiffel,3933,Technology,Which engineer designed the Eiffel Tower?,Gustave Eiffel,Gustave Eiffel | Ferdinand de Lesseps | Isambard Brunel | John Roebling
+4,towers,3942,Technology,Which skyscraper in Kuala Lumpur were the tallest twin towers in the world?,Petronas Towers,Petronas Towers | Taipei 101 | Shanghai Tower | Burj Khalifa
+4,diesel,8119,Technology,Which German engineer invented the diesel engine in the 1890s?,Rudolf Diesel,Rudolf Diesel | Nikolaus Otto | Wilhelm Maybach | Karl Benz
+5,ferrari,2629,Business,Which company was founded by Enzo Ferrari?,Ferrari,Alfa Romeo | Ferrari | Maserati | Lamborghini
+5,singapore,2676,Business,Which currency is used in Singapore?,Singapore dollar,Ringgit | Baht | Singapore dollar | Rupiah
+5,ferrari,4603,Business,Which Italian company makes Ferrari cars?,Ferrari,Ferrari | Lamborghini | Maserati | Fiat
+5,singapore,4608,Business,Which Singaporean carrier is known for its Singapore Girl?,Singapore Airlines,Malaysia Airlines | Thai Airways | Singapore Airlines | Cathay Pacific
+5,totoro,429,Film & TV,Which Hayao Miyazaki film features the forest spirit Totoro?,My Neighbor Totoro,My Neighbor Totoro | Kiki's Delivery Service | Ponyo | Princess Mononoke
+5,regal,3642,Film & TV,"Which Philippine film company is known as Regal Films, founded by Lily Monteverde?",Regal Films,Star Cinema | Seiko Films | Viva Films | Regal Films
+5,totoro,4576,Film & TV,Which Studio Ghibli film features a big furry creature called Totoro?,My Neighbor Totoro,Kiki's Delivery Service | Spirited Away | Ponyo | My Neighbor Totoro
+5,coins,6764,Film & TV,"In the John Wick universe, which metal coins do assassins use as currency to pay for services and rooms at the Continental?",Gold coins,Bitcoin | Poker chips | Gold coins | Silver bars
+5,beast,6919,Film & TV,"Which Disney film features the song Be Our Guest, sung by a candelabra named Lumiere to welcome Belle to the Beast's castle?",Beauty and the Beast,Beauty and the Beast | Cinderella | The Little Mermaid | Aladdin
+5,blade | runner,7636,Film & TV,"Which 1982 Ridley Scott film, set in a dystopian Los Angeles in 2019, follows a blade runner hunting replicants?",Blade Runner,Alien | The Fifth Element | Minority Report | Blade Runner
+5,spider,7650,Film & TV,Which 2018 animated film follows teenager Miles Morales and multiple spider heroes from other universes?,Spider-Man: Into the Spider-Verse,Big Hero 6 | Spider-Man: Into the Spider-Verse | Coco | The Lego Movie
+5,totoro,7670,Film & TV,"Which Studio Ghibli film, released in 1988, follows two sisters who meet a forest spirit named Totoro?",My Neighbor Totoro,Ponyo | My Neighbor Totoro | Castle in the Sky | Kiki's Delivery Service
+5,singapore,898,Geography,What is the capital city of Singapore?,Singapore,Jurong | Singapore | Changi | Sentosa
+5,lanao,5054,Geography,"Which Philippine lake, in Lanao del Sur, is the second largest in the country after Laguna de Bay?",Lake Lanao,Lake Buhi | Lake Lanao | Lake Naujan | Lake Taal
+5,mactan,5477,Geography,Which island of the Philippines was the site of the 1521 Battle of Mactan?,Mactan Island,Leyte | Bohol | Mactan Island | Samar
+5,zambales,5792,Geography,"Bordered by Mount Pinatubo and the Zambales Mountains, which province in Central Luzon is known for the 1991 eruption?",Zambales,Bataan | Zambales | Pampanga | Tarlac
+5,archipelago | sulu,5794,Geography,"Famous for the Bud Dajo crater in Sulu, which Philippine archipelago in the far south lies between Mindanao and Borneo?",Sulu Archipelago,Sulu Archipelago | Calamian Islands | Babuyan Islands | Batanes
+5,terraces,6979,Geography,"Which UNESCO-listed 2,000-year-old rice terraces, carved into mountains by the Ifugao people, are found in the Philippines?",Banaue Rice Terraces,Taal Lake | Chocolate Hills | Banaue Rice Terraces | Mayon Volcano
+5,tuberculosis,2712,Health & Body,Which disease is caused by Mycobacterium tuberculosis?,Tuberculosis,Pneumonia | Leprosy | Tuberculosis | Cholera
+5,tuberculosis,5704,Health & Body,"Which infection, caused by the bacterium Mycobacterium tuberculosis, is treated with a long course of antibiotics?",Tuberculosis,Whooping cough | Tuberculosis | Leprosy | Anthrax
+5,berlin,3,History,Which wall separated East and West Berlin until 1989?,The Berlin Wall,The Maginot Line | The Berlin Wall | Hadrian's Wall | The Iron Curtain
+5,berlin,4856,History,"Beginning in 1948, which Western operation supplied West Berlin entirely by air after the Soviet Union blocked road and rail access?",Berlin Airlift,Marshall Plan | Operation Overlord | Truman Doctrine | Berlin Airlift
+5,massachusetts,7074,History,"Which Massachusetts institute, in Cambridge, is known for science and engineering and gives the abbreviation MIT?",Massachusetts Institute of Technology,Midwestern Institute of Technology | Massachusetts Institute of Technology | Maryland Institute of Technology | Michigan Institute of Technology
+5,boss,4236,Language,Which English word comes from the Dutch word for a boss?,Boss,Captain | Boss | Master | Chief
+5,florante | laura,2954,Literature,Which epic poem by Francisco Balagtas tells of Florante and Laura?,Florante at Laura,Hinilawod | Biag ni Lam-ang | Ibong Adarna | Florante at Laura
+5,diary | young,5786,Literature,"Told in diary form by a young girl hiding from the Nazis in Amsterdam, which book was first published in 1947?",The Diary of a Young Girl,The Diary of a Young Girl | Schindler's List | Number the Stars | Night
+5,hamilton,1820,Music,Which musical tells the story of Alexander Hamilton?,Hamilton,Hamilton | Evita | Les Miserables | Rent
+5,candy,6582,Music,"Which official lightstick, shaped like a candy, is used by fans of TWICE at concerts?",Candy Bong,Hammer Bong | Cheering Stick | ARMY Bomb | Candy Bong
+5,taylor,6613,Music,Which re-recorded versions of her older albums does Taylor Swift label with a shared subtitle after a dispute over master recordings?,Taylor's Version,Deluxe Version | Redux | Taylor's Version | Swift Edition
+5,declaration | rights,5355,Politics,"Which declaration, adopted by the UN General Assembly in 1948, sets out basic rights for all people?",Universal Declaration of Human Rights,Kyoto Protocol | Universal Declaration of Human Rights | Magna Carta | Geneva Convention
+5,rocket,7158,Science and Engineering,"Which equation, derived by Konstantin Tsiolkovsky, relates a rocket's change in velocity to its exhaust speed and mass ratio?",Rocket equation,Rocket equation | Euler equation | Navier-Stokes equation | Bernoulli equation
+5,mechanical,7176,Science and Engineering,"Which engineering discipline focuses on the design, analysis and manufacturing of machines, engines and mechanical systems?",Mechanical engineering,Mechanical engineering | Civil engineering | Chemical engineering | Electrical engineering
+5,arctic,7516,Science and Engineering,"Which migratory bird makes the longest annual journey, flying from Arctic to Antarctic waters?",Arctic tern,Snow goose | Swallow | Arctic tern | Albatross
+5,volleyball,7587,Sport,Which volleyball variation is played on sand with two players per team?,Beach volleyball,Sepak takraw | Beach volleyball | Soft tennis | Footvolley
+5,ferrari,8120,Technology,"Which Italian company, founded by Enzo Ferrari, uses a prancing horse badge?",Ferrari,Maserati | Lamborghini | Alfa Romeo | Ferrari
+5,cebu | mactan,8127,Technology,Which Philippine airport serves Cebu and is located on Mactan Island?,Mactan-Cebu International Airport,Iloilo International Airport | Clark International Airport | Bacolod-Silay Airport | Mactan-Cebu International Airport
+6,liberty | statue,5305,Art & Design,"Which statue, a gift from France dedicated in 1886, stands on Liberty Island in New York Harbor?",Statue of Liberty,Statue of Liberty | The Little Mermaid | Motherland Calls | Christ the Redeemer
+6,ayala,1875,Business,Which Philippine conglomerate is led by the Ayala family?,Ayala Corporation,SM Investments | Ayala Corporation | San Miguel | JG Summit
+6,ford,2625,Business,Which company was founded by Henry Ford?,Ford Motor Company,Chrysler | General Motors | Ford Motor Company | Studebaker
+6,hong | kong,2677,Business,Which currency is used in Hong Kong?,Hong Kong dollar,Singapore dollar | Yuan | Taiwan dollar | Hong Kong dollar
+6,ford,5255,Business,"Which U.S. company, known for the Model T assembly line, was founded by Henry Ford in 1903?",Ford Motor Company,Chrysler | Studebaker | Ford Motor Company | General Motors
+6,added,5632,Business,Which type of tax is added to the price of goods and services and is paid by consumers at the time of purchase?,Value-added tax,Property tax | Corporate tax | Value-added tax | Income tax
+6,ayala,7069,Business,"Which Filipino conglomerate, controlled by the Zobel de Ayala family, developed Makati's central business district through Ayala Land?",Ayala Corporation,San Miguel Corporation | SM Investments | JG Summit | Ayala Corporation
+6,ayala,8270,Business,"Which Filipino conglomerate, founded in 1834, is the oldest in the Philippines and owns Ayala Land?",Ayala Corporation,San Miguel | Ayala Corporation | JG Summit | SM Group
+6,shrek,4553,Film & TV,Which film features an ogre named Shrek?,Shrek,Kung Fu Panda | Madagascar | Ice Age | Shrek
+6,impossible,6806,Film & TV,"What does the IMF, the fictional agency that Ethan Hunt works for, stand for in Mission: Impossible?",Impossible Mission Force,Imperial Mission Fleet | International Military Front | Impossible Mission Force | Intelligence Mission Force
+6,crispy,677,Food,Which Filipino dish is a deep-fried crispy pork leg?,Crispy pata,Lechon kawali | Sisig | Bagnet | Crispy pata
+6,airport | international,1545,Geography,Which Philippine airport is the country's main international gateway?,Ninoy Aquino International Airport,Clark | Mactan-Cebu | Davao | Ninoy Aquino International Airport
+6,airport,1546,Geography,Which airport in Pampanga serves as an alternative gateway to Manila?,Clark International Airport,Diosdado Macapagal | Clark International Airport | Tuguegarao | Subic Bay
+6,tissue,3854,Health & Body,What is the fatty tissue that provides insulation and stores energy called?,Adipose tissue,Ligament | Adipose tissue | Cartilage | Tendon
+6,sulu,4991,History,"Which sultanate based in Sulu, founded in the 15th century, was among the earliest Islamic political states in the Philippines?",Sultanate of Sulu,Kingdom of Namayan | Rajahnate of Butuan | Sultanate of Maguindanao | Sultanate of Sulu
+6,cavite,5342,History,"Which 1872 revolt of Filipino soldiers and workers at an arsenal in Cavite was used as a pretext to execute Gomez, Burgos and Zamora?",Cavite Mutiny,Silang Rebellion | Dagohoy Rebellion | Sakdalista Uprising | Cavite Mutiny
+6,wild,2223,Literature,Which picture book by Maurice Sendak features Max and wild creatures?,Where the Wild Things Are,Corduroy | The Very Hungry Caterpillar | Goodnight Moon | Where the Wild Things Are
+6,rabbit,7471,Literature,Which Beatrix Potter character is a mischievous young rabbit who sneaks into Mr. McGregor's garden?,Peter Rabbit,Tom Kitten | Jemima Puddle-Duck | Squirrel Nutkin | Peter Rabbit
+6,mathematical,5698,Mathematics,"Which Chinese mathematical text, compiled around the first century, includes methods for solving systems of equations, like those used in algebra?",The Nine Chapters on the Mathematical Art,Book of Songs | The Analects | The Art of War | The Nine Chapters on the Mathematical Art
+6,flute | nose,5502,Music,"Which Philippine bamboo instrument, a flute played with the nose, is traditional among the Kalinga?",Nose flute,Gong | Nose flute | Kulintang | Tongali
+6,himala,5888,Pop Culture,Which Nora Aunor film features the famous line Walang himala?,Himala,Himala | Minsa'y Isang Gamu-gamo | Bituing Walang Ningning | Bona
+6,pick,6152,Pop Culture,Which Bubble Gang segment led to a 2012 spin-off film titled Boy Pick-Up: The Movie?,Pick-Up Lines,Pick-Up Lines | Ang Spoiled | Ang Dating Doon | Ala Ey Lopez
+6,soberano,6192,Pop Culture,"Which actress, born Hope Elizabeth Soberano in Santa Clara, California, took her stage name from her middle name?",Liza Soberano,Nadine Lustre | Kathryn Bernardo | Julia Barretto | Liza Soberano
+6,locsin,6229,Pop Culture,"Which actress, born Angelica Locsin Colmenares in Santa Maria, Bulacan, broke through in the 2004 series Mulawin?",Angel Locsin,Kristine Hermosa | Marian Rivera | Angel Locsin | Anne Curtis
+6,ivana,6260,Pop Culture,Which skincare brand is owned by Ivana Alawi?,Ivana Skin,Skin White | Belo | Silka | Ivana Skin
+6,himala,6279,Pop Culture,"Which famous line from Himala says there is no miracle, the miracle is in people's hearts?",Walang himala,Tayo na | Ako ang lahat | Walang himala | Mahal kita
+6,shell,7109,Science and Engineering,Which type of heat exchanger consists of a bundle of tubes enclosed in a cylindrical shell and is the most common in refineries?,Shell-and-tube,Air-cooled | Spiral | Plate | Shell-and-tube
+6,newton,7283,Science and Engineering,Which unit of force in the SI system is named after Isaac Newton?,Newton,Joule | Newton | Pascal | Watt
+6,vehicle,2549,Technology,Which type of vehicle is powered by batteries instead of an engine?,Electric vehicle,Diesel | Hydrogen only | Hybrid | Electric vehicle
+6,tiktok,6740,Technology,"Which social app, launched in 2016 by Chinese company ByteDance as Douyin, became known globally as TikTok?",TikTok,WeChat | Kuaishou | Weibo | TikTok
+7,bonifacio,3618,Art & Design,Which Philippine monument in Caloocan honours Andres Bonifacio?,Bonifacio Monument,Aguinaldo Shrine | Rizal Monument | Quezon Memorial | Bonifacio Monument
+7,price,2644,Business,Which pricing strategy sets a high initial price then lowers it?,Price skimming,Dynamic pricing | Penetration pricing | Loss leader | Price skimming
+7,harry | potter,819,Film & TV,In which film series does Harry Potter attend Hogwarts?,Harry Potter,The Hunger Games | Narnia | Percy Jackson | Harry Potter
+7,harry | potter,4554,Film & TV,Which film features a boy wizard named Harry Potter?,Harry Potter and the Sorcerer's Stone,Harry Potter and the Sorcerer's Stone | The Hobbit | Percy Jackson | Narnia
+7,dragon,7668,Film & TV,"Which Japanese anime, based on Akira Toriyama's manga, follows Goku and his quest for the Dragon Balls?",Dragon Ball,Naruto | Fullmetal Alchemist | Bleach | Dragon Ball
+7,cake,2290,Food,Which German dessert is a chocolate sponge cake with cherries?,Black Forest cake,Black Forest cake | Apple strudel | Stollen | Sachertorte
+7,iloilo,4426,Geography,What is the capital of Iloilo?,Iloilo City,Roxas City | Iloilo City | Passi | Kalibo
+7,strength,2732,Health & Body,Which type of exercise builds muscle strength using resistance?,Strength training,Yoga | Strength training | Aerobic exercise | Walking
+7,bonifacio,1282,History,Which Philippine holiday commemorates Andres Bonifacio's birth?,Bonifacio Day,Independence Day | National Heroes Day | Bonifacio Day | Rizal Day
+7,vienna,5073,Music,"Which Austrian city, home of Mozart and Strauss, hosts the annual New Year's Concert of the Vienna Philharmonic?",Vienna,Graz | Linz | Salzburg | Vienna
+7,jackson,6596,Music,"Which family group from Gary, Indiana, signed with Motown in 1968, with Michael Jackson as its youngest lead singer?",The Jackson 5,The Four Tops | The Jackson 5 | The Osmonds | The Temptations
+7,bonifacio,6048,Pop Culture,Which film won Best Picture at the 2014 Metro Manila Film Festival and starred Robin Padilla as Andres Bonifacio?,Bonifacio: Ang Unang Pangulo,Bonifacio: Ang Unang Pangulo | Rizal | Goyo | Heneral Luna
+7,space | telescope,2124,Science and Engineering,Which space telescope launched in 2021 observes in infrared?,James Webb Space Telescope,Chandra | Gaia | James Webb Space Telescope | Hubble
+7,steam,7165,Science and Engineering,Which kind of power plant uses steam to spin a turbine and operates on the Rankine cycle?,Steam power plant,Hydroelectric plant | Wind farm | Solar panel farm | Steam power plant
+8,organization | trade,639,Business,Which Swiss-based organization sets global trade rules among its member countries?,World Trade Organization,World Trade Organization | International Monetary Fund | World Bank | OECD
+8,store,640,Business,What is the Filipino term for a small neighbourhood retail store?,Sari-sari store,Carinderia | Palengke | Sari-sari store | Tindahan ng kape
+8,miguel,5012,Business,"Which Philippine conglomerate, founded in 1890 as a brewery, is best known for San Miguel Beer?",San Miguel Corporation,San Miguel Corporation | JG Summit | Ayala Corporation | SM Investments
+8,miguel,5635,Business,"Which Filipino beverage company, a subsidiary of San Miguel, produces Red Horse and San Mig Light?",San Miguel Brewery,Pepsi-Cola Products | Asia Brewery | San Miguel Brewery | Coca-Cola Philippines
+8,organization | trade,7895,Business,"Which international organization, created in 1995, regulates global trade rules and replaced GATT?",World Trade Organization,OPEC | World Trade Organization | World Bank | International Monetary Fund
+8,again | starting,1864,Film & TV,Which Filipino film starring Piolo Pascual and Toni Gonzaga is called Starting Over Again?,Starting Over Again,Crazy Beautiful You | Starting Over Again | A Second Chance | Four Sisters
+8,goodbye | hello,1865,Film & TV,"Which 2019 Filipino film starred Kathryn Bernardo and Daniel Padilla in Hello, Love, Goodbye?","Hello, Love, Goodbye","Barcelona | Mine Forever | The Hows of Us | Hello, Love, Goodbye"
+8,darna,3636,Film & TV,Which Filipino teleserye features a Darna superhero?,Darna,Dyesebel | Panday | Captain Barbell | Darna
+8,bear,6813,Film & TV,"Which strawberry-scented teddy bear acts as the main villain of Toy Story 3, ruling Sunnyside Daycare?",Lots-o'-Huggin' Bear,Big Baby | Chuckles | Lots-o'-Huggin' Bear | Mr. Pricklepants
+8,seinfeld,7661,Film & TV,"Which TV sitcom, created by Larry David and Jerry Seinfeld, is known as the show about nothing?",Seinfeld,Friends | Seinfeld | Frasier | Cheers
+8,chips | fish,2361,Food,Which British dish is battered fish and chips?,Fish and chips,Fish and chips | Bangers and mash | Cornish pasty | Shepherd's pie
+8,davao,941,Geography,Which city is the capital of the Philippines' Davao Region?,Davao City,Davao City | General Santos | Zamboanga City | Cagayan de Oro
+8,batangas,4433,Geography,What is the capital of Batangas?,Batangas City,Nasugbu | Tanauan | Batangas City | Lipa
+8,peninsula,5316,Geography,"Which Mexican peninsula, famous for the ruins of Chichen Itza, separates the Gulf of Mexico from the Caribbean?",Yucatan Peninsula,Iberia | Yucatan Peninsula | Florida | Baja California
+8,marathon,4036,History,Which battle in 490 BC is the origin of the marathon race?,Battle of Marathon,Battle of Thermopylae | Battle of Marathon | Battle of Salamis | Battle of Plataea
+8,senate,631,Politics,Who presides over the Senate of the Philippines?,The Senate President,The Senate President | The Chief Justice | The Vice President | The Speaker
+8,palace,4374,Politics,What is the name of the Philippine presidential palace?,Malacanang Palace,Intramuros | Malacanang Palace | Batasang Pambansa | Fort Santiago
+8,cinema,5958,Pop Culture,"Which ABS-CBN film arm, which produced hits like One More Chance and Hello, Love, Goodbye, is also known as Star Cinema?",Star Cinema,OctoArts Films | Regal Films | Viva Films | Star Cinema
+8,judy,6217,Pop Culture,"Which Judy Ann Santos cookbook, published in 2015, won a Gourmand International Cookbook Award in 2016?",Judy Ann's Kitchen,Judy Ann's Kitchen | Lutong Juday | Juday Cooks | Kusina ni Juday
+8,revillame,6235,Pop Culture,"Which TV host, born Wilfredo Buendia Revillame, has the catchphrase Bigyan ng jacket yan?",Willie Revillame,Willie Revillame | Joey de Leon | Vic Sotto | Randy Santiago
+8,honey,7488,Science and Engineering,"Which social insects, whose colonies are led by a queen and include workers, make honey from nectar?",Honey bees,Wasps | Termites | Honey bees | Ants
+8,hours,3426,Sport,Which endurance race is held in France and lasts 24 hours?,24 Hours of Le Mans,Spa 24 | Daytona 24 | 24 Hours of Le Mans | Nurburgring 24
+8,nintendo,1750,Technology,Which company created the Nintendo Switch?,Nintendo,Sony | Microsoft | Sega | Nintendo
+8,nintendo,5227,Technology,"Which video game console, released by Nintendo in 1985, introduced the character Super Mario to a wide audience in the West?",Nintendo Entertainment System,Game Boy | Atari 2600 | Nintendo Entertainment System | Sega Genesis
+8,nintendo,7762,Technology,"Which video game console, released by Nintendo in 2017, can be used both docked and as a handheld?",Nintendo Switch,Steam Deck | Nintendo Switch | Wii U | PlayStation Vita
+8,nintendo,8230,Technology,"Which video game console, released by Nintendo in 1985 in the US, revived the market after the 1983 crash?",Nintendo Entertainment System,PlayStation | Atari 2600 | Sega Genesis | Nintendo Entertainment System
+9,glass,2443,Art & Design,Which material is used to make traditional stained glass?,Coloured glass,Coloured glass | Resin | Lacquer | Ceramic
+9,zealand,2675,Business,Which currency is used in New Zealand?,New Zealand dollar,Pound | Australian dollar | Fijian dollar | New Zealand dollar
+9,luna,3056,Film & TV,Which Filipino film is about the general Antonio Luna?,Heneral Luna,Ang Larawan | Honor Thy Father | Goyo | Heneral Luna
+9,ring,5768,Film & TV,"Directed by Peter Jackson and released in 2001, which film opens a trilogy based on Tolkien's novel and follows nine companions on a quest to destroy a ring?",The Fellowship of the Ring,The Hobbit | The Fellowship of the Ring | The Return of the King | The Two Towers
+9,sheldon | young,6387,Film & TV,"Which prequel series, centred on a young Sheldon Cooper in East Texas, spun off from The Big Bang Theory in 2017?",Young Sheldon,Young Sheldon | Two and a Half Men | Mom | Mike and Molly
+9,chilli,2342,Food,Which Singaporean dish is crab in a chilli tomato sauce?,Chilli crab,Laksa | Satay | Black pepper crab | Chilli crab
+9,coffee | turkish,4951,Food,"Which Turkish drink, a thick unfiltered coffee brewed in a small pot, is listed by UNESCO as intangible heritage?",Turkish coffee,Turkish coffee | Americano | Cold brew | Espresso
+9,cathedral,962,History,"Which Philippine cathedral is the oldest in the country, built in the 1500s?",Manila Cathedral,Paoay Church | Santo Nino Basilica | Manila Cathedral | San Agustin Church
+9,party,2939,Politics,Which political system has rule by a single party without opposition?,One-party state,Confederation | One-party state | Monarchy | Federation
+9,again,6089,Pop Culture,Which 2014 romance film starring Piolo Pascual and Toni Gonzaga is about exes who meet again in a Vietnamese city?,Starting Over Again,That Thing Called Tadhana | One More Chance | Starting Over Again | Barcelona: A Love Untold
+9,vice,6142,Pop Culture,"Which Vice Ganda talk show, which ran on ABS-CBN from 2011 to 2020, was a Sunday night staple?","Gandang Gabi, Vice!","It's Showtime | Everybody, Sing! | Tonight with Boy Abunda | Gandang Gabi, Vice!"
+9,cruz | john | lloyd,6220,Pop Culture,"Which actor, born John Lloyd Espidol Cruz, is nicknamed Idan by close friends and began acting at age 15 on GMA?",John Lloyd Cruz,Gerald Anderson | Jericho Rosales | Piolo Pascual | John Lloyd Cruz
+9,luna,6232,Pop Culture,Which 2015 film directed by Jerrold Tarog starred John Arcilla as Antonio Luna and was the Philippines' entry for the 88th Academy Awards?,Heneral Luna,Heneral Luna | Rizal | Bonifacio | Goyo
+9,regine,6305,Pop Culture,Which Regine Velasquez album from 1987 is her self-titled debut?,Regine,R2K | Regine | Tagala Talaga | Nineteen 90
+9,coast,7494,Science and Engineering,"Which tallest tree species, found on the coast of California, can exceed 100 metres in height?",Coast redwood,Giant sequoia | Sitka spruce | Douglas fir | Coast redwood
+9,railway,7539,Technology,"Which Russian railway, completed in 1916, is the longest in the world, running from Moscow to Vladivostok?",Trans-Siberian Railway,Orient Express | Trans-Siberian Railway | Ghan | Blue Train
+10,walt,2624,Business,Which company was founded by Walt Disney and his brother Roy?,The Walt Disney Company,Universal | The Walt Disney Company | Pixar | Warner Bros
+10,financial,7874,Business,"Which financial crisis, beginning in Thailand in 1997, spread across East Asia and hit the Philippines?",Asian financial crisis,Dot-com bubble | Latin American debt crisis | Eurozone crisis | Asian financial crisis
+10,chance | more,1863,Film & TV,Which Filipino romance film starred John Lloyd Cruz and Bea Alonzo in One More Chance?,One More Chance,The Hows of Us | Starting Over Again | Barcelona | One More Chance
+10,sherlock,8210,Film & TV,Which British TV show features detective Sherlock Holmes played by Benedict Cumberbatch?,Sherlock,Sherlock | Luther | Broadchurch | Line of Duty
+10,duck,2315,Food,Which Chinese dish is crispy roasted duck served with pancakes?,Peking duck,Mapo tofu | Kung pao chicken | Peking duck | Char siu
+10,arabic,4220,Language,Which alphabet is used for Arabic?,Arabic script,Arabic script | Devanagari | Latin | Cyrillic
+10,arabic,5251,Language,"Which writing system, used in Arabic and Persian, is written from right to left?",Arabic script,Cyrillic script | Latin script | Arabic script | Devanagari
+10,journey,487,Literature,"Which Chinese classical novel tells of the monk Xuanzang's journey, with the Monkey King?",Journey to the West,Dream of the Red Chamber | Water Margin | Romance of the Three Kingdoms | Journey to the West
+10,cube,2872,Mathematics,Which puzzle has a rotating cube with coloured faces?,Rubik's Cube,Sudoku | Tangram | Rubik's Cube | Tower of Hanoi
+10,representatives,4372,Politics,Which house of the Philippine Congress has district representatives?,House of Representatives,Supreme Court | Cabinet | Senate | House of Representatives
+10,gonzaga,6101,Pop Culture,"Which actress and YouTuber, the younger sister of Toni Gonzaga, married Mikee Morada in 2021?",Alex Gonzaga,Donnalyn Bartolome | Zeinab Harake | Alex Gonzaga | Ivana Alawi
+10,gonzaga | toni,6131,Pop Culture,"Which Filipino host, popular for her Toni Talks interviews, is the older sister of Alex Gonzaga?",Toni Gonzaga,Toni Gonzaga | Karylle | Vice Ganda | Kris Aquino
+10,chance,6222,Pop Culture,Which 2015 sequel to One More Chance grossed about 556 million pesos?,A Second Chance,The Mistress | A Very Special Love | You Changed My Life | A Second Chance
+10,gonzaga,6258,Pop Culture,"Which YouTube channel, launched in 2019, is hosted by Toni Gonzaga?",Toni Gonzaga Studio,Toni Show | Toni Talks | ToniG TV | Toni Gonzaga Studio
+10,memory,2542,Technology,Which type of computer memory keeps data when power is off?,Flash memory,Cache | Flash memory | Registers | DRAM
+10,free,5677,Technology,"Which Philippine government program, started in 2017, aims to provide free public Wi-Fi in schools, plazas and public places?",Free Wi-Fi for All,Free Wi-Fi for All | Pantawid | Build Build Build | DigiPinas
+11,tower,5739,Art & Design,"Completed in 1889 for the World's Fair, which wrought-iron lattice tower on the Champ de Mars in Paris was almost dismantled after 20 years?",Eiffel Tower,Grand Palais | Eiffel Tower | Arc de Triomphe | Tour Montparnasse
+11,apple,4971,Business,Which company founded in 1976 by Steve Jobs and Steve Wozniak launched the Apple II?,Apple,Apple | Atari | Compaq | Commodore
+11,stranger | things,3186,Film & TV,Which TV series features Eleven and Stranger Things in Hawkins?,Stranger Things,Dark | Black Mirror | Stranger Things | The OA
+11,underground,1534,Geography,Which Philippine natural wonder is a river flowing underground to the sea?,Puerto Princesa Underground River,Puerto Princesa Underground River | Pagsanjan Falls | Hinatuan Enchanted River | Tinago Falls
+11,tower,6967,Geography,Which iron lattice tower in Paris was built for the 1889 World's Fair and is named after its engineering company's founder?,Eiffel Tower,Eiffel Tower | La Defense | Arc de Triomphe | Tour Montparnasse
+11,anne,2217,Literature,Which novel by Lucy Maud Montgomery features Anne Shirley?,Anne of Green Gables,Heidi | Pollyanna | Little Women | Anne of Green Gables
+11,eraserheads,7608,Music,Which Filipino band's 1996 hit Magasin by Eraserheads helped define Pinoy rock?,Eraserheads,Rivermaya | Parokya ni Edgar | Siakol | Eraserheads
+11,local,310,Politics,Which 1991 Philippine law devolved powers and resources to local governments?,Local Government Code,Anti-Graft Law | Agrarian Reform Law | Omnibus Election Code | Local Government Code
+11,1991 | local,5349,Politics,"Which 1991 law created the system of Philippine local government that delegates powers to barangays, municipalities and provinces?",Local Government Code of 1991,Local Government Code of 1991 | Agrarian Reform Law | Cybercrime Prevention Act | Anti-Terrorism Act
+11,space | station,3952,Technology,Which is the largest space station orbiting Earth?,International Space Station,Skylab | Mir | Tiangong | International Space Station
+12,inside,6744,Film & TV,"Which Pixar film from 2015, set inside a girl's mind, personifies emotions such as Joy, Sadness, Anger, Fear and Disgust?",Inside Out,Coco | Up | Soul | Inside Out
+12,fairy,6252,Pop Culture,Which 1987-1997 sitcom starring Vic Sotto and Alice Dixson was about a fairy and her mortal love?,"Okay Ka, Fairy Ko!","Iskul Bukol | Okay Ka, Fairy Ko! | John en Marsha | Home Along Da Riles"
+12,current,7146,Science and Engineering,What law states that the total current entering a junction in a circuit equals the total current leaving it?,Kirchhoff's current law,Faraday's law | Ohm's law | Lenz's law | Kirchhoff's current law
+13,jollibee,2630,Business,Which Philippine company is known for Jollibee?,Jollibee Foods Corporation,San Miguel | Ayala | Jollibee Foods Corporation | SM
+13,nuclear,6460,Film & TV,What is Homer Simpson's job at the Springfield Nuclear Power Plant?,Nuclear safety inspector,Plant manager | Security guard | Nuclear safety inspector | Engineer
+13,piece,8214,Film & TV,Which Japanese anime series follows Monkey D. Luffy as he seeks the One Piece treasure?,One Piece,Naruto | One Piece | Bleach | Dragon Ball
+13,mexico,899,Geography,What is the capital city of Mexico?,Mexico City,Monterrey | Cancun | Guadalajara | Mexico City
+13,rights,480,Politics,Which French revolutionary document of 1789 proclaimed that men are born free and equal in rights?,Declaration of the Rights of Man and of the Citizen,Napoleonic Code | Magna Carta | Edict of Nantes | Declaration of the Rights of Man and of the Citizen
+13,rights,4980,Politics,Which British document of 1689 limited the powers of the monarch and set out the rights of Parliament?,Bill of Rights,Reform Act | Magna Carta | Act of Union | Bill of Rights
+13,rights,5069,Politics,Which independent body created by the 1987 Constitution investigates human rights violations in the Philippines?,Commission on Human Rights,Commission on Human Rights | Civil Service Commission | Commission on Audit | Office of the Ombudsman
+13,jose | rizal,5967,Pop Culture,Which 1998 film starring Cesar Montano is an epic account of the life of the national hero Jose Rizal?,Jose Rizal,El Presidente | Jose Rizal | Heneral Luna | Sakay
+13,jollibee,5977,Pop Culture,"Which Filipino fast-food mascot, a smiling bee, appears in countless Jollibee commercials and is known for Chickenjoy?",Jollibee,Chowking | Jollibee | Mang Inasal | Greenwich
+13,coco | martin,6166,Pop Culture,"Which actor, born Rodel Pacheco Nacianceno, took his stage name from Coco Lee and Ricky Martin?",Coco Martin,Dingdong Dantes | Coco Martin | Alden Richards | Piolo Pascual
+13,jollibee,6209,Pop Culture,"Which Jollibee video series, with emotional ads, reached 64 million views by November 2018?",Kwentong Jollibee,Langhap-Sarap | Jolly Stories | Bida Ang Saya | Kwentong Jollibee
+13,cell,7246,Science and Engineering,"Which structure in plant cells, made mainly of cellulose, surrounds the cell membrane and provides support?",Cell wall,Cytoplasm | Plasmid | Nucleolus | Cell wall
+14,rizal,3617,Art & Design,Which Philippine monument in Manila honours Jose Rizal?,Rizal Monument,Rizal Monument | Bonifacio Monument | EDSA Shrine | Quezon Memorial
+14,army,5100,Art & Design,"Which clay army, discovered near Xi'an in 1974, was buried to guard the tomb of China's first emperor?",Terracotta Army,Leshan Buddha | Mogao Caves | Terracotta Army | Longmen Grottoes
+14,statue,5750,Art & Design,"Designed by Gustave Eiffel's company and unveiled in 1886, which hollow copper statue of a robed woman holding a torch stands in New York Harbor?",Statue of Liberty,The Motherland Calls | Little Mermaid | Christ the Redeemer | Statue of Liberty
+14,health,5712,Health & Body,"Which organisation, founded in 1948, is the United Nations specialised agency for international public health?",World Health Organization,Red Cross | Doctors Without Borders | UNICEF | World Health Organization
+14,rizal,469,History,Which Philippine shrine marks the site where Rizal was executed?,Rizal Park,Malacanang | Intramuros | Fort Santiago | Rizal Park
+14,statue,4079,History,Which statue was a gift from France to the US in 1886?,Statue of Liberty,Statue of Liberty | Lincoln Memorial | Washington Monument | Mount Rushmore
+14,statue,4141,History,Which ancient wonder was a statue at Olympia?,Statue of Zeus,Statue of Zeus | Lighthouse of Alexandria | Hanging Gardens | Colossus of Rhodes
+14,health,267,Politics,"Which UN agency, based in Geneva, leads international public health work?",World Health Organization,UNESCO | World Bank | UNICEF | World Health Organization
+14,health,1057,Politics,Which international organisation is headquartered in Geneva and focuses on world health?,World Health Organization,IMF | UNESCO | World Health Organization | World Bank
+14,trade,2929,Politics,Which organisation promotes international trade rules and is based in Geneva?,World Trade Organization,International Monetary Fund | World Trade Organization | World Bank | OECD
+14,health,2931,Politics,Which UN agency focuses on health?,World Health Organization,FAO | UNESCO | World Health Organization | UNICEF
+14,media,6049,Pop Culture,"Which royal-sounding nickname did the media give to Kris Aquino, who hosted talk shows and fronted many endorsements?",Queen of All Media,Queen of Talk | Queen of All Media | Primetime Queen | Queen of Hearts
+14,pole,3412,Sport,Which athletics event involves jumping with a flexible pole?,Pole vault,Pole vault | Triple jump | Long jump | High jump
+15,club | fight,7643,Film & TV,Which 1999 film follows an office worker who forms an underground fight club with Tyler Durden?,Fight Club,Memento | American Psycho | Fight Club | The Machinist
+15,club | fight,8198,Film & TV,Which 1999 film features the line the first rule of Fight Club is you do not talk about it?,Fight Club,American Beauty | Seven | Fight Club | The Matrix
+15,coffee,6660,Food,"Which whipped coffee drink, popular during 2020 lockdowns, takes its name from a Korean candy?",Dalgona coffee,Affogato | Frappuccino | Dalgona coffee | Cold brew
+16,shakespeare,7656,Film & TV,Which 1998 romantic comedy features Gwyneth Paltrow as Viola de Lesseps and a young Shakespeare?,Shakespeare in Love,Shakespeare in Love | Emma | Titanic | Sense and Sensibility
+16,irish,7606,Music,"Which Irish dance form is known for rigid upper body and fast footwork, popularised by the show Riverdance?",Irish step dance,Sean-nos | Irish step dance | Ceili | Morris dance
+16,constitution,4983,Politics,"Which US document, adopted in 1787, is the oldest written national constitution still in use?",United States Constitution,Articles of Confederation | United States Constitution | Declaration of Independence | Bill of Rights
+16,mindanao,5008,Politics,"Which Philippine island region, in the south, has the Bangsamoro Autonomous Region in Muslim Mindanao?",Mindanao,Visayas | Palawan | Luzon | Mindanao
+16,nations,5640,Politics,"Established after World War I to maintain peace but unable to prevent the next war, which international body preceded the United Nations?",League of Nations,League of Nations | Holy Alliance | Warsaw Pact | Concert of Europe
+16,internet,5668,Technology,"Which term describes a network of physical devices such as thermostats, cars and wearables that connect and share data over the internet?",Internet of Things,Internet of Things | Intranet | World Wide Web | Dark web
+16,channel,7528,Technology,Which tunnel opened in 1994 and links the UK and France beneath the English Channel?,Channel Tunnel,Channel Tunnel | Mont Blanc Tunnel | Seikan Tunnel | Gotthard Base Tunnel
+17,movie,6432,Film & TV,Which phrase is the fan slogan used for Community that predicts a future TV movie?,Six seasons and a movie,Cool cool cool | Pop pop | Six seasons and a movie | Streets ahead
+17,thai,2333,Food,Which Thai dish is stir-fried rice noodles with peanuts?,Pad thai,Tom yum | Massaman | Pad thai | Som tam
+17,thai,8246,Food,Which Thai noodle dish stir-fried with tamarind and peanuts is a popular street food?,Pad Thai,Som tam | Pad Thai | Pad kra pao | Khao soi
+17,days,2200,Literature,Which novel by Jules Verne involves traveling the globe in a set number of days?,Around the World in Eighty Days,From the Earth to the Moon | Twenty Thousand Leagues Under the Sea | Around the World in Eighty Days | Journey to the Center of the Earth
+17,brothers,6597,Music,Which trio of brothers from New Jersey starred in the 2008 Disney Channel film Camp Rock?,Jonas Brothers,Jonas Brothers | Big Time Rush | Hanson | The Wanted
+17,mars,8283,Mythology and religion,Which Roman god of war lent his name to the planet Mars?,Mars,Jupiter | Apollo | Neptune | Mars
+17,talent,6018,Pop Culture,Which Filipino talent show crowned Jovit Baldivino as its first grand winner in 2010?,Pilipinas Got Talent,The Voice of the Philippines | Pinoy Dream Academy | Pilipinas Got Talent | Idol Philippines
+17,1979,7034,Sport,"In which season did the NBA introduce the three-point line, first used in the 1979-80 season?",1979-80,1979-80 | 1989-90 | 1969-70 | 1959-60
+17,thai,7578,Sport,"Which Thai combat sport, nicknamed the art of eight limbs, uses fists, elbows, knees and shins?",Muay Thai,Sanshou | Muay Thai | Kickboxing | Savate
+18,wall,1855,Film & TV,Which Pixar film features a robot named WALL-E?,WALL-E,WALL-E | Up | Cars | The Incredibles
+18,bread,6783,Film & TV,"What is the trade of Peeta Mellark's family in the Hunger Games books and films, which lets him throw bread to a starving Katniss?",Baking bread,Coal mining | Farming | Fishing | Baking bread
+18,false,5391,Geography,True or false: Mount Everest is the tallest mountain on Earth when measured from its base to its peak?,False,True | False
+18,false,5401,Health & Body,True or false: humans use only ten percent of their brains?,False,True | False
+18,false,5395,History,"True or false: Napoleon Bonaparte was famously very short, at around 1.57 metres?",False,True | False
+18,britain,7975,History,Which 1940 air campaign saw the Royal Air Force defend Britain against the Luftwaffe?,Battle of Britain,Blitz | Operation Overlord | Battle of Britain | Battle of the Atlantic
+18,padilla,5975,Pop Culture,"Which actor, nicknamed DJ, is the son of Rommel Padilla and a nephew of Robin Padilla?",Daniel Padilla,Daniel Padilla | James Reid | Enrique Gil | Joshua Garcia
+18,daniel,6285,Pop Culture,"Which actor, born Daniel John Elago Ford in 1995, rose to fame through the 2011 series Growing Up?",Daniel Padilla,Enrique Gil | Alden Richards | James Reid | Daniel Padilla
+18,daniel | padilla,6290,Pop Culture,Which Daniel Padilla album from 2012 is his self-titled debut?,Daniel Padilla,I Feel Good | Daniel Padilla | DJP | I Heart You
+18,james,3357,Sport,Which basketball player won four NBA titles and is nicknamed King James?,LeBron James,Stephen Curry | LeBron James | Kevin Durant | Kawhi Leonard
+18,race,3422,Sport,Which sailing race circles the globe and is held every three years?,Volvo Ocean Race,Fastnet | Sydney to Hobart | Volvo Ocean Race | America's Cup
+19,friends,4578,Film & TV,Which TV show features six friends in a New York coffee house?,Friends,Seinfeld | Friends | Cheers | Frasier
+19,doctor,4584,Film & TV,Which British TV series features Daleks and a time-travelling doctor?,Doctor Who,Sherlock | Black Mirror | Torchwood | Doctor Who
+19,doctor,4918,Film & TV,"Which British series, created by Russell T Davies in 2005, revived the time-travelling adventures of a Time Lord named the Doctor?",Doctor Who,Doctor Who | Red Dwarf | Torchwood | Sherlock
+19,friends,5217,Film & TV,"Which American television sitcom, which aired from 1994 to 2004, follows six friends living in New York City?",Friends,Seinfeld | Cheers | Friends | Frasier
+19,doctor,6493,Film & TV,"Which British science fiction series, which first aired in 1963, follows a time-travelling alien called the Doctor?",Doctor Who,Doctor Who | Torchwood | Blake's 7 | Red Dwarf
+19,christmas,6767,Film & TV,"On which holiday eve does the original Die Hard take place, making it the subject of an annual debate about whether it is a Christmas film?",Christmas Eve,New Year's Eve | Thanksgiving Eve | Halloween | Christmas Eve
+19,friends,8212,Film & TV,Which American sitcom set in a New York coffee shop called Central Perk features six friends?,Friends,Cheers | Frasier | Seinfeld | Friends
+19,chicken,2341,Food,Which Singaporean dish is poached chicken with fragrant rice?,Hainanese chicken rice,Laksa | Bak kut teh | Hainanese chicken rice | Chilli crab
+19,chicken,2352,Food,Which Caribbean dish is spicy marinated chicken?,Jerk chicken,Ackee and saltfish | Callaloo | Roti | Jerk chicken
+19,true,5396,Food,True or false: Tomatoes were first brought to Europe from the Americas?,True,True | False
+19,true,5404,Food,True or false: honey never spoils if stored properly?,True,True | False
+19,true,5398,Geography,True or false: the Dead Sea is actually a lake?,True,True | False
+19,true,5400,Geography,True or false: Australia is both a country and a continent?,True,True | False
+19,true,5403,Geography,True or false: Antarctica is classified as a desert?,True,True | False
+19,true,5390,Health & Body,"True or false: the human body has more bacterial cells than human cells, according to some older estimates?",True,True | False
+19,march,4394,History,Which event in April 1942 saw US and Filipino soldiers forced to march?,Bataan Death March,Tirad Pass | Leyte Landing | Bataan Death March | Battle of Corregidor
+19,true,5399,History,True or false: the Statue of Liberty was a gift from France to the United States?,True,True | False
+19,true,5389,Language,True or false: a group of crows is traditionally called a murder?,True,True | False
+19,christmas,7442,Literature,Which Dr. Seuss book features a character who steals Christmas from the residents of Whoville?,How the Grinch Stole Christmas,The Cat in the Hat | Green Eggs and Ham | How the Grinch Stole Christmas | Horton Hears a Who
+19,true,5397,Mathematics,True or false: a leap year has 366 days?,True,True | False
+19,european | union,5834,Politics,"Proposed by the Treaty of Maastricht in 1992, which political and economic union of European countries uses a flag of twelve gold stars?",European Union,European Union | Council of Europe | Warsaw Pact | NATO
+19,wave,5955,Pop Culture,"Which gesture, a floppy wave with a bent wrist, became the trademark of Maine Mendoza during her Dubsmash days in 2015?",Pabebe wave,Peace sign | Lodi sign | Hair flip | Pabebe wave
+19,true,5392,Science and Engineering,True or false: bananas are botanically classified as berries?,True,True | False
+19,true,5393,Science and Engineering,True or false: sound travels faster in water than in air?,True,True | False
+19,true,5394,Science and Engineering,"True or false: Venus is the hottest planet in the solar system, even though Mercury is closer to the Sun?",True,True | False
+19,true,5402,Science and Engineering,True or false: octopuses have three hearts?,True,True | False
+19,basketball,3023,Sport,Which professional basketball league is Asia's first?,Philippine Basketball Association,KBL | Philippine Basketball Association | B.League | CBA
+19,true,5405,Sport,True or false: the first modern Olympic Games were held in Athens in 1896?,True,True | False
+20,giant,5728,Art & Design,"Which Philippine lantern tradition from San Fernando, Pampanga, features giant star lanterns lit in Christmas contests?",Giant Lantern Festival,Parol Festival | Pasko Festival | Lantern Fair | Giant Lantern Festival
+20,cebu,2633,Business,Which Philippine low-cost airline is based in Cebu?,Cebu Pacific,Cebu Pacific | AirAsia | Jetstar | Philippine Airlines
+20,studio,84,Film & TV,Which Japanese studio produced the 2001 animated film Spirited Away?,Studio Ghibli,Toei Animation | Madhouse | Gainax | Studio Ghibli
+20,lion,1476,Film & TV,Which Disney film features a lion cub named Simba?,The Lion King,Jungle Book | Madagascar | Bambi | The Lion King
+20,lion,4550,Film & TV,Which film features a young lion named Simba?,The Lion King,Madagascar | The Lion King | Bambi | Tarzan
+20,studio,4921,Film & TV,"Which Japanese animation studio, co-founded by Hayao Miyazaki, produced My Neighbor Totoro and Princess Mononoke?",Studio Ghibli,Madhouse | Toei Animation | Studio Ghibli | Gainax
+20,lion,6845,Film & TV,Which 1994 Disney film follows a young lion cub who flees after his father Mustafa is killed by his uncle Scar?,The Lion King,The Lion King | Tarzan | Bambi | Jungle Book
+20,cebu,1554,Food,Which Philippine dish is originally from Cebu and made of crispy pork with spices?,Lechon Cebu,Sisig | Crispy pata | Lechon Cebu | Dinuguan
+20,luzon,364,Geography,Which strait lies between northern Luzon and Taiwan?,Luzon Strait,Balabac Strait | San Bernardino Strait | Surigao Strait | Luzon Strait
+20,cebu,449,Geography,Which city is the capital of the Philippine province of Cebu?,Cebu City,Mandaue | Talisay | Lapu-Lapu | Cebu City
+20,cebu,1262,Geography,Which Philippine city is the provincial capital of Cebu?,Cebu City,Cebu City | Mandaue | Talisay | Lapu-Lapu
+20,cebu,4416,Geography,What is the capital of Cebu province?,Cebu City,Mandaue | Talisay | Cebu City | Lapu-Lapu City
+20,luzon,7404,Geography,Which strait separates the Philippines' Luzon island from Taiwan?,Luzon Strait,Balintang Channel | Luzon Strait | San Bernardino Strait | Surigao Strait
+20,1987,5006,Politics,"Which law, signed in 1987, is the supreme law of the Philippines and created the current system of government?",1987 Constitution,Jones Law | 1935 Constitution | 1987 Constitution | Philippine Bill of 1902
+20,program,5659,Politics,"Which program, started in 2008 by the Philippine government, gives cash to poor families who send children to school and attend health checkups?",Pantawid Pamilyang Pilipino Program,PhilHealth | Kalahi-CIDSS | Pantawid Pamilyang Pilipino Program | Sagip Kabataan
+20,1987,7907,Politics,"Which Philippine law, signed in 1987, establishes the country's basic structure of government?",1987 Constitution,Revised Penal Code | Civil Code | 1987 Constitution | Local Government Code
+21,stock,796,Business,What is the Philippines' main stock exchange called?,Philippine Stock Exchange,Manila Bourse | PSEi Market | Philippine Stock Exchange | Bangko Exchange
+21,stock,2578,Business,What is the Philippine stock exchange called?,Philippine Stock Exchange,Manila Exchange | Makati Bourse | Philippine Stock Exchange | Pacific Exchange
+21,stock | york,2579,Business,What is the stock exchange in New York famous for its bell?,New York Stock Exchange,Chicago Board | NASDAQ | New York Stock Exchange | American Exchange
+21,street,5134,Business,Which New York street is the center of American finance and is home to the New York Stock Exchange?,Wall Street,Fifth Avenue | Madison Avenue | Wall Street | Broadway
+21,princess,6859,Film & TV,"Which 2009 Disney film, set in 1920s New Orleans, introduced Tiana, the studio's first African American princess?",The Princess and the Frog,Frozen | Tangled | The Princess and the Frog | Brave
+21,back,7638,Film & TV,"Which 1985 film follows teenager Marty McFly, who travels back to 1955 in a DeLorean?",Back to the Future,Back to the Future | Gremlins | The Goonies | Ferris Bueller's Day Off
+21,numbers,2844,Mathematics,"What is the name of the set of numbers including 1, 2, 3 and so on?",Natural numbers,Rationals | Natural numbers | Reals | Integers
+22,central,2575,Business,What is the central bank of the eurozone called?,European Central Bank,European Central Bank | Eurobank | Deutsche Bundesbank | Bank of Europe
+22,central,5815,Business,"Serving as the central bank of the Eurozone, which institution is located in Frankfurt, Germany?",European Central Bank,Bank of England | European Central Bank | Bundesbank | Federal Reserve
+22,central,8277,Business,Which central bank sets the benchmark interest rate in the euro area?,European Central Bank,Bank of England | Federal Reserve | European Central Bank | Bundesbank
+23,good | place,6526,Film & TV,"Which NBC sitcom follows Eleanor Shellstrop, a woman who arrives in an afterlife called the Good Place by mistake?",The Good Place,Community | Brooklyn Nine-Nine | Parks and Recreation | The Good Place
+23,volcano,2988,Geography,Which Philippine volcano sits inside a lake?,Taal Volcano,Kanlaon | Apo | Taal Volcano | Mayon
+23,volcano,5179,Geography,"Which Philippine volcano, in Batangas, sits on an island within a lake and is one of the smallest active volcanoes in the world?",Taal Volcano,Mount Bulusan | Taal Volcano | Mount Hibok-Hibok | Mount Mayon
+23,civilisation,3993,History,Which ancient civilisation built Mohenjo-daro?,Indus Valley civilisation,Indus Valley civilisation | Minoans | Mesopotamians | Egyptians
+24,museum,2481,Art & Design,Which museum in Madrid houses Las Meninas?,Prado Museum,Reina Sofia | Prado Museum | Thyssen-Bornemisza | Guggenheim
+24,modern | museum,2482,Art & Design,Which museum in New York is known for modern art and The Starry Night?,Museum of Modern Art,Whitney | Guggenheim | The Met | Museum of Modern Art
+24,public,7893,Business,Which business term describes a company whose shares are publicly traded after an initial public offering?,Public company,Private company | Public company | Sole proprietorship | Cooperative
+24,soup,7783,Food,"Which Japanese soup, made with fermented soybean paste and dashi, is a staple of Japanese breakfasts?",Miso soup,Udon | Miso soup | Ramen | Tonkotsu
+26,network,1866,Film & TV,Which Filipino TV network has the slogan Kapuso?,GMA Network,ABS-CBN | TV5 | PTV | GMA Network
+26,network,6114,Pop Culture,Which TV network's talents and loyal fans are known as Kapuso?,GMA Network,PTV | TV5 | GMA Network | ABS-CBN
+27,seven,221,Film & TV,Which 1954 film by Akira Kurosawa inspired The Magnificent Seven?,Seven Samurai,Rashomon | Ikiru | Seven Samurai | Ran
+27,office,4581,Film & TV,Which TV show features an office at Dunder Mifflin?,The Office,Brooklyn Nine-Nine | Community | Parks and Recreation | The Office
+27,seven,6910,Film & TV,Which 1937 Disney classic features a princess who finds refuge in a cottage with seven miners after her jealous stepmother orders her death?,Snow White and the Seven Dwarfs,Cinderella | Pinocchio | Snow White and the Seven Dwarfs | Sleeping Beauty
+28,modern,7818,Art & Design,"Which London gallery, located in a former power station on the Thames, displays modern and contemporary art?",Tate Modern,National Gallery | Tate Britain | Saatchi Gallery | Tate Modern
+28,park,3176,Film & TV,Which film features a dinosaur theme park?,Jurassic Park,Land of the Lost | King Kong | Jurassic Park | Godzilla
+28,independence,4078,History,Which document written by Thomas Jefferson declared independence?,Declaration of Independence,Declaration of Independence | Bill of Rights | Federalist Papers | US Constitution
+30,heart,5705,Health & Body,Which term describes the number of times a person's heart beats in one minute while at rest?,Resting heart rate,Stroke volume | Cardiac output | Blood pressure | Resting heart rate
+31,space,7771,Technology,"Which space agency launched Sputnik 1 in 1957, the first artificial satellite?",Soviet space program,JAXA | ESA | Soviet space program | NASA
+32,town,6951,Art & Design,"Which Thornton Wilder play, set in the fictional town of Grover's Corners, features a Stage Manager who narrates?",Our Town,Harvey | The Skin of Our Teeth | Our Town | Picnic
+32,international,5360,Business,"Which international financial institution, created at the 1944 Bretton Woods conference, lends to countries facing balance-of-payments problems?",International Monetary Fund,European Central Bank | Asian Development Bank | World Bank | International Monetary Fund
+32,london,7934,History,"Which 1666 event destroyed much of London, including St. Paul's Cathedral?",Great Fire of London,Gunpowder Plot | Great Fire of London | Peasants' Revolt | Great Plague
+32,international,5801,Sport,"Founded in 1894 by Pierre de Coubertin, which international body organises the Summer and Winter Games?",International Olympic Committee,International Olympic Committee | UEFA | World Athletics | FIFA
+33,york,5625,Business,"Which stock exchange, in New York, is the largest in the world by market capitalisation?",New York Stock Exchange,London Stock Exchange | Tokyo Stock Exchange | NASDAQ | New York Stock Exchange
+33,high,6671,Film & TV,Which 2006 Disney Channel movie starred Zac Efron and Vanessa Hudgens as East High students?,High School Musical,Camp Rock | Lizzie McGuire | Hannah Montana | High School Musical
+33,more,6228,Pop Culture,Which stage musical version of One More Chance ran from April to June 2024?,One More Chance: The Musical,Rak of Aegis | One More Chance: The Musical | Ang Huling El Bimbo | A Second Chance
+34,book,4102,History,Which book commissioned by William the Conqueror recorded England's land and people?,Domesday Book,Bayeux Tapestry | Canterbury Tales | Magna Carta | Domesday Book
+34,african,5419,Science and Engineering,Which of the big five African game animals is the largest living land animal?,African elephant,Hippopotamus | Rhinoceros | Buffalo | African elephant
+36,early,7311,Language,Which proverb suggests that people who start early are more likely to succeed?,The early bird catches the worm,Look before you leap | Better late than never | A watched pot never boils | The early bird catches the worm
+36,dance,6186,Pop Culture,Which dance competition segment was a hit of ASAP and was later spun off from the show?,Clash Dance,Kalokalike | Tawag ng Tanghalan | Clash Dance | Hide and Seek
+36,dance,6302,Pop Culture,"Which musical production number is a staple of ASAP, a team-vs-team dance showdown spin-off?",Clash Dance,Star in a Million | Clash Dance | Rated R | ASAP Soul Sessions
+38,large,3543,Science and Engineering,Which large machine at CERN collides protons?,Large Hadron Collider,Large Hadron Collider | Hubble | ITER | Tevatron
