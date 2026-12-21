@@ -20,10 +20,22 @@
 --                 happens to be in both; read before changing anything
 --
 -- Only live questions are checked: a draft is not in front of anyone yet.
+--
+-- Questions listed in question_leak_ok are skipped — somebody has read them
+-- and decided the shared word gives nothing away. A rewrite clears that row
+-- (see supabase/leak-review.sql), so the pass never outlives the wording it
+-- was given for.
+
+-- True/false questions are left out. The format puts both words in the prompt
+-- and one of them is always the answer, so every one of them trips the rule
+-- while giving nothing away. Seventeen showed up before this line existed.
 
 with live as (
   select id, prompt, options, correct_index, category_id
-  from public.questions where status = 'live'
+  from public.questions
+  where status = 'live'
+    and lower(btrim(prompt)) not like 'true or false%'
+    and id not in (select question_id from public.question_leak_ok)
 ),
 -- Every word of every prompt, lowercased and stripped of punctuation.
 -- Four letters and up: shorter words carry no information here.

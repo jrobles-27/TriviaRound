@@ -1,0 +1,16 @@
+﻿id,category,prompt,answer,why_it_is_fine
+3,History,Which wall separated East and West Berlin until 1989?,The Berlin Wall,The wall was the Berlin Wall; the question cannot avoid Berlin.
+418,History,What was the trade route between Manila and Acapulco from 1565 to 1815 called?,Manila-Acapulco galleon trade,"The route is defined by its two endpoints, which the prompt must name."
+449,Geography,Which city is the capital of the Philippine province of Cebu?,Cebu City,A province and its capital share a name; unavoidable.
+898,Geography,What is the capital city of Singapore?,Singapore,"Singapore is a city-state. Unavoidable, and still worth asking."
+899,Geography,What is the capital city of Mexico?,Mexico City,A capital named after its country. Unavoidable.
+941,Geography,Which city is the capital of the Philippines' Davao Region?,Davao City,A region and its capital share a name; unavoidable.
+2675,Business,Which currency is used in New Zealand?,New Zealand dollar,A currency named after its country; the prompt must name it.
+2676,Business,Which currency is used in Singapore?,Singapore dollar,A currency named after its country; the prompt must name it.
+2677,Business,Which currency is used in Hong Kong?,Hong Kong dollar,A currency named after its territory; the prompt must name it.
+2678,Business,Which currency is used in Taiwan?,New Taiwan dollar,A currency named after its territory; the prompt must name it.
+4416,Geography,What is the capital of Cebu province?,Cebu City,A province and its capital share a name; unavoidable.
+4426,Geography,What is the capital of Iloilo?,Iloilo City,A province and its capital share a name; unavoidable.
+4433,Geography,What is the capital of Batangas?,Batangas City,A province and its capital share a name; unavoidable.
+4856,History,"Beginning in 1948, which Western operation supplied West Berlin entirely by air after the Soviet Union blocked road and rail access?",Berlin Airlift,The airlift supplied Berlin; the prompt cannot leave the city out.
+4864,History,"Which 1963 civil rights gathering in Washington, D.C. was where Martin Luther King Jr. delivered his I Have a Dream speech?",March on Washington,The march is named for the city the prompt has to place it in.

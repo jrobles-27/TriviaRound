@@ -48,10 +48,14 @@ supabase/admin-paging.sql  The question list: pages, category filter, sorting
 supabase/admin-categories.sql  Add, rename and remove categories from the panel
 supabase/admin-find.sql    The question search also matches an id
 supabase/question-updated.sql  questions.updated_at, and an Edited column
+supabase/match-history.sql  Who placed where in a finished match; 20x10 defaults
+supabase/profile-modes.sql  Per-mode profile stats, and matches won
+supabase/leak-review.sql   Questions the leak audit flags that are fine as they are
 supabase/guest-daily.sql  The daily round without an account
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
 supabase/fix-true-false.sql  One-off: TRUE/FALSE in capitals back to Yes/No
+supabase/fix-answer-leaks-*.sql  One-off: 504 questions that named their answer
 supabase/revoke-internals.sql  Closes the internal functions to clients
 supabase/cron.sql      Scheduled jobs (pg_cron)
 supabase/push.sql      Push subscriptions, and who gets today's reminder
@@ -79,6 +83,7 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `profile.sql`, `match-rules.sql`, `room-recycle.sql`, `fix-room-state.sql`,
 `match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
 `admin-categories.sql`, `admin-find.sql`, `question-updated.sql`,
+`match-history.sql`, `profile-modes.sql`, `leak-review.sql`,
 `guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
@@ -476,6 +481,10 @@ CSV bulk import, and categories.
 python tools/run_sql.py tools/answer_leaks.sql --csv audit/answer-leaks.csv
 ```
 
+No rows means nothing is leaking. There is no `audit/answer-leaks.csv` in the
+repository for that reason — the export is only written when there is
+something to export.
+
 A question leaks when a distinctive word is in the prompt **and** in the
 correct option **and** in none of the wrong ones. That last condition carries
 the whole idea: "Which Studio Ghibli film has the character Totoro?" answered
@@ -487,22 +496,40 @@ list somebody has to keep up to date. Each word is scored by how many prompts
 it appears in: "totoro" and "coriander" are in one each, while "which", "film"
 and "state" are in hundreds and fall out on their own. The `rarest` column is
 that count for the most distinctive leaking word, so it doubles as a
-confidence ranking — **1 to 3 is almost always a proper noun and almost always
-a real giveaway; 4 and up is usually a generic word that happens to appear in
-both**, as in "Which large machine at CERN collides protons?" for the Large
-Hadron Collider, which is still a fair question.
+confidence ranking: 1 to 3 is nearly always a proper noun and nearly always a
+real giveaway, while 4 and up is a coin toss needing a human.
 
-All 212 questions in the 1-to-3 band have been rewritten, in
-`supabase/fix-answer-leaks-*.sql`. The prompt was rewritten rather than the
-options every time: the options were already good distractors, and a prompt
-forbidden from naming its answer is usually the better question — "Which city
-has the Sydney Opera House?" becomes one you can get wrong. Nine of them were
-also factually wrong, and the file comments say which and how.
+**The audit now comes back empty.** All 529 questions it flagged have been
+read; 504 were rewritten, in `supabase/fix-answer-leaks-*.sql`. The prompt was
+rewritten rather than the options every time: the options were already good
+distractors, and a prompt forbidden from naming its answer is usually the
+better question — "Which city has the Sydney Opera House?" becomes one you can
+get wrong. Thirteen were factually wrong too and are corrected; the file
+comments say which and how.
 
-The 329 still flagged are the looser bands, where roughly half are real
-("Which tropical storm in the northwest Pacific is called a typhoon?") and
-half are unavoidable ("Which wall separated East and West Berlin until
-1989?"). They need reading, not a rule.
+Running the audit again is how you check new questions, not how you re-check
+these. Two things keep it from handing back what has already been dealt with:
+
+- **True/false questions are excluded.** The format puts both words in the
+  prompt and one of them is always the answer, so all 17 of them tripped the
+  rule while giving nothing away. A detector that cries wolf on a whole
+  question type is worse than no detector.
+- **`question_leak_ok` records the ones read and passed.** Fifteen questions
+  cannot avoid naming their answer and are still worth asking: a capital named
+  after its country, a currency named after its territory, the Berlin Wall.
+  They are listed with reasons in `audit/leak-review-accepted.csv`, and
+  `supabase/leak-review.sql` sets up the table. A trigger deletes a question's
+  row when its prompt, options or answer change, so a pass never outlives the
+  wording it was given for.
+
+The audit also turned up something it was not looking for: **the bank repeats
+its famous questions.** My Neighbour Totoro had four copies, the WHO four, the
+Statue of Liberty and the Local Government Code three each. They only became
+visible because rewriting a leak means reading the question properly. Each
+copy was pointed at something its twins do not ask — 4576 at the Catbus, 8197
+at the stones on the grave in Jerusalem — rather than left asking the same
+thing twice. There are certainly more duplicates that never leaked, and
+nothing here finds those.
 
 **The search box takes an id as well as text.** This matters because of what
 an edit does: correcting a question's wording takes it out of the search that
