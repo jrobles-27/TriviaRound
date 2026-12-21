@@ -245,11 +245,13 @@ export const savePushSubscription = (sub) =>
 export const deletePushSubscription = (endpoint) =>
   rpc('delete_push_subscription', { p_endpoint: endpoint });
 
-/* ---------- the four boards ---------- */
+/* ---------- the five boards ---------- */
 
 export const dailyAllTime = (limit = 25) => rpc('daily_all_time', { p_limit: limit });
 export const randomLeaderboard = (limit = 25) => rpc('random_leaderboard', { p_limit: limit });
 export const sprintLeaderboard = (limit = 25) => rpc('sprint_leaderboard', { p_limit: limit });
+/** Wins, counting only matches of four players or more. */
+export const matchesLeaderboard = (limit = 25) => rpc('matches_leaderboard', { p_limit: limit });
 
 /* ---------- match rooms ---------- */
 

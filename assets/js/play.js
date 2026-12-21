@@ -23,7 +23,7 @@ import {
   submitAnswer, finishAttempt, reportQuestion, getCategories, getProfile,
   updateMyProfile, guestDaily, gradeDailyQuestion, getSession, signInWithGoogle,
 } from './api.js';
-import { $, el, clear, mascot, scene } from './ui.js';
+import { $, el, clear, mascot, scene, fmtScore } from './ui.js';
 
 /* The question board, kept so a pre-round screen can be swapped back out. */
 const BOARD_HTML = document.querySelector('.qwrap').innerHTML;
@@ -258,7 +258,7 @@ async function lockIn() {
     setMeta(points > 0 ? `+${points} · ${unseenLabel()}` : unseenLabel());
   }
 
-  $('score-line').textContent = `${state.score} points · ${state.correct} correct`;
+  $('score-line').textContent = `${fmtScore(state.score)} points · ${state.correct} correct`;
   paintDots();
 
   const advance = $('advance');
@@ -312,9 +312,21 @@ function closeRound(html) {
   wrap.innerHTML = `<section class="qsheet">${html}</section>`;
 }
 
-function resultButtons() {
+/**
+ * `again` is a mode that can be replayed on the spot. Sprint can: the next
+ * run is a fresh minute and nothing stops you starting it. The daily cannot —
+ * there is one attempt a day — and Random never ends, so it never gets here.
+ * The link reloads the page rather than resetting state in place, because a
+ * round carries a server-side attempt and the cheapest way to get a clean one
+ * is to ask for it the same way the first did.
+ */
+function resultButtons(again = null) {
+  const replay = again
+    ? `<a class="btn btn--primary" href="play.html?mode=${again}">Play Again</a>`
+    : '';
   return `<div style="margin-top:24px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn--primary" href="index.html">Home</a>
+      ${replay}
+      <a class="btn${again ? '' : ' btn--primary'}" href="index.html">Home</a>
       <a class="btn" href="rankings.html">Rankings</a>
     </div>`;
 }
@@ -367,7 +379,7 @@ async function finishDaily() {
   closeRound(`
     <div class="state">
       <div class="state__art">${mascot(mood, { size: 140 })}</div>
-      <strong>${state.score} Points</strong>
+      <strong>${fmtScore(state.score)} Points</strong>
       ${state.correct} of ${total} correct · ${pct}% accuracy
       ${state.guest ? guestInvite() : resultButtons()}
     </div>`);
@@ -402,7 +414,7 @@ async function endSprint() {
         ? '<p style="margin:12px 0 0;font-size:15px;font-weight:650;color:var(--green)">'
           + 'A new personal record.</p>'
         : ''}
-      ${resultButtons()}
+      ${resultButtons('sprint')}
     </div>`);
 
   document.title = 'Sprint over — Trivia Round';
@@ -416,7 +428,7 @@ function showSpentDaily(round) {
   closeRound(`
     <div class="state">
       <div class="state__art">${mascot('happy', { size: 140 })}</div>
-      <strong>${round.score ?? 0} Points</strong>
+      <strong>${fmtScore(round.score ?? 0)} Points</strong>
       ${round.correct ?? 0} of ${total} correct today${
         round.correct != null
           ? ` · ${Math.round((round.correct / Math.max(1, total)) * 100)}% accuracy`
@@ -709,7 +721,7 @@ async function beginRound() {
     state.score = round.score ?? 0;
     state.results = new Array(answered).fill(true);
     if (answered > 0) {
-      $('score-line').textContent = `${state.score} points · resumed at ${answered + 1}`;
+      $('score-line').textContent = `${fmtScore(state.score)} points · resumed at ${answered + 1}`;
     } else if (state.guest) {
       // Said before the first question rather than sprung at the end.
       $('score-line').textContent = 'Playing as a guest — this round is not recorded';

@@ -8,7 +8,7 @@ import {
   IS_DEMO, getSession, getProfile, signOut, updateMyProfile, myProfileStats,
 } from './api.js';
 import {
-  $, el, clear, paintAccount, showState, showError, avatarMarkup, AVATARS,
+  $, el, clear, paintAccount, showState, showError, avatarMarkup, AVATARS, fmtScore,
 } from './ui.js';
 
 let profile = null;
@@ -67,11 +67,100 @@ function paintAvatarChoice(p) {
 
 /* ---------- numbers ---------- */
 
+/* ---------- per-mode figures ---------- */
+
+/** A figure and its caption, or nothing at all when there is no figure. */
+function stat(label, value) {
+  if (value == null) return null;
+  return el('div', { class: 'modestat' }, [
+    el('b', { class: 'modestat__n', text: value }),
+    el('span', { class: 'modestat__cap', text: label }),
+  ]);
+}
+
+const pct = (v) => (v == null ? null : `${Math.round(v)}%`);
+/** Seconds, from the milliseconds the server measured. */
+const secs = (ms) => (ms == null ? null : `${(ms / 1000).toFixed(1)}s`);
+
+/**
+ * Each mode is measured on its own terms, so each gets its own set of
+ * figures rather than the same three columns four times. A mode with nothing
+ * played is left out entirely — an empty row of dashes is noise.
+ */
+function modeCard(title, meta, stats) {
+  const kept = stats.filter(Boolean);
+  if (!kept.length) return null;
+  const card = el('div', { class: 'modecard' }, [
+    el('div', { class: 'modecard__head' }, [
+      el('span', { class: 'modecard__title', text: title }),
+      meta ? el('span', { class: 'card__meta', text: meta }) : null,
+    ]),
+  ]);
+  const grid = el('div', { class: 'modecard__grid' });
+  kept.forEach((s) => grid.append(s));
+  card.append(grid);
+  return card;
+}
+
+function paintModes(d = {}) {
+  const box = clear($('mode-rows'));
+  const daily = d.daily ?? {};
+  const random = d.random ?? {};
+  const sprint = d.sprint ?? {};
+  const match = d.match ?? {};
+
+  const cards = [
+    daily.played
+      ? modeCard('Daily', `${daily.played} day${daily.played === 1 ? '' : 's'}`, [
+          stat('Avg score', fmtScore(daily.avg_score)),
+          stat('Accuracy', pct(daily.accuracy)),
+          stat('Answered', daily.answered?.toLocaleString()),
+        ])
+      : null,
+    random.played
+      ? modeCard('Random', `${random.played} round${random.played === 1 ? '' : 's'}`, [
+          stat('Avg a round', fmtScore(random.avg_score)),
+          stat('Accuracy', pct(random.accuracy)),
+          stat('Answered', random.answered?.toLocaleString()),
+        ])
+      : null,
+    sprint.played
+      ? modeCard('Sprint', `${sprint.played} round${sprint.played === 1 ? '' : 's'}`, [
+          stat('Avg questions', sprint.avg_questions == null ? null : String(sprint.avg_questions)),
+          stat('Accuracy', pct(sprint.accuracy)),
+          stat('Avg time', secs(sprint.avg_ms)),
+        ])
+      : null,
+    match.played
+      ? modeCard('Match', `${match.played} match${match.played === 1 ? '' : 'es'}`, [
+          stat('Avg placing', match.avg_place == null ? null : String(match.avg_place)),
+          stat('Avg opponents', match.avg_opponents == null ? null : String(match.avg_opponents)),
+          stat('Avg score', fmtScore(match.avg_score)),
+          stat('Accuracy', pct(match.accuracy)),
+        ])
+      : null,
+  ].filter(Boolean);
+
+  if (!cards.length) {
+    box.append(el('p', { class: 'card__meta', text: 'Nothing played yet.' }));
+    return;
+  }
+  cards.forEach((c) => box.append(c));
+
+  // Said once, under the heading, rather than on the Match card: a player with
+  // no matches yet still needs to know the rule before they wonder why a win
+  // did not count.
+  $('mode-note').textContent = match.played
+    ? `${match.counted ?? 0} of ${match.played} counted towards wins`
+    : '';
+}
+
 function paintStats(s) {
   $('s-accuracy').textContent = s.accuracy == null ? '—' : `${Math.round(s.accuracy)}%`;
   $('s-answered').textContent = (s.answered ?? 0).toLocaleString();
   $('s-unique').textContent = (s.unique_questions ?? 0).toLocaleString();
   $('s-sprint').textContent = s.sprint_best ?? 0;
+  $('s-wins').textContent = s.matches_won ?? 0;
 
   const unique = s.unique_questions ?? 0;
   const live = s.live_questions ?? 0;
@@ -80,24 +169,7 @@ function paintStats(s) {
       + `${Math.round((unique / live) * 100)}% of the bank.`
     : '';
 
-  const modes = clear($('mode-rows'));
-  const order = ['daily', 'random', 'sprint', 'match', 'free'];
-  const names = { daily: 'Daily', random: 'Random', sprint: 'Sprint', match: 'Match', free: 'Free play' };
-  const entries = Object.entries(s.by_mode ?? {})
-    .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]));
-
-  if (!entries.length) {
-    modes.append(el('p', { class: 'card__meta', text: 'Nothing played yet.' }));
-  } else {
-    entries.forEach(([mode, m]) => {
-      const pct = m.answered ? Math.round((m.correct / m.answered) * 100) : 0;
-      modes.append(el('div', { style: 'display:flex;align-items:center;gap:10px;font-size:14.5px' }, [
-        el('span', { class: 'rank__name', text: names[mode] ?? mode }),
-        el('span', { class: 'card__meta', style: 'flex:none', text: `${m.answered} answered` }),
-        el('span', { class: 'rank__score', text: `${pct}%` }),
-      ]));
-    });
-  }
+  paintModes(s.mode_detail);
 
   const rows = clear($('cat-rows'));
   (s.by_category ?? []).forEach((c) => {

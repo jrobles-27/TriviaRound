@@ -3,7 +3,7 @@
   roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
   getCategories,
 } from './api.js';
-import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, mascot } from './ui.js';
+import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, mascot, fmtScore } from './ui.js';
 
 const CIRC = 119.38;
 const LETTERS = ['A', 'B', 'C', 'D'];
@@ -296,7 +296,7 @@ function renderPlayers(s) {
           : s.status === 'playing' && p.answered
             ? el('span', { class: 'badge badge--on', text: 'In' })
             : null,
-        el('span', { class: 'player__score', text: String(p.score) }),
+        el('span', { class: 'player__score', text: fmtScore(p.score) }),
       ])
     );
   });
@@ -570,7 +570,7 @@ function render(s) {
         el('li', {}, [
           el('span', { class: `rank__n rank__n--${i + 1}`, text: String(i + 1) }),
           el('span', { class: 'rank__name', text: p.username + (p.is_me ? ' (you)' : '') }),
-          el('span', { class: 'rank__score', text: `${p.correct} correct · ${p.score}` }),
+          el('span', { class: 'rank__score', text: `${p.correct} correct · ${fmtScore(p.score)}` }),
         ])
       );
     });
@@ -609,7 +609,7 @@ function paintVerdict(s) {
   else if (place === total) headline = `You came last of ${total}.`;
   else headline = `You came ${nth(place)} of ${total}. Nice try.`;
 
-  const detail = `${me.correct} of ${s.total} correct · ${me.score} points`;
+  const detail = `${me.correct} of ${s.total} correct · ${fmtScore(me.score)} points`;
   const mood = place === 1 && total > 1 ? 'cheer'
     : place <= Math.ceil(total / 2) ? 'happy' : 'idle';
 

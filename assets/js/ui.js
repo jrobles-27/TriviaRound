@@ -178,6 +178,34 @@ export function fmtShortDate(d) {
   return date.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
 }
 
+/**
+ * A score, short enough to sit in a table cell: a whole number under a
+ * thousand, then 2.4K, then 1.1M.
+ *
+ * The decimal is truncated, not rounded, so a score never reads as more than
+ * it is — 1,999 is 1.9K and 999,999 is 999.9K, where rounding would print
+ * 2.0K and the impossible 1000.0K. A trailing .0 is dropped, because 1K says
+ * the same as 1.0K with one character less.
+ *
+ * Counts of things — questions answered, rounds played — are left alone: they
+ * are read as quantities, not sizes, and 1,843 is clearer than 1.8K.
+ */
+export function fmtScore(n) {
+  const v = Number(n);
+  if (n == null || !Number.isFinite(v)) return '—';
+
+  const sign = v < 0 ? '-' : '';
+  // Rounded before the band is chosen, not after: an average of 999.6 is a
+  // thousand, and deciding first would print the four digits this is here to
+  // avoid.
+  const a = Math.round(Math.abs(v));
+  if (a < 1000) return sign + String(a);
+
+  const [div, suffix] = a < 1e6 ? [1e3, 'K'] : [1e6, 'M'];
+  const scaled = Math.floor((a / div) * 10) / 10;
+  return sign + (Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1)) + suffix;
+}
+
 /** Past questions with their answers — the indexable content. */
 export function renderQA(questions) {
   const frag = document.createDocumentFragment();

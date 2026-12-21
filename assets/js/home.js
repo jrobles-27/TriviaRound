@@ -1,7 +1,7 @@
 /* The landing page: date, title, Play Now, two figures, today's board. */
 
 import { IS_DEMO, getMyStats, getDailyLeaderboard, onAuthChange } from './api.js';
-import { $, el, clear, paintAccount } from './ui.js';
+import { $, el, clear, paintAccount, fmtScore } from './ui.js';
 
 /* ---------- date and reset ---------- */
 
@@ -65,7 +65,7 @@ function paintRanks(rows) {
       el('li', {}, [
         el('span', { class: `rank__n rank__n--${i + 1}`, text: String(i + 1) }),
         el('span', { class: 'rank__name', text: r.username }),
-        el('span', { class: 'rank__score', text: String(r.score) }),
+        el('span', { class: 'rank__score', text: fmtScore(r.score) }),
       ])
     );
   });

@@ -1,24 +1,26 @@
-﻿/* Four boards, because the modes are not comparable.
+﻿/* Five boards, because the modes are not comparable.
  *
  *   Daily (today)     score on today's ten, same questions for everyone
  *   Daily (all time)  those scores added up
  *   Random            points accumulated, since the mode never ends
  *   Sprint            personal record, the most correct in one minute
+ *   Matches           matches won, counting only rooms of four or more
  *
  * One combined table would rank a player who grinds Random above someone who
  * is better at the game, so each mode keeps its own measure. */
 
 import {
   IS_DEMO, getDailyLeaderboard, dailyAllTime, randomLeaderboard, sprintLeaderboard,
-  myRank, getSession,
+  matchesLeaderboard, myRank, getSession,
 } from './api.js';
-import { $, el, clear, paintAccount, showState, showError, avatarMarkup } from './ui.js';
+import { $, el, clear, paintAccount, showState, showError, avatarMarkup, fmtScore } from './ui.js';
 
 const BOARDS = [
   { id: 'daily', label: 'Daily' },
   { id: 'alltime', label: 'Daily · All Time' },
   { id: 'random', label: 'Random' },
   { id: 'sprint', label: 'Sprint' },
+  { id: 'matches', label: 'Matches' },
 ];
 
 let view = 'daily';
@@ -80,7 +82,7 @@ async function paintDaily() {
     ['#', 'Player', { text: 'Correct', num: true }, { text: 'Score', num: true }],
     rows.map((r, i) => [
       { num: String(i + 1) }, player(r),
-      { num: `${r.correct_count}/10` }, { num: String(r.score) },
+      { num: `${r.correct_count}/10` }, { num: fmtScore(r.score) },
     ])
   ));
 }
@@ -98,7 +100,7 @@ async function paintAllTime() {
       { text: 'Total', num: true }],
     rows.map((r, i) => [
       { num: String(i + 1) }, player(r),
-      { num: String(r.rounds) }, { num: String(r.correct) }, { num: String(r.score) },
+      { num: String(r.rounds) }, { num: String(r.correct) }, { num: fmtScore(r.score) },
     ])
   ));
 }
@@ -118,7 +120,7 @@ async function paintRandom() {
       { num: String(i + 1) }, player(r),
       { num: String(r.answered) },
       { num: r.accuracy == null ? '—' : `${r.accuracy}%` },
-      { num: String(r.score) },
+      { num: fmtScore(r.score) },
     ])
   ));
 }
@@ -137,8 +139,29 @@ async function paintSprint() {
   ));
 }
 
+async function paintMatches() {
+  const rows = await matchesLeaderboard(50);
+  const board = clear($('board'));
+  head(board, 'Matches won', 'Rooms of four or more players');
+  if (!rows.length) {
+    empty(board, 'No matches won yet',
+      'A win counts once four or more people play the room out.');
+    return;
+  }
+  board.append(table(
+    ['#', 'Player', { text: 'Won', num: true }, { text: 'Played', num: true },
+      { text: 'Win rate', num: true }],
+    rows.map((r, i) => [
+      { num: String(i + 1) }, player(r),
+      { num: String(r.wins) }, { num: String(r.played) },
+      { num: r.win_rate == null ? '—' : `${r.win_rate}%` },
+    ])
+  ));
+}
+
 const PAINT = {
   daily: paintDaily, alltime: paintAllTime, random: paintRandom, sprint: paintSprint,
+  matches: paintMatches,
 };
 
 async function paintMine() {

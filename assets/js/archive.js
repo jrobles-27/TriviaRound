@@ -1,5 +1,5 @@
 ﻿import { IS_DEMO, archiveDates, archiveRound } from './api.js';
-import { $, el, clear, paintAccount, showState, showError, renderQA, fmtDate } from './ui.js';
+import { $, el, clear, paintAccount, showState, showError, renderQA, fmtDate, fmtScore } from './ui.js';
 
 const date = new URLSearchParams(location.search).get('d');
 
@@ -95,7 +95,7 @@ async function showRound() {
         el('li', {}, [
           el('span', { class: `rank__n rank__n--${i + 1}`, text: String(i + 1) }),
           el('span', { class: 'rank__name', text: l.username }),
-          el('span', { class: 'rank__score', text: String(l.score) }),
+          el('span', { class: 'rank__score', text: fmtScore(l.score) }),
         ])
       );
     });
