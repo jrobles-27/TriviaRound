@@ -468,6 +468,42 @@ the report queue, the suggestion queue from the Contribute page, a question
 browser with paging, a category filter and sorting, a single-question editor,
 CSV bulk import, and categories.
 
+### Questions that give their own answer away
+
+`tools/answer_leaks.sql` finds them:
+
+```powershell
+python tools/run_sql.py tools/answer_leaks.sql --csv audit/answer-leaks.csv
+```
+
+A question leaks when a distinctive word is in the prompt **and** in the
+correct option **and** in none of the wrong ones. That last condition carries
+the whole idea: "Which Studio Ghibli film has the character Totoro?" answered
+by *My Neighbour Totoro* is free marks, but it would be a fair question if
+every option carried Totoro, because then the word picks nothing out.
+
+What counts as distinctive is decided by the bank rather than by a stopword
+list somebody has to keep up to date. Each word is scored by how many prompts
+it appears in: "totoro" and "coriander" are in one each, while "which", "film"
+and "state" are in hundreds and fall out on their own. The `rarest` column is
+that count for the most distinctive leaking word, so it doubles as a
+confidence ranking — **1 to 3 is almost always a proper noun and almost always
+a real giveaway; 4 and up is usually a generic word that happens to appear in
+both**, as in "Which large machine at CERN collides protons?" for the Large
+Hadron Collider, which is still a fair question.
+
+All 212 questions in the 1-to-3 band have been rewritten, in
+`supabase/fix-answer-leaks-*.sql`. The prompt was rewritten rather than the
+options every time: the options were already good distractors, and a prompt
+forbidden from naming its answer is usually the better question — "Which city
+has the Sydney Opera House?" becomes one you can get wrong. Nine of them were
+also factually wrong, and the file comments say which and how.
+
+The 329 still flagged are the looser bands, where roughly half are real
+("Which tropical storm in the northwest Pacific is called a typhoon?") and
+half are unavoidable ("Which wall separated East and West Berlin until
+1989?"). They need reading, not a rule.
+
 **The search box takes an id as well as text.** This matters because of what
 an edit does: correcting a question's wording takes it out of the search that
 found it, and changing its status takes it out of the status filter, so after
