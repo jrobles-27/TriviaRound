@@ -209,11 +209,36 @@ export const nextQuestion = (attemptId, categories = null) =>
 export const finishSprint = (attemptId) => rpc('finish_sprint', { p_attempt_id: attemptId });
 export const myUnseenCount = () => rpc('my_unseen_count');
 
+/* ---------- challenge ---------- */
+
+/** Usernames matching what has been typed into the invite box. */
+export const searchPlayers = (q, limit = 8) =>
+  rpc('search_players', { p_q: q, p_limit: limit });
+/** Up to five opponents, by username. */
+export const createChallenge = (usernames, categories = null, count = 10, seconds = 60) =>
+  rpc('create_challenge', {
+    p_usernames: usernames, p_categories: categories,
+    p_count: count, p_seconds: seconds,
+  });
+export const myChallenges = (limit = 30) => rpc('my_challenges', { p_limit: limit });
+/** Hands over the questions AND starts the clock. There is no peeking call. */
+export const startChallenge = (id) => rpc('start_challenge', { p_challenge_id: id });
+export const submitChallengeAnswer = (id, questionId, choice, ms) =>
+  rpc('submit_challenge_answer', {
+    p_challenge_id: id, p_question_id: questionId, p_choice: choice, p_ms: ms,
+  });
+export const finishChallenge = (id) => rpc('finish_challenge', { p_challenge_id: id });
+export const challengeStandings = (id) => rpc('challenge_standings', { p_challenge_id: id });
+
 /* ---------- profile and statistics ---------- */
 
 export const updateMyProfile = (patch) => rpc('update_my_profile', { p: patch });
 export const myProfileStats = () => rpc('my_profile_stats');
 export const siteStats = () => rpc('site_stats');
+/** Admin only; the server checks, not us. */
+export const adminSearchUsers = (q = null, limit = 50) =>
+  rpc('admin_search_users', { p_q: q, p_limit: limit });
+export const adminUserStats = (userId) => rpc('admin_user_stats', { p_user_id: userId });
 
 /* ---------- contribute ---------- */
 

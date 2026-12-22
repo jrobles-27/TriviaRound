@@ -206,6 +206,20 @@ export function fmtScore(n) {
   return sign + (Number.isInteger(scaled) ? String(scaled) : scaled.toFixed(1)) + suffix;
 }
 
+/**
+ * The same score written out in full, grouped: 2,431 rather than 2.4K.
+ *
+ * For the match room, where a handful of people watch single questions land
+ * and the exact figure is the point. Shortening to 2.4K there hides the ten
+ * points somebody has just taken the lead by, which is the one number the
+ * room is actually looking at.
+ */
+export function fmtFullScore(n) {
+  const v = Number(n);
+  if (n == null || !Number.isFinite(v)) return '—';
+  return Math.round(v).toLocaleString('en-US');
+}
+
 /** Past questions with their answers — the indexable content. */
 export function renderQA(questions) {
   const frag = document.createDocumentFragment();

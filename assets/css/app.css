@@ -646,6 +646,12 @@ textarea.input { resize: vertical; min-height: 86px; line-height: 1.5; }
 .player--me .avatar--art { background: none; }
 .player__name { flex: 1; min-width: 0; font-size: 14.5px; font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .player__score { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* What the revealed question was worth, beside the running total. Green and
+   smaller than the score: it is the change, not the number itself. */
+.player__gain {
+  font-size: 13px; font-weight: 700; color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
 
 /* Who got the question, shown on the scoreboard for the five seconds the
    answer is up. A dash is nobody's answer, which is not the same as wrong. */

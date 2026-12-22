@@ -52,6 +52,10 @@ supabase/match-history.sql  Who placed where in a finished match; 20x10 defaults
 supabase/profile-modes.sql  Per-mode profile stats, and matches won
 supabase/leak-review.sql   Questions the leak audit flags that are fine as they are
 supabase/guest-daily.sql  The daily round without an account
+supabase/sprint-race.sql  Fixes the sprint's last-second "could not fetch" error
+supabase/match-order.sql  Who answered first, and what the question was worth
+supabase/challenge.sql    Challenge mode: the same questions, played separately
+supabase/challenge-stats.sql  Challenge in the profile, and player stats for admins
 supabase/daily-no-reuse.sql  A question is in the daily round at most once, ever
 supabase/fix-fractions.sql  One-off: undoes a spreadsheet's date conversion
 supabase/fix-true-false.sql  One-off: TRUE/FALSE in capitals back to Yes/No
@@ -84,7 +88,8 @@ Run the SQL files in this order: `schema.sql`, `seed.sql`, `match.sql`,
 `match-private.sql`, `match-reveal.sql`, `room-host.sql`, `contribute.sql`, `admin-paging.sql`,
 `admin-categories.sql`, `admin-find.sql`, `question-updated.sql`,
 `match-history.sql`, `profile-modes.sql`, `leak-review.sql`,
-`guest-daily.sql`, `push.sql`, `revoke-internals.sql`,
+`guest-daily.sql`, `sprint-race.sql`, `match-order.sql`, `challenge.sql`,
+`challenge-stats.sql`, `push.sql`, `revoke-internals.sql`,
 `cron.sql`. Each leans on the ones before it, so the
 order matters, and `revoke-internals.sql` must come after anything that
 creates or replaces a function.

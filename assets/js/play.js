@@ -57,6 +57,7 @@ const state = {
   unseen: null,
   endsAt: null,     // epoch ms, sprint only
   clockTick: null,
+  advanceTimer: null,  // the sprint's 650ms pause on the answer marks
   personalBest: 0,
   over: false,
   /** Playing the daily round without an account. Nothing is recorded. */
@@ -102,6 +103,12 @@ function paintDots() {
 function stopClock() {
   if (state.clockTick) clearInterval(state.clockTick);
   state.clockTick = null;
+}
+
+/** The pause that leaves the answer marks up before the next question. */
+function stopAdvanceTimer() {
+  if (state.advanceTimer) clearTimeout(state.advanceTimer);
+  state.advanceTimer = null;
 }
 
 function tickClock() {
@@ -203,8 +210,11 @@ async function lockIn() {
       ? await gradeDailyQuestion(q.id, choice, ms)
       : await submitAnswer(state.attemptId, q.id, choice, ms);
   } catch (err) {
-    // In a sprint this is usually the deadline, which is not an error.
-    if (mode === 'sprint' && /time is up/i.test(err?.message ?? '')) {
+    // In a sprint this is usually the deadline, which is not an error. Both
+    // phrasings mean the same thing here: the minute ended while this answer
+    // was in flight.
+    if (mode === 'sprint'
+        && /time is up|already finished/i.test(err?.message ?? '')) {
       endSprint();
       return;
     }
@@ -240,7 +250,13 @@ async function lockIn() {
 
   if (mode === 'sprint') {
     paintDots();
-    setTimeout(() => { if (!state.over) advanceEndless(); }, SPRINT_FEEDBACK_MS);
+    // Kept on state so the end of the round can cancel it. Without that, a
+    // round ending inside these 650ms let the timer fire against an attempt
+    // the server had already closed.
+    state.advanceTimer = setTimeout(() => {
+      state.advanceTimer = null;
+      if (!state.over) advanceEndless();
+    }, SPRINT_FEEDBACK_MS);
     return;
   }
 
@@ -293,8 +309,19 @@ async function advanceEndless() {
     return;
   }
 
+  // Either the clock ran out or the round was already closed. Both are normal
+  // ends, not failures. Only a sprint has a result screen to show for it;
+  // Random has no ending of its own, so it just stops.
   if (next.time_up) {
-    endSprint();
+    if (mode === 'sprint') {
+      endSprint();
+    } else {
+      closeRound(
+        `<div class="state"><div class="state__art">${mascot('idle', { size: 140 })}</div>`
+        + `<strong>Round over</strong>${fmtScore(state.score)} points · ${state.correct} correct`
+        + `${resultButtons()}</div>`
+      );
+    }
     return;
   }
 
@@ -307,6 +334,7 @@ async function advanceEndless() {
 
 function closeRound(html) {
   stopClock();
+  stopAdvanceTimer();
   state.over = true;
   const wrap = document.querySelector('.qwrap');
   wrap.innerHTML = `<section class="qsheet">${html}</section>`;
@@ -392,7 +420,13 @@ async function finishDaily() {
 
 async function endSprint() {
   if (state.over) return;
+  // Set before the await, not after it. finish_sprint() is a round trip, and
+  // until it came back the round was over in fact but not in state — which is
+  // the window the pending next-question timer used to slip through, landing
+  // on an attempt the server had just closed.
+  state.over = true;
   stopClock();
+  stopAdvanceTimer();
 
   let out;
   try {

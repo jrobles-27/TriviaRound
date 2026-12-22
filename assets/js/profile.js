@@ -108,6 +108,7 @@ function paintModes(d = {}) {
   const random = d.random ?? {};
   const sprint = d.sprint ?? {};
   const match = d.match ?? {};
+  const challenge = d.challenge ?? {};
 
   const cards = [
     daily.played
@@ -137,6 +138,14 @@ function paintModes(d = {}) {
           stat('Avg opponents', match.avg_opponents == null ? null : String(match.avg_opponents)),
           stat('Avg score', fmtScore(match.avg_score)),
           stat('Accuracy', pct(match.accuracy)),
+        ])
+      : null,
+    challenge.played
+      ? modeCard('Challenge', `${challenge.played} played`, [
+          stat('Won', String(challenge.won ?? 0)),
+          stat('Avg score', fmtScore(challenge.avg_score)),
+          stat('Accuracy', pct(challenge.accuracy)),
+          stat('Answered', challenge.answered?.toLocaleString()),
         ])
       : null,
   ].filter(Boolean);

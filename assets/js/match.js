@@ -3,10 +3,22 @@
   roomState, roomReveal, advanceRoom, submitRoomAnswer, subscribeLobby, subscribeRoom, getSession,
   getCategories,
 } from './api.js';
-import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, mascot, fmtScore } from './ui.js';
+// fmtFullScore, not fmtScore: a match shows scores in full. See the comment
+// on the scoreboard row in renderPlayers().
+import { $, el, clear, DOTS, paintAccount, showState, showError, avatarMarkup, mascot, fmtFullScore } from './ui.js';
 
 const CIRC = 119.38;
 const LETTERS = ['A', 'B', 'C', 'D'];
+
+/** 1 → 1st. Used for the answer order and for the final placing. */
+function ordinal(n) {
+  const s10 = n % 10;
+  const s100 = n % 100;
+  if (s10 === 1 && s100 !== 11) return `${n}st`;
+  if (s10 === 2 && s100 !== 12) return `${n}nd`;
+  if (s10 === 3 && s100 !== 13) return `${n}rd`;
+  return `${n}th`;
+}
 /** How long the answer stays up between questions. advance_room() agrees. */
 const REVEAL_SECONDS = 5;
 
@@ -290,13 +302,31 @@ function renderPlayers(s) {
         s.status === 'open' && p.is_host
           ? el('span', { class: 'badge badge--host', text: 'Host' })
           : null,
-        // While the question is live, who has answered. While the answer is
-        // up, who got it right.
+        // While the question is live, who has answered and in what order.
+        // While the answer is up, who got it right and what it was worth.
         revealing ? markFor(p)
           : s.status === 'playing' && p.answered
-            ? el('span', { class: 'badge badge--on', text: 'In' })
+            ? el('span', {
+                class: 'badge badge--on',
+                // "In 1" for whoever got there first. answer_order is null
+                // only if the row says answered without an answer to rank,
+                // which should not happen — fall back to a bare In.
+                text: p.answer_order ? `In ${p.answer_order}` : 'In',
+                title: p.answer_order
+                  ? `Answered ${ordinal(p.answer_order)}`
+                  : 'Answered',
+              })
             : null,
-        el('span', { class: 'player__score', text: fmtScore(p.score) }),
+        // What this question earned them, beside the running total. Only on
+        // a correct answer: "+0" on a wrong one is just rubbing it in.
+        revealing && p.last_correct === true && p.last_points > 0
+          ? el('span', { class: 'player__gain', text: `+${Math.round(p.last_points)}` })
+          : null,
+        // Full numbers here, not the K/M shortening the rest of the site
+        // uses. A match is a handful of people watching single questions
+        // land, so the exact figure is the point; "2.4K" hides the ten
+        // points somebody just took the lead by.
+        el('span', { class: 'player__score', text: fmtFullScore(p.score) }),
       ])
     );
   });
@@ -570,7 +600,7 @@ function render(s) {
         el('li', {}, [
           el('span', { class: `rank__n rank__n--${i + 1}`, text: String(i + 1) }),
           el('span', { class: 'rank__name', text: p.username + (p.is_me ? ' (you)' : '') }),
-          el('span', { class: 'rank__score', text: `${p.correct} correct · ${fmtScore(p.score)}` }),
+          el('span', { class: 'rank__score', text: `${p.correct} correct · ${fmtFullScore(p.score)}` }),
         ])
       );
     });
@@ -592,14 +622,7 @@ function paintVerdict(s) {
   // Players on the same score share a place; coming "third" out of three
   // when all three tied would be a lie.
   const tied = s.players.filter((p) => p.score === me.score).length > 1;
-  const nth = (n) => {
-    const s10 = n % 10;
-    const s100 = n % 100;
-    if (s10 === 1 && s100 !== 11) return `${n}st`;
-    if (s10 === 2 && s100 !== 12) return `${n}nd`;
-    if (s10 === 3 && s100 !== 13) return `${n}rd`;
-    return `${n}th`;
-  };
+  const nth = ordinal;
 
   let headline;
   if (total === 1) headline = 'Round complete.';
@@ -609,7 +632,7 @@ function paintVerdict(s) {
   else if (place === total) headline = `You came last of ${total}.`;
   else headline = `You came ${nth(place)} of ${total}. Nice try.`;
 
-  const detail = `${me.correct} of ${s.total} correct · ${fmtScore(me.score)} points`;
+  const detail = `${me.correct} of ${s.total} correct · ${fmtFullScore(me.score)} points`;
   const mood = place === 1 && total > 1 ? 'cheer'
     : place <= Math.ceil(total / 2) ? 'happy' : 'idle';
 

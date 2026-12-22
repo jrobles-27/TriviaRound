@@ -4,12 +4,15 @@
   adminQuestions, adminSetQuestionStatus, adminSaveQuestion, adminImportQuestions,
   adminSuggestions, adminSetSuggestionStatus,
   adminCategories, adminSaveCategory, adminDeleteCategory,
+  adminSearchUsers, adminUserStats,
 } from './api.js';
-import { $, el, clear, paintAccount, showState, showError, fmtShortDate } from './ui.js';
+import {
+  $, el, clear, paintAccount, showState, showError, fmtShortDate, fmtScore,
+} from './ui.js';
 import { parseCSVObjects, rowToQuestion, validateQuestion } from './csv.js';
 
 const PANELS = ['stats', 'reports', 'suggestions', 'questions', 'add', 'import',
-                'categories'];
+                'categories', 'players'];
 let pendingImport = null;
 
 /**
@@ -33,6 +36,7 @@ function setPanel(name) {
   if (name === 'reports') loadReports();
   if (name === 'suggestions') loadSuggestions();
   if (name === 'questions') loadQuestions();
+  if (name === 'players') loadPlayers();
   if (name === 'stats') loadStats();
 }
 
@@ -871,6 +875,211 @@ function initImport() {
   });
 }
 
+/* ------------------------------------------------------------ players */
+
+/**
+ * The same figures a player sees on their own profile, for a player an admin
+ * has picked. Literally the same: admin_user_stats() and my_profile_stats()
+ * share one body server-side, so there is no second version to drift.
+ */
+
+let playerSearchTimer = null;
+
+async function loadPlayers(q = null) {
+  let rows = [];
+  try {
+    rows = await adminSearchUsers(q, 100);
+  } catch (err) {
+    showError(err);
+    return;
+  }
+
+  const pick = clear($('pl-pick'));
+  $('pl-count').textContent = rows.length
+    ? `${rows.length}${rows.length === 100 ? '+' : ''}`
+    : 'none';
+
+  if (!rows.length) {
+    pick.append(el('option', { disabled: true, text: 'No players match' }));
+    return;
+  }
+
+  rows.forEach((p) => {
+    pick.append(el('option', {
+      value: p.id,
+      text: `${p.username}${p.display_name && p.display_name !== p.username
+        ? ` — ${p.display_name}` : ''}  (${(p.answered ?? 0).toLocaleString()})`,
+    }));
+  });
+}
+
+function pstat(label, value) {
+  return el('div', { class: 'modestat' }, [
+    el('span', { class: 'modestat__n', text: value == null || value === '' ? '—' : String(value) }),
+    el('span', { class: 'modestat__cap', text: label }),
+  ]);
+}
+
+function pcard(title, meta, stats) {
+  const kept = stats.filter(Boolean);
+  if (!kept.length) return null;
+  const card = el('div', { class: 'modecard' }, [
+    el('div', { class: 'modecard__head' }, [
+      el('span', { class: 'modecard__title', text: title }),
+      meta ? el('span', { class: 'card__meta', text: meta }) : null,
+    ]),
+  ]);
+  const grid = el('div', { class: 'modecard__grid' });
+  kept.forEach((s) => grid.append(s));
+  card.append(grid);
+  return card;
+}
+
+async function showPlayer(userId) {
+  const box = clear($('pl-stats'));
+  box.append(el('div', { class: 'card card--pad' }, [
+    el('p', { class: 'card__meta', text: 'Loading…' }),
+  ]));
+
+  let s;
+  try {
+    s = await adminUserStats(userId);
+  } catch (err) {
+    showError(err);
+    clear($('pl-stats')).append(el('div', { class: 'card card--pad' }, [
+      el('p', { class: 'card__meta', text: 'Could not load that player.' }),
+    ]));
+    return;
+  }
+
+  const out = clear($('pl-stats'));
+  const pct = (v) => (v == null ? null : `${v}%`);
+  const secs = (ms) => (ms == null ? null : `${(ms / 1000).toFixed(1)}s`);
+
+  const head = el('div', { class: 'card card--pad' }, [
+    el('div', { class: 'card__head' }, [
+      el('span', {
+        class: 'card__title',
+        text: s.display_name && s.display_name !== s.username
+          ? `${s.username} — ${s.display_name}`
+          : s.username,
+      }),
+      el('span', {
+        class: 'card__meta',
+        text: s.joined_at ? `Joined ${fmtShortDate(new Date(s.joined_at))}` : '',
+      }),
+    ]),
+  ]);
+
+  const top = el('div', { class: 'modecard__grid', style: 'margin-top:4px' });
+  [
+    pstat('Answered', (s.answered ?? 0).toLocaleString()),
+    pstat('Accuracy', s.accuracy == null ? null : `${Math.round(s.accuracy)}%`),
+    pstat('Unique', (s.unique_questions ?? 0).toLocaleString()),
+    pstat('Points', fmtScore(s.points)),
+    pstat('Sprint best', s.sprint_best ?? 0),
+    pstat('Matches won', s.matches_won ?? 0),
+  ].forEach((n) => top.append(n));
+  head.append(top);
+  out.append(head);
+
+  const d = s.mode_detail ?? {};
+  const daily = d.daily ?? {};
+  const random = d.random ?? {};
+  const sprint = d.sprint ?? {};
+  const match = d.match ?? {};
+  const challenge = d.challenge ?? {};
+
+  const modes = el('div', { class: 'card card--pad', style: 'margin-top:16px' }, [
+    el('div', { class: 'card__head' }, [
+      el('span', { class: 'card__title', text: 'By mode' }),
+    ]),
+  ]);
+
+  const cards = [
+    daily.played ? pcard('Daily', `${daily.played} days`, [
+      pstat('Avg score', fmtScore(daily.avg_score)),
+      pstat('Accuracy', pct(daily.accuracy)),
+      pstat('Answered', daily.answered?.toLocaleString()),
+    ]) : null,
+    random.played ? pcard('Random', `${random.played} rounds`, [
+      pstat('Avg a round', fmtScore(random.avg_score)),
+      pstat('Accuracy', pct(random.accuracy)),
+      pstat('Answered', random.answered?.toLocaleString()),
+    ]) : null,
+    sprint.played ? pcard('Sprint', `${sprint.played} rounds`, [
+      pstat('Avg questions', sprint.avg_questions),
+      pstat('Accuracy', pct(sprint.accuracy)),
+      pstat('Avg time', secs(sprint.avg_ms)),
+    ]) : null,
+    match.played ? pcard('Match', `${match.played} matches`, [
+      pstat('Avg placing', match.avg_place),
+      pstat('Avg opponents', match.avg_opponents),
+      pstat('Avg score', fmtScore(match.avg_score)),
+      pstat('Accuracy', pct(match.accuracy)),
+    ]) : null,
+    challenge.played ? pcard('Challenge', `${challenge.played} played`, [
+      pstat('Won', challenge.won ?? 0),
+      pstat('Avg score', fmtScore(challenge.avg_score)),
+      pstat('Accuracy', pct(challenge.accuracy)),
+      pstat('Answered', challenge.answered?.toLocaleString()),
+    ]) : null,
+  ].filter(Boolean);
+
+  if (!cards.length) {
+    modes.append(el('p', { class: 'card__meta', text: 'Nothing played yet.' }));
+  } else {
+    cards.forEach((c) => modes.append(c));
+  }
+  out.append(modes);
+
+  // Categories, strongest first, same as the player's own page.
+  const cats = (s.by_category ?? []).filter((c) => c.answered > 0);
+  if (cats.length) {
+    const table = el('div', { class: 'card card--pad', style: 'margin-top:16px' }, [
+      el('div', { class: 'card__head' }, [
+        el('span', { class: 'card__title', text: 'By category' }),
+      ]),
+    ]);
+    const wrap = el('div', { class: 'tablewrap' });
+    const t = el('table', { class: 'table' });
+    t.append(el('thead', {}, [
+      el('tr', {}, [
+        el('th', { text: 'Category' }),
+        el('th', { class: 'num', text: 'Answered' }),
+        el('th', { class: 'num', text: 'Correct' }),
+        el('th', { class: 'num', text: 'Accuracy' }),
+      ]),
+    ]));
+    const tb = el('tbody');
+    cats.forEach((c) => {
+      tb.append(el('tr', {}, [
+        el('td', { text: c.name }),
+        el('td', { class: 'num', text: String(c.answered) }),
+        el('td', { class: 'num', text: String(c.correct) }),
+        el('td', { class: 'num', text: c.accuracy == null ? '—' : `${c.accuracy}%` }),
+      ]));
+    });
+    t.append(tb);
+    wrap.append(t);
+    table.append(wrap);
+    out.append(table);
+  }
+}
+
+function initPlayers() {
+  $('pl-search').addEventListener('input', () => {
+    clearTimeout(playerSearchTimer);
+    playerSearchTimer = setTimeout(
+      () => loadPlayers($('pl-search').value.trim() || null),
+      220
+    );
+  });
+  $('pl-pick').addEventListener('change', () => {
+    if ($('pl-pick').value) showPlayer($('pl-pick').value);
+  });
+}
+
 /* --------------------------------------------------------------- boot */
 
 async function main() {
@@ -897,6 +1106,7 @@ async function main() {
   PANELS.forEach((p) => $(`tab-${p}`).addEventListener('click', () => setPanel(p)));
   $('report-filter').addEventListener('change', loadReports);
   $('sug-filter').addEventListener('change', loadSuggestions);
+  initPlayers();
 
   cats = await getCategories().catch(() => []);
   initQuestionControls();
